@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import math
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 CATEGORIES: tuple[str, ...] = (
     "delivery",
@@ -22,7 +22,8 @@ DEFAULT_SLA_BUSINESS_HOURS = 2.0  # the brief: serious problems get a reply with
 class Settings:
     urgent_sla_business_hours: float
     llm_base_url: str | None
-    llm_api_key: str | None
+    # repr=False: failing tests, logs and tracebacks print reprs, so the secret must not be in it.
+    llm_api_key: str | None = field(repr=False)
     llm_model: str
     llm_timeout_seconds: float
 
