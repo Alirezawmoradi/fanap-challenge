@@ -75,3 +75,23 @@ def test_jalali_received_at_returned_as_utc_iso() -> None:
 def test_clean_export_has_empty_warnings(sample_csv: Path) -> None:
     body = _post(sample_csv.read_text(encoding="utf-8"))
     assert body["warnings"] == []
+
+
+# --- Spec 04: detail fields and startup validation ---
+
+def test_analyze_returns_severity_and_attention_fields() -> None:
+    body = _post(MESSY_CSV)
+    for m in body["messages"]:
+        assert {"severity", "high_severity", "severity_hint", "needs_attention", "business_minutes_left"} <= set(m)
+    m2 = next(m for m in body["messages"] if m["message_id"] == "M2")
+    # "I was charged twice" with an unreadable received_at: in the list, time unknown
+    assert (m2["needs_attention"], m2["business_minutes_left"]) == (True, None)
+
+
+def test_api_does_not_start_with_an_invalid_sla(monkeypatch) -> None:
+    import pytest
+
+    monkeypatch.setenv("URGENT_SLA_BUSINESS_HOURS", "abc")
+    with pytest.raises(ValueError, match="URGENT_SLA_BUSINESS_HOURS"):
+        with TestClient(app):
+            pass
