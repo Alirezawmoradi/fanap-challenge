@@ -147,3 +147,7 @@ All are read from the environment (`.env`, passed through by Compose). Defaults 
 | `LLM_REASONING` | `off` | `off` asks **OpenRouter** to skip the model's reasoning step (`"reasoning": {"enabled": false}`): about 13× faster with the same categories in the dry run. **`on` does not turn reasoning on: it sends nothing, so the provider's own default applies.** Other providers never get the field (they may reject unknown fields), whatever the value. |
 
 Invalid values stop the app at startup with an error naming the variable.
+
+### LLM cache
+- Every validated classification is cached by content (a hash of the prompt version and the normalised subject and body; no message text is stored). Nothing is classified twice, and a resend reuses its original's answer. In Docker the cache is in the named volume `llm-cache` (`/cache/llm_cache.json`); locally in `backend/.cache/` (git-ignored).
+- **Don't upload a file in the dashboard while a full CLI run is in progress.** Both use the same cache volume, and the last one to save wins: an upload during a CLI run can drop some of the CLI's new entries, and re-classifying them costs quota again.
