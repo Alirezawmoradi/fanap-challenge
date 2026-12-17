@@ -274,3 +274,48 @@ QUESTION = ("Careers", "Do you have open positions for software developers? Wher
 def test_rules_or_llm(message: tuple[str, str], llm_severity: str | None, expected: bool) -> None:
     subject, body = message
     assert is_high_severity(subject, body, llm_severity) is expected
+
+
+# --- Code review probes (synthetic, not in the data) -------------------------------------------
+# "گم شده" / "gom shode" only means a lost parcel next to a parcel word, and "hack" only means a
+# takeover next to an account word.
+
+@pytest.mark.parametrize(
+    ("subject", "body"),
+    [
+        ("", "کد تخفیفم گم شده"),                       # lost discount code
+        ("", "رمزم گم شده"),                            # lost (forgotten) password
+        ("", "Is this a hack to get free shipping?"),   # "hack" = trick
+        # a parcel word in the subject must not reach a "lost" in the body
+        ("پیگیری بسته", "رمزم گم شده"),
+    ],
+)
+def test_lost_or_hack_without_parcel_or_account_word_is_not_high(subject: str, body: str) -> None:
+    assert is_high_by_rules(subject, body) is False
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Someone hacked my account last night.",   # hack before the account word
+        "بسته‌ام توی راه گم شده.",                  # parcel word before "lost"
+    ],
+)
+def test_lost_parcel_and_hacked_account_still_high(body: str) -> None:
+    assert is_high_by_rules("", body) is True
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="Negation is not handled by the phrase rules (spec 04, known limitations); "
+    "the classification spec's LLM is the fix, not more regex.",
+)
+@pytest.mark.parametrize(
+    "body",
+    [
+        "این محصول اصلاً خطرناک نیست، فقط رنگش فرق داره",
+        "The charger is not dangerous, just slow",
+    ],
+)
+def test_negated_danger_is_not_high(body: str) -> None:
+    assert is_high_by_rules("", body) is False
