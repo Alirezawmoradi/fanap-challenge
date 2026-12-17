@@ -52,3 +52,53 @@ def test_tests_run_without_an_api_key() -> None:
     import os
 
     assert "LLM_API_KEY" not in os.environ
+
+
+# --- Spec 05, decisions 2, 15 and 17: LLM settings ---
+
+@pytest.mark.parametrize(("raw", "seconds"), [(None, 60.0), ("", 60.0), ("  ", 60.0), ("45", 45.0), ("7.5", 7.5)])
+def test_llm_timeout_seconds(monkeypatch: pytest.MonkeyPatch, raw, seconds) -> None:
+    if raw is None:
+        monkeypatch.delenv("LLM_TIMEOUT_SECONDS", raising=False)
+    else:
+        monkeypatch.setenv("LLM_TIMEOUT_SECONDS", raw)
+    assert get_settings().llm_timeout_seconds == seconds
+
+
+@pytest.mark.parametrize("raw", ["abc", "0", "-5", "nan", "inf"])
+def test_invalid_llm_timeout_fails(monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
+    monkeypatch.setenv("LLM_TIMEOUT_SECONDS", raw)
+    with pytest.raises(ValueError, match="LLM_TIMEOUT_SECONDS"):
+        get_settings()
+
+
+@pytest.mark.parametrize(("raw", "size"), [(None, 30), ("", 30), ("15", 15), (" 40 ", 40), ("1", 1)])
+def test_llm_batch_size(monkeypatch: pytest.MonkeyPatch, raw, size) -> None:
+    if raw is None:
+        monkeypatch.delenv("LLM_BATCH_SIZE", raising=False)
+    else:
+        monkeypatch.setenv("LLM_BATCH_SIZE", raw)
+    assert get_settings().llm_batch_size == size
+
+
+@pytest.mark.parametrize("raw", ["0", "-1", "2.5", "abc", "1e3"])
+def test_invalid_llm_batch_size_fails(monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
+    monkeypatch.setenv("LLM_BATCH_SIZE", raw)
+    with pytest.raises(ValueError, match="LLM_BATCH_SIZE"):
+        get_settings()
+
+
+@pytest.mark.parametrize(("raw", "value"), [(None, "off"), ("", "off"), ("off", "off"), ("ON", "on"), (" on ", "on")])
+def test_llm_reasoning(monkeypatch: pytest.MonkeyPatch, raw, value) -> None:
+    if raw is None:
+        monkeypatch.delenv("LLM_REASONING", raising=False)
+    else:
+        monkeypatch.setenv("LLM_REASONING", raw)
+    assert get_settings().llm_reasoning == value
+
+
+@pytest.mark.parametrize("raw", ["maybe", "true", "0"])
+def test_invalid_llm_reasoning_fails(monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
+    monkeypatch.setenv("LLM_REASONING", raw)
+    with pytest.raises(ValueError, match="LLM_REASONING"):
+        get_settings()
