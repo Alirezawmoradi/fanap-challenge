@@ -45,8 +45,9 @@ Classify each original message's category (and an LLM severity opinion) with an 
 
 ### Model
 1. **Default model: `nvidia/nemotron-3.5-super-vl:free`** (in `.env.example`). Gemma is unmeasured (two upstream 429s); Ultra was slower and missed one category. *(Q1)*
-2. **Reasoning off is tested in the dry run** (decision 15) and kept off only if it scores the same as reasoning on, on the same batch. *(Q2)*
-   - It's sent as OpenRouter's `reasoning: {"enabled": false}` **only when `LLM_REASONING=off`** is set. Without it the field is not sent, so other OpenAI-compatible providers (Groq, Ollama, …) never get an unknown parameter. *(Detail, mine.)*
+2. **Reasoning off everywhere** (dashboard and CLI), decided after the dry run (decision 15). *(Q2; dry-run decision: b.)*
+   - `LLM_REASONING` defaults to `off`. Off is sent as OpenRouter's `reasoning: {"enabled": false}`. `LLM_REASONING=on` sends no `reasoning` field, so the provider's default applies.
+   - How off is expressed to a provider that isn't OpenRouter (which may reject an unknown field): **open point 7**.
 
 ### Severity
 3. **High = rules OR LLM `high`, unchanged** (spec 04, decision 6), **plus a visible disagreement.** *(Q3: c)* New detail fields (API only, CLI unchanged):
@@ -109,14 +110,34 @@ Classify each original message's category (and an LLM severity opinion) with an 
     2. If either fails the JSON checks or exceeds the timeout, one batch of 15.
     3. Batch size and reasoning setting are fixed from that, and written into this spec with the measured latency.
     4. `LLM_TIMEOUT_SECONDS` default is set from the measured latency, with margin.
+
+    **Done (2026-12-18), 2 requests, both successful** (`scripts/dry_run.py`, prompt version 1; raw responses in `AI_LOGS/02-claude-code-sessions/05-dry-run/`). The batch: 30 sample originals, 5 templates per category of the approved labels, drawn with a fixed seed; 6 are high.
+
+    | | reasoning on | reasoning off |
+    |---|---|---|
+    | JSON | strict, all 30 rows valid | strict, all 30 rows valid |
+    | category | 30/30 | 30/30 |
+    | LLM severity | 29/30 (1 false high) | 28/30 (1 false high, 1 missed high) |
+    | combined severity (rules OR LLM) | identical in both modes | identical in both modes |
+    | latency | 90.1 s (8,764 reasoning tokens) | 6.7 s (0 reasoning tokens) |
+
+    - The shared false high is #278 `M7a1a4c16` ("money left my account but no payment-confirmation SMS"). The extra miss with reasoning off is #65 `Maf83bc6f` (a partial refund), which the rules alone mark high, so the combined result is unchanged; it would only show as `severity_disagreement`.
+    - **Decision: reasoning off everywhere, batch size 30, `LLM_TIMEOUT_SECONDS` default 60.**
+      - The graded outputs (categories and combined severity) were identical in both modes, and 29 vs 28 raw LLM severity on 30 messages is within noise.
+      - Reasoning costs 13× the time (one batch of 30 used the dashboard's whole 90 s budget) and adds timeout and truncation risk on a 50-request daily quota.
+      - Two modes would be one more thing to explain. No evidence for it, so no extra complexity.
+      - 60 s is about 9× the measured 6.7 s: generous, still well under the dashboard budget and nginx's 120 s.
+      - **Safety net:** the full sample run classifies the 313-message measurement set anyway (decision 7). If LLM severity there shows a real problem, this is revisited, and only what's needed is re-run.
+    - The 15-message step (2) was not needed: both responses were valid, and both came back within the 150 s request timeout.
 16. **Row-position keys everywhere:** `classify_rows` returns one result per input row, in order. Two rows sharing a `message_id` keep their own answers (spec 03 open point 3).
 
 ### Settings
 17. New env vars, read through `config.py`. Invalid values fail at startup, like spec 04 decision 16:
-    - `LLM_BATCH_SIZE` (int ≥ 1);
+    - `LLM_BATCH_SIZE` (int ≥ 1, default **30**, decision 15);
+    - `LLM_TIMEOUT_SECONDS` (number > 0, default **60**, decision 15; today's code defaults to 30 and crashes on an empty value);
     - `LLM_CACHE_PATH` (default `/cache/llm_cache.json` in Docker, `backend/.cache/llm_cache.json` locally, git-ignored);
     - `LLM_SEED_PATH` (default the committed seed; empty = disabled);
-    - `LLM_REASONING` (`off` or unset).
+    - `LLM_REASONING` (`off` or `on`, default `off`, decision 2).
     - The dashboard budget (90 s) is a constant passed by `api.py`, not an env var.
 18. **Tests never touch the network or the real cache.** `conftest.py`:
     - points `LLM_CACHE_PATH` at a temp dir;
@@ -148,7 +169,7 @@ Batching and keys:
 Prompt and delimiters:
 - A body containing `</message>` and `<script>` → escaped in the request; the tag structure stays intact.
 - The system prompt says customer text is data and never instructions (checked by test). How well the model follows it is *measured* (the injection rows in the measurement set), not unit-tested.
-- `reasoning` is sent only when `LLM_REASONING=off`.
+- `reasoning: {"enabled": false}` is sent for `LLM_REASONING=off` (the default) and not for `on` (open point 7 may narrow this to OpenRouter).
 
 Validation:
 - Strict JSON → accepted. One ```json fence → accepted. Prose + JSON, truncated (`finish_reason: "length"`), a list at top level → whole batch falls back.
@@ -195,13 +216,14 @@ Contracts:
 - The reference labels come from the same exports and are made by Claude Code by rule, so they measure fit to Sara's categories as written in the rule, not real support-team labels.
 - The seed only covers the two given exports. A new export is classified live or falls back.
 
-## Open points (resolved at approval)
+## Open points (1–6 resolved at approval; 7 open)
 1. "Good enough" bar → decision 8 (≥ 90 % and above the keyword baseline).
 2. Draft prefetch → decision 19 (removed now, test first, before the dry run).
 3. LLM high / rules not high → not flagged, only measured (decision 3).
 4. Category rule: A → delivery; B → as proposed; plus the step 6 / step 7 precedence fix (`05-category-labels.md`).
 5. **For the drafts spec (carried):** block *promises* of money, refunds, amounts or dates, not *mentions*. "We're checking your refund status" is allowed; "your money will be returned" is not. Otherwise almost every reply to a refund message gets blocked: in the comparison, both models' drafts would have been blocked by a plain word check (Super's «بازگشت وجه», Ultra's order ID and «تسویه مبلغ»).
 6. `category_source` → decision 20.
+7. **Reasoning off on other providers** (raised after the dry run). OpenAI's API rejects unknown request fields, and other OpenAI-compatible providers may too, so sending `reasoning` to them would make every batch fail and fall back to the rules. Proposal: send `reasoning: {"enabled": false}` only when `LLM_BASE_URL` is on `openrouter.ai`; elsewhere send nothing, so the provider's default applies.
 
 ## Acceptance
 - All the tests above pass, plus decision 19's (no draft request during `/api/analyze`) and decision 20's (`category_source` per path). Existing tests still pass, with only the call sites changed by `classify_rows`'s new inputs (no expected value changes).
