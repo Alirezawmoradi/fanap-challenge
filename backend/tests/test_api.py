@@ -95,3 +95,18 @@ def test_api_does_not_start_with_an_invalid_sla(monkeypatch) -> None:
     with pytest.raises(ValueError, match="URGENT_SLA_BUSINESS_HOURS"):
         with TestClient(app):
             pass
+
+
+# --- Spec 05, decision 19 (audit 9): drafts only on click, never prefetched on upload ---
+
+def test_upload_never_prefetches_drafts(monkeypatch) -> None:
+    import app.analysis as analysis
+
+    # Record only that it was called: its arguments include Settings, whose repr holds the API key.
+    calls: list[bool] = []
+    monkeypatch.setattr(analysis, "prefetch", lambda *args, **kwargs: calls.append(True))
+    # MESSY_CSV has an unanswered double charge (M1) that is overdue at `now`, so a prefetch
+    # would have something to draft.
+    body = _post(MESSY_CSV)
+    assert "M1" in body["urgent_message_ids"]
+    assert calls == []
