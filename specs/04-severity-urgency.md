@@ -170,6 +170,14 @@ Invariant:
 ## Known limitations
 - The rules are fitted to these exports' phrasing (decision 9). The reference set comes from the same data, so agreement with it is a consistency check, not a measure of how well the rules generalize.
 - The tone split uses a phrase rule found in this data (8 request-as-thanks phrases). It describes how the hint was noised in these exports; it is not a claim about customers in general.
+- **Out-of-data probes from code review** (made-up messages, not in either export). All five came out high on the first version of the rules:
+  1. "کد تخفیفم گم شده" (a lost discount code). **Fixed:** "گم شده" / "gom shode" only counts next to a parcel word (بسته, مرسوله, پست, baste, parcel).
+  2. "رمزم گم شده" (a forgotten password). **Fixed:** same rule.
+  3. "Is this a hack to get free shipping?" **Fixed:** "hack" / "هک" only counts next to an account word (حساب, account, hesab).
+  4. "این محصول اصلاً خطرناک نیست، فقط رنگش فرق داره" (it is *not* dangerous). **Not fixed.**
+  5. "The charger is not dangerous, just slow". **Not fixed.**
+  - Negation (4, 5) is deliberately not patched with regex. Negation rules are brittle in Persian and English, and a missed negation errs on the safe side (a false alarm, not a missed urgent message). Both are strict `xfail` tests in `test_severity.py`. The real fix is the classification spec's LLM; the remaining problem is that rules OR LLM still flags them, so that spec must decide how an LLM "not high" with a negated danger word is handled.
+  - The two fixes kept 0 disagreements with `04-severity-labels.md` on all 900 originals.
 
 ## Open points (resolved)
 1. **Attention membership in the API:** `needs_attention: bool` added (decision 19). *(Approved.)*
