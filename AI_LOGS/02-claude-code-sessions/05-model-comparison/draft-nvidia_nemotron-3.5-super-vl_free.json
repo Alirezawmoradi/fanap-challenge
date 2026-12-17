@@ -1,0 +1,33 @@
+{
+  "mode": "draft",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "latency_s": 4.84,
+  "http_status": 200,
+  "usage": {
+    "prompt_tokens": 205,
+    "completion_tokens": 329,
+    "total_tokens": 534,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 293,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "Nvidia",
+  "finish_reason": "stop",
+  "content": "سلام، پیام شما دریافت شد و توسط تیم مربوطه بررسی می‌شود. موضوع بازگشت وجه پیگیری می‌گردد و در صورت نیاز با شما تماس خواهیم گرفت.",
+  "had_reasoning": true
+}

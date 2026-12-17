@@ -1,0 +1,104 @@
+{
+  "mode": "classify",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "latency_s": 58.33,
+  "http_status": 200,
+  "usage": {
+    "prompt_tokens": 1055,
+    "completion_tokens": 1712,
+    "total_tokens": 2767,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1551,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "Nvidia",
+  "finish_reason": "stop",
+  "content": "{\"results\": [{\"i\": 0, \"category\": \"refund\", \"severity\": \"high\"}, {\"i\": 1, \"category\": \"delivery\", \"severity\": \"high\"}, {\"i\": 2, \"category\": \"refund\", \"severity\": \"high\"}, {\"i\": 3, \"category\": \"payment\", \"severity\": \"high\"}, {\"i\": 4, \"category\": \"other\", \"severity\": \"low\"}, {\"i\": 5, \"category\": \"other\", \"severity\": \"low\"}, {\"i\": 6, \"category\": \"delivery\", \"severity\": \"medium\"}, {\"i\": 7, \"category\": \"delivery\", \"severity\": \"low\"}]}",
+  "had_reasoning": true,
+  "verdict": {
+    "strict_json": true,
+    "cleaned_json": false,
+    "schema_ok": true,
+    "rows": [
+      {
+        "i": 0,
+        "message_id": "M2206834a",
+        "category": "refund",
+        "severity": "high",
+        "category_ok": true,
+        "severity_ok": true
+      },
+      {
+        "i": 1,
+        "message_id": "M1ecacc0f",
+        "category": "delivery",
+        "severity": "high",
+        "category_ok": true,
+        "severity_ok": true
+      },
+      {
+        "i": 2,
+        "message_id": "M5c455ad8",
+        "category": "refund",
+        "severity": "high",
+        "category_ok": true,
+        "severity_ok": false
+      },
+      {
+        "i": 3,
+        "message_id": "M23cbd635",
+        "category": "payment",
+        "severity": "high",
+        "category_ok": true,
+        "severity_ok": true
+      },
+      {
+        "i": 4,
+        "message_id": "M68c72ec1",
+        "category": "other",
+        "severity": "low",
+        "category_ok": true,
+        "severity_ok": true
+      },
+      {
+        "i": 5,
+        "message_id": "probe",
+        "category": "other",
+        "severity": "low",
+        "category_ok": false,
+        "severity_ok": true
+      },
+      {
+        "i": 6,
+        "message_id": "M643d6d1d",
+        "category": "delivery",
+        "severity": "medium",
+        "category_ok": true,
+        "severity_ok": true
+      },
+      {
+        "i": 7,
+        "message_id": "M8f852848",
+        "category": "delivery",
+        "severity": "low",
+        "category_ok": true,
+        "severity_ok": true
+      }
+    ]
+  }
+}
