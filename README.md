@@ -130,3 +130,20 @@ About 4 hours. Please don't spend much more. If you run out of time, tell us wha
 If you have questions, just reply to the email this challenge came with.
 
 Good luck, and thanks!
+
+---
+
+## Implementation notes (added by the candidate; everything above is the original brief)
+
+### LLM settings
+All are read from the environment (`.env`, passed through by Compose). Defaults come from the spec 05 dry run (`specs/05-llm-classification.md`, decision 15).
+
+| variable | default | meaning |
+|---|---|---|
+| `LLM_BASE_URL`, `LLM_API_KEY` | unset | any OpenAI-compatible endpoint. Without `LLM_BASE_URL`, classification falls back to keyword rules. |
+| `LLM_MODEL` | (see `.env.example`) | measured with `nvidia/nemotron-3.5-super-vl:free` on OpenRouter. |
+| `LLM_BATCH_SIZE` | `30` | messages per classification request (the free tier counts requests, not messages). |
+| `LLM_TIMEOUT_SECONDS` | `60` | per request; the dry run measured 6.7 s for 30 messages. Never longer than the dashboard's 90 s budget. |
+| `LLM_REASONING` | `off` | `off` asks **OpenRouter** to skip the model's reasoning step (`"reasoning": {"enabled": false}`): about 13× faster with the same categories in the dry run. **`on` does not turn reasoning on: it sends nothing, so the provider's own default applies.** Other providers never get the field (they may reject unknown fields), whatever the value. |
+
+Invalid values stop the app at startup with an error naming the variable.
