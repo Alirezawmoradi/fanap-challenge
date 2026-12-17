@@ -3,6 +3,8 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import pytest
+
 from app.sla import business_hours_between, business_minutes_between
 
 
@@ -172,3 +174,32 @@ def test_partial_minute_rounds_down() -> None:
 def test_hours_wrapper_matches_minutes() -> None:
     start, end = _utc(2026, 10, 26, 10, 0), _utc(2026, 10, 26, 13, 30)
     assert business_hours_between(start, end) == business_minutes_between(start, end) / 60
+
+
+# Naive datetimes (spec 01, decision 6): no silent guess about which timezone they are in
+
+
+def test_naive_start_raises() -> None:
+    with pytest.raises(ValueError, match="naive"):
+        business_minutes_between(datetime(2026, 10, 24, 9, 0), _teh(2026, 10, 24, 11, 0))
+
+
+def test_naive_end_raises() -> None:
+    with pytest.raises(ValueError, match="naive"):
+        business_minutes_between(_teh(2026, 10, 24, 9, 0), datetime(2026, 10, 24, 11, 0))
+
+
+def test_both_naive_raise_even_for_empty_or_reversed_interval() -> None:
+    # The "end <= start -> 0" shortcut must not hide naive input.
+    naive = datetime(2026, 10, 24, 9, 0)
+    with pytest.raises(ValueError, match="naive"):
+        business_minutes_between(naive, naive)
+    with pytest.raises(ValueError, match="naive"):
+        business_minutes_between(naive + timedelta(hours=2), naive)
+    with pytest.raises(ValueError, match="naive"):
+        business_minutes_between(naive, naive + timedelta(hours=2))
+
+
+def test_hours_wrapper_raises_on_naive() -> None:
+    with pytest.raises(ValueError, match="naive"):
+        business_hours_between(datetime(2026, 10, 24, 9, 0), datetime(2026, 10, 24, 11, 0))

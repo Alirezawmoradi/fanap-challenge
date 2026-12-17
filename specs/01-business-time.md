@@ -20,6 +20,7 @@ Count how many business minutes a message has waited, so urgency and the "minute
 3. Rounded down: 119 min 59 s counts as 119.
 4. Add `tzdata` to requirements (Windows and slim images may lack the tz database).
 5. Building opening/closing times with `datetime.combine(day, 09:00, tzinfo=Asia/Tehran)` is safe because there is no DST since 1402: no local time is skipped or repeated. If DST ever returns, this must be revisited. A test checks that the zone is +03:30 in both winter and summer.
+6. Naive datetimes (no timezone) raise `ValueError`, checked before anything else, so even an empty or reversed interval doesn't hide them. Python's `astimezone()` would otherwise treat them as the server's local time, which differs between a Windows laptop, the Docker container (UTC) and production: a silent, machine-dependent error in deadlines. Callers must pass timezone-aware values (ingest parses to UTC, `parse_now` returns UTC).
 
 ## Edge cases (each one is a test)
 - Wed 16:30 → deadline Sat 10:30.
@@ -30,6 +31,7 @@ Count how many business minutes a message has waited, so urgency and the "minute
 - 1405/01/25 (Tue 2026-04-14): the day before the eval export. 1405/06/01 (Sun 2026-08-23): the day before the sample export.
 - A holiday outside Farvardin (1405/08/24 = Sun 2026-11-15).
 - Empty or reversed interval → 0.
+- Naive start, end or both → `ValueError` (also for an empty or reversed interval, and through `business_hours_between`).
 
 ## Out of scope
 - Holidays of other years (the brief gives 1405 only).
