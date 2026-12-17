@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 import os
 from dataclasses import dataclass, field
+from pathlib import Path
 
 CATEGORIES: tuple[str, ...] = (
     "delivery",
@@ -20,6 +21,9 @@ DEFAULT_SLA_BUSINESS_HOURS = 2.0  # the brief: serious problems get a reply with
 DEFAULT_LLM_TIMEOUT_SECONDS = 60.0
 DEFAULT_LLM_BATCH_SIZE = 30
 LLM_REASONING_VALUES = ("off", "on")
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+DEFAULT_LLM_CACHE_PATH = BACKEND_DIR / ".cache" / "llm_cache.json"  # git-ignored; Compose uses a volume
+DEFAULT_LLM_SEED_PATH = BACKEND_DIR / "app" / "llm_seed.json"       # committed, read-only (decision 10)
 
 
 @dataclass(frozen=True)
@@ -33,6 +37,8 @@ class Settings:
     llm_batch_size: int
     # "off": ask OpenRouter to skip reasoning; "on": send nothing, the provider's default applies.
     llm_reasoning: str
+    llm_cache_path: Path
+    llm_seed_path: Path | None  # None = seed disabled
 
     @property
     def urgent_sla_minutes(self) -> int:
@@ -97,6 +103,20 @@ def _llm_reasoning() -> str:
     return raw
 
 
+def _llm_cache_path() -> Path:
+    """LLM_CACHE_PATH: unset or empty -> backend/.cache/llm_cache.json (spec 05, decision 17)."""
+    raw = os.environ.get("LLM_CACHE_PATH", "").strip()
+    return Path(raw) if raw else DEFAULT_LLM_CACHE_PATH
+
+
+def _llm_seed_path() -> Path | None:
+    """LLM_SEED_PATH: unset -> the committed seed; set but empty -> disabled (spec 05, decision 17)."""
+    if "LLM_SEED_PATH" not in os.environ:
+        return DEFAULT_LLM_SEED_PATH
+    raw = os.environ["LLM_SEED_PATH"].strip()
+    return Path(raw) if raw else None
+
+
 def get_settings() -> Settings:
     return Settings(
         urgent_sla_business_hours=_sla_business_hours(),
@@ -106,4 +126,6 @@ def get_settings() -> Settings:
         llm_timeout_seconds=_llm_timeout_seconds(),
         llm_batch_size=_llm_batch_size(),
         llm_reasoning=_llm_reasoning(),
+        llm_cache_path=_llm_cache_path(),
+        llm_seed_path=_llm_seed_path(),
     )

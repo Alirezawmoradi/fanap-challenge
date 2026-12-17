@@ -15,8 +15,11 @@ does not work.",,low
 
 
 @pytest.fixture(autouse=True)
-def _no_llm(monkeypatch: pytest.MonkeyPatch) -> None:
+def _no_llm(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.delenv("LLM_BASE_URL", raising=False)
+    # Spec 05, decision 18: never the real cache, and the seed off, so keyword-path numbers hold.
+    monkeypatch.setenv("LLM_CACHE_PATH", str(tmp_path / "llm_cache.json"))
+    monkeypatch.setenv("LLM_SEED_PATH", "")
     monkeypatch.delenv("LLM_API_KEY", raising=False)  # no test may see a real key
     monkeypatch.setenv("URGENT_SLA_BUSINESS_HOURS", "2")
 
