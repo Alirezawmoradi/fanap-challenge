@@ -13,9 +13,17 @@ def is_business_day(day: datetime) -> bool:
 
 
 def business_hours_between(start: datetime, end: datetime) -> float:
-    """Number of business hours in the half-open interval ``[start, end)``."""
+    """Business hours in ``[start, end)``; thin wrapper kept for existing callers."""
+    return business_minutes_between(start, end) / 60.0
+
+
+def business_minutes_between(start: datetime, end: datetime) -> int:
+    """Whole business minutes in the half-open interval ``[start, end)``.
+
+    Rounded down: a message has not waited 120 minutes until the full 120 have passed.
+    """
     if end <= start:
-        return 0.0
+        return 0
 
     # All timestamps are normalized to local time upstream
     start = start.astimezone(timezone.utc)
@@ -33,4 +41,4 @@ def business_hours_between(start: datetime, end: datetime) -> float:
                 total += hi - lo
         day += timedelta(days=1)
 
-    return total.total_seconds() / 3600.0
+    return int(total.total_seconds() // 60)
