@@ -55,7 +55,9 @@ Load every message of the export, with correct UTC timestamps, without silently 
     - Ingest keeps both values **as they are** (no correction).
     - **The urgency spec must treat such a message as answered.**
 12. **Where warnings go** *(Q12: default)*:
-    - **API:** a new optional key `warnings` in the `/api/analyze` response (a list of objects: `code`, `message`, `message_ids`).
+    - **API:** a new key `warnings` in the `/api/analyze` response: a list of objects (`code`, `message`, `message_ids`).
+      - **Always present**, possibly empty (`[]` for a clean file), so the frontend never has to check whether the key exists. *(Decided while writing the tests, approved.)*
+      - **`blank_rows`** has its **count in `message`** and `message_ids: []`, because blank rows have no id. *(Decided while writing the tests, approved.)*
     - **CLI:** `out.json` keys are **unchanged**, and the stdout line is unchanged. Warnings go to **stderr**.
 13. **Interface.** `load_messages(source) -> DataFrame` keeps its signature for existing callers. A new function returns `(DataFrame, warnings)`, and `analyze()` uses it to pass warnings on.
 
