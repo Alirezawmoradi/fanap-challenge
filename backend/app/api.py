@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import io
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Any
 
 from pydantic import BaseModel
@@ -9,9 +11,18 @@ from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from .analysis import analyze_with_warnings, parse_now
+from .config import get_settings
 from .drafts import generate
 
-app = FastAPI(title="Bazarcheh Support Triage", version="0.3.0")
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    # Read settings once at startup so a bad value (e.g. URGENT_SLA_BUSINESS_HOURS=abc) stops the
+    # server instead of failing every request (spec 04, decision 16).
+    get_settings()
+    yield
+
+
+app = FastAPI(title="Bazarcheh Support Triage", version="0.3.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
