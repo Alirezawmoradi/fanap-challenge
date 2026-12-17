@@ -9,7 +9,7 @@ import pandas as pd
 
 from .classify import classify_messages
 from .config import Settings, get_settings
-from .dedup import mark_duplicates
+from .dedup import original_positions
 from .drafts import prefetch
 from .ingest import IngestWarning, read_export
 from .orders import extract_order_ref
@@ -35,15 +35,16 @@ def enrich(df: pd.DataFrame, now: datetime, settings: Settings) -> pd.DataFrame:
     """Add order_ref, duplicate_of, category and is_urgent columns."""
     df = df.copy()
     df["order_ref"] = [extract_order_ref(o, b) for o, b in zip(df["order_ref"], df["body"])]
-    df["duplicate_of"] = mark_duplicates(df)
+    original_pos = original_positions(df)
+    ids = df["message_id"].tolist()
+    df["duplicate_of"] = [None if p is None else ids[p] for p in original_pos]
 
     canonical = df["duplicate_of"].isna()
-    categories = classify_messages(df[canonical], settings)
-    by_id = dict(zip(df.loc[canonical, "message_id"], categories))
-    df["category"] = [
-        by_id[dup if dup is not None else mid]
-        for mid, dup in zip(df["message_id"], df["duplicate_of"])
-    ]
+    categories = classify_messages(df[canonical], settings).tolist()
+    # Spec 03, rule 10: copy categories to resends by row position, not by
+    # message_id, so two rows sharing an id can't overwrite each other.
+    by_pos = dict(zip((i for i, c in enumerate(canonical) if c), categories))
+    df["category"] = [by_pos[i if p is None else p] for i, p in enumerate(original_pos)]
 
     df["is_urgent"] = [
         bool(is_canonical)

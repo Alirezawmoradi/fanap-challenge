@@ -1,48 +1,60 @@
-"""Duplicate detection: the same customer resending the same text."""
+"""Duplicate detection: the same customer resending the same text (spec 03)."""
 from __future__ import annotations
-
-import re
-import unicodedata
 
 import pandas as pd
 
-_WHITESPACE = re.compile(r"\s+")
+from .normalize import comparison_key, strip_invisible, to_latin_digits
 
 
 def normalize_body(text: str) -> str:
-    """Canonical form of a message body used for duplicate comparison.
+    """Comparison key of a message body (spec 03, rules 1-3). Never for display."""
+    return comparison_key(text)
 
-    Applies Unicode NFC composition, collapses runs of whitespace (spaces,
-    tabs, newlines) to a single space, trims, and lower-cases.
+
+def normalize_customer(customer_id: str) -> str:
+    """Spec 03, rule 4: trim, drop invisible characters, Latin digits."""
+    return to_latin_digits(strip_invisible(customer_id or ""))
+
+
+def dedup_key(customer_id: str, body: str) -> str | None:
+    """Group key, or ``None`` when the row can never be a duplicate (rule 9)."""
+    customer = normalize_customer(customer_id)
+    text = normalize_body(body)
+    if not customer or not text:
+        return None
+    return f"{customer}|{text}"
+
+
+def original_positions(df: pd.DataFrame) -> list[int | None]:
+    """Row position (0-based) of each resend's original, ``None`` for originals.
+
+    The earliest ``received_at`` in each group is the original; ties keep file
+    order; an unknown time (NaT) sorts last, so it is the original only if the
+    whole group is NaT (rules 6-9). Positions, not ids, so rows sharing a
+    ``message_id`` stay apart (rule 10).
     """
-    text = unicodedata.normalize("NFC", text or "")
-    text = _WHITESPACE.sub(" ", text)
-    return text.strip().lower()
+    keys = [dedup_key(c, b) for c, b in zip(df["customer_id"], df["body"])]
+    order = pd.DataFrame(
+        {"received_at": df["received_at"].to_numpy(), "_key": keys, "_pos": range(len(df))}
+    ).sort_values(["received_at", "_pos"], kind="stable", na_position="last")
 
-
-def dedup_key(customer_id: str, body: str) -> str:
-    return f"{(customer_id or '').strip()}|{normalize_body(body)}"
+    original_for_key: dict[str, int] = {}
+    result: list[int | None] = [None] * len(df)
+    for pos, key in zip(order["_pos"], order["_key"]):
+        if key is None:
+            continue
+        if key in original_for_key:
+            result[pos] = original_for_key[key]
+        else:
+            original_for_key[key] = pos
+    return result
 
 
 def mark_duplicates(df: pd.DataFrame) -> pd.Series:
-    """Return a Series (aligned to ``df``) with the canonical message_id for
-    duplicates and ``None`` for canonical messages.
-
-    The earliest received message in each group is canonical; ties keep file
-    order.
-    """
-    keys = [dedup_key(c, b) for c, b in zip(df["customer_id"], df["body"])]
-    order = df.assign(_key=keys, _pos=range(len(df))).sort_values(
-        ["received_at", "_pos"], kind="stable"
+    """Series aligned to ``df``: the original's message_id for resends, ``None`` for originals."""
+    ids = df["message_id"].tolist()
+    return pd.Series(
+        [None if p is None else ids[p] for p in original_positions(df)],
+        index=df.index,
+        dtype=object,
     )
-
-    canonical_for_key: dict[str, str] = {}
-    duplicate_of: dict[int, str | None] = {}
-    for idx, key, message_id in zip(order.index, order["_key"], order["message_id"]):
-        if key in canonical_for_key:
-            duplicate_of[idx] = canonical_for_key[key]
-        else:
-            canonical_for_key[key] = message_id
-            duplicate_of[idx] = None
-
-    return pd.Series([duplicate_of[i] for i in df.index], index=df.index, dtype=object)
