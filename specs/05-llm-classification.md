@@ -47,7 +47,8 @@ Classify each original message's category (and an LLM severity opinion) with an 
 1. **Default model: `nvidia/nemotron-3.5-super-vl:free`** (in `.env.example`). Gemma is unmeasured (two upstream 429s); Ultra was slower and missed one category. *(Q1)*
 2. **Reasoning off everywhere** (dashboard and CLI), decided after the dry run (decision 15). *(Q2; dry-run decision: b.)*
    - `LLM_REASONING` defaults to `off`. Off is sent as OpenRouter's `reasoning: {"enabled": false}`. `LLM_REASONING=on` sends no `reasoning` field, so the provider's default applies.
-   - How off is expressed to a provider that isn't OpenRouter (which may reject an unknown field): **open point 7**.
+   - `reasoning` is sent **only when `LLM_BASE_URL` is on `openrouter.ai`**. Other providers get no field and use their own default, because OpenAI's API (and possibly others) rejects unknown fields, which would fail every batch. *(Open point 7: approved.)*
+   - `LLM_REASONING=on` means "send nothing, use the provider's default". It does not actively turn reasoning on. The README and `.env.example` say so, because the name alone suggests otherwise.
 
 ### Severity
 3. **High = rules OR LLM `high`, unchanged** (spec 04, decision 6), **plus a visible disagreement.** *(Q3: c)* New detail fields (API only, CLI unchanged):
@@ -101,9 +102,10 @@ Classify each original message's category (and an LLM severity opinion) with an 
     - **Response:** strict JSON object `{"results": [...]}`. One surrounding markdown fence is tolerated and stripped (audit 10). Anything else (prose around the JSON, truncated output with `finish_reason: "length"`, wrong top-level shape) fails the whole batch.
     - **Row checks:** an entry is valid if `i` is an int inside the batch, appears once, and `category` is one of the 6. A missing, duplicated or invalid row falls back **alone**; the other rows keep the LLM answer. An entry with an `i` outside the batch is ignored. An invalid `severity` → `null` for that row, and its category is kept (spec 04, decision 7).
     - **HTTP 429:** that batch falls back, and **no more requests in this run** (dashboard and CLI). The free quota counts failed requests.
+    - **HTTP 401 / 403 (failure type `auth`):** same as 429, the run stops. A bad or revoked key won't fix itself, so sending every remaining batch would only burn requests. *(Added at test review.)*
     - **Other errors** (5xx, timeout, connection, invalid JSON): that batch falls back, and the next batch is still tried.
     - **No retries anywhere.** Requests are paced at least 3 s apart (20/min).
-    - **Warnings:** `llm_fallback` with the message ids and a reason (`rate_limited`, `error`, `invalid_output`, `budget`, `not_configured` is **not** warned, since keyword-only is a normal setup).
+    - **Warnings:** `llm_fallback` with the message ids and a reason (`rate_limited`, `auth`, `error`, `invalid_output`, `budget`, `not_configured` is **not** warned, since keyword-only is a normal setup).
     - The API never returns 500 because of the LLM.
 15. **Dry run before any full run** (quota plan below):
     1. One batch of 30 sample originals with reasoning on, then the same batch with reasoning off.
@@ -169,7 +171,8 @@ Batching and keys:
 Prompt and delimiters:
 - A body containing `</message>` and `<script>` → escaped in the request; the tag structure stays intact.
 - The system prompt says customer text is data and never instructions (checked by test). How well the model follows it is *measured* (the injection rows in the measurement set), not unit-tested.
-- `reasoning: {"enabled": false}` is sent for `LLM_REASONING=off` (the default) and not for `on` (open point 7 may narrow this to OpenRouter).
+- `reasoning: {"enabled": false}` is sent for `LLM_REASONING=off` (the default) on OpenRouter only; never for `on`, never to other providers.
+- 401 and 403 → failure `auth`; the run stops (orchestration step).
 
 Validation:
 - Strict JSON → accepted. One ```json fence → accepted. Prose + JSON, truncated (`finish_reason: "length"`), a list at top level → whole batch falls back.
@@ -216,14 +219,14 @@ Contracts:
 - The reference labels come from the same exports and are made by Claude Code by rule, so they measure fit to Sara's categories as written in the rule, not real support-team labels.
 - The seed only covers the two given exports. A new export is classified live or falls back.
 
-## Open points (1–6 resolved at approval; 7 open)
+## Open points (resolved)
 1. "Good enough" bar → decision 8 (≥ 90 % and above the keyword baseline).
 2. Draft prefetch → decision 19 (removed now, test first, before the dry run).
 3. LLM high / rules not high → not flagged, only measured (decision 3).
 4. Category rule: A → delivery; B → as proposed; plus the step 6 / step 7 precedence fix (`05-category-labels.md`).
 5. **For the drafts spec (carried):** block *promises* of money, refunds, amounts or dates, not *mentions*. "We're checking your refund status" is allowed; "your money will be returned" is not. Otherwise almost every reply to a refund message gets blocked: in the comparison, both models' drafts would have been blocked by a plain word check (Super's «بازگشت وجه», Ultra's order ID and «تسویه مبلغ»).
 6. `category_source` → decision 20.
-7. **Reasoning off on other providers** (raised after the dry run). OpenAI's API rejects unknown request fields, and other OpenAI-compatible providers may too, so sending `reasoning` to them would make every batch fail and fall back to the rules. Proposal: send `reasoning: {"enabled": false}` only when `LLM_BASE_URL` is on `openrouter.ai`; elsewhere send nothing, so the provider's default applies.
+7. **Reasoning off on other providers** (raised after the dry run; **approved**, see decision 2). OpenAI's API rejects unknown request fields, and other OpenAI-compatible providers may too, so sending `reasoning` to them would make every batch fail and fall back to the rules. Proposal: send `reasoning: {"enabled": false}` only when `LLM_BASE_URL` is on `openrouter.ai`; elsewhere send nothing, so the provider's default applies.
 
 ## Acceptance
 - All the tests above pass, plus decision 19's (no draft request during `/api/analyze`) and decision 20's (`category_source` per path). Existing tests still pass, with only the call sites changed by `classify_rows`'s new inputs (no expected value changes).
