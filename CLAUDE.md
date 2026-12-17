@@ -107,6 +107,14 @@ Free-tier limits are small. Deduplicate first, then classify only the originals,
 - Every minute the frontend sends the browser's `Date.now()` as `now` to the backend (QA freezes the browser clock). The backend computes business minutes from cached classifications with no LLM call. Business-time logic lives in one place only (backend).
 - `urgent-count` must equal the number of attention rows with `data-business-minutes-left <= 0`.
 
+## Method: SDD → TDD
+
+- Spec-driven, following my user-level SDD rules (questions grounded in the code → short spec → my OK). In this project, also save every approved spec to `specs/NN-<feature>.md` (what will be built, what won't, decisions with my answers, edge cases, acceptance criteria, open points) and commit it before the tests. Reviewers read these files, so the decisions must be visible in the repo, not only in chat. Tests and code must trace back to the spec.
+- Then TDD: failing tests from the spec (red) → minimal code to pass (green) → refactor. Commit tests separately from the implementation.
+- You draft tests, but I verify their expected values independently before you implement. Never change a test's expected value to make code pass; if you think a test is wrong, stop and tell me why.
+- Where unit tests don't fit (LLM classification quality, UI look), measure or check by eye, and say so.
+- `WRITEUP.md` must describe this method (SDD + TDD, and why the AI didn't run the whole loop alone).
+
 ## Working rules
 
 - Work in small steps, one concern per change. Commit after each step.
