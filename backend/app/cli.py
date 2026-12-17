@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 
-from .analysis import analyze, parse_now
+from .analysis import analyze_with_warnings, parse_now
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -28,7 +28,11 @@ def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
 
     if args.command == "analyze":
-        report = analyze(args.input, now=parse_now(args.now))
+        report, warnings = analyze_with_warnings(args.input, now=parse_now(args.now))
+        # Warnings go to stderr so out.json and the stdout line stay exactly as before (spec 02).
+        for w in warnings:
+            ids = f" ({', '.join(w['message_ids'])})" if w["message_ids"] else ""
+            print(f"warning [{w['code']}]: {w['message']}{ids}", file=sys.stderr)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         print(

@@ -8,7 +8,7 @@ from pydantic import BaseModel
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from .analysis import analyze, parse_now
+from .analysis import analyze_with_warnings, parse_now
 from .drafts import generate
 
 app = FastAPI(title="Bazarcheh Support Triage", version="0.3.0")
@@ -39,9 +39,13 @@ async def analyze_upload(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=f"invalid 'now': {exc}") from exc
     try:
-        return analyze(io.BytesIO(content), now=reference_time, include_details=True, prefetch_drafts=True)
+        report, warnings = analyze_with_warnings(
+            io.BytesIO(content), now=reference_time, include_details=True, prefetch_drafts=True
+        )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    report["warnings"] = warnings  # always present, possibly empty (spec 02)
+    return report
 
 
 class DraftRequest(BaseModel):
