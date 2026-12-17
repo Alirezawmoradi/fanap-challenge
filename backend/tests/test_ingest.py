@@ -55,6 +55,14 @@ def _codes(warnings: list[dict]) -> dict[str, dict]:
         # surrounding whitespace and invisible characters
         ("\u200f 1405/06/01 23:20\u200c\u00a0", "2026-08-23T19:50:00Z"),
         ("  2026-08-22T08:58:00Z\t", "2026-08-22T08:58:00Z"),
+        # common unambiguous variants (review fix (b))
+        ("1405/6/1 23:20", "2026-08-23T19:50:00Z"),  # one-digit month and day
+        ("1405/06/1 23:20", "2026-08-23T19:50:00Z"),
+        ("1405/6/01 23:20", "2026-08-23T19:50:00Z"),
+        ("۱۴۰۵/۶/۱ ۲۳:۲۰", "2026-08-23T19:50:00Z"),
+        ("1405/06/01   23:20", "2026-08-23T19:50:00Z"),  # several spaces before the time
+        ("2026-08-22 08:58:00Z", "2026-08-22T08:58:00Z"),  # space instead of T
+        ("2026-08-22 12:28:00+03:30", "2026-08-22T08:58:00Z"),
     ],
 )
 def test_parse_timestamp(raw: str, expected: str) -> None:
@@ -82,6 +90,10 @@ def test_parse_timestamp_empty_is_none(raw: str) -> None:
         "1405/06/01 23:60",
         "1405/06/01",  # no time
         "2026-13-01T00:00:00Z",
+        "1405/6/1",  # one-digit month/day, still no time
+        "1405/006/01 23:20",  # three-digit month
+        "1405/06/0123:20",  # no space between date and time
+        "2026-08-22  08:58:00Z",  # two spaces in ISO
     ],
 )
 def test_parse_timestamp_unreadable_raises(raw: str) -> None:
@@ -121,6 +133,14 @@ def test_jalali_answered_at_counts_as_answered() -> None:
 def test_bad_received_at_keeps_row_with_unknown_time() -> None:
     df, warnings = read_export(_csv(_row("M1"), _row("M2", "yesterday", severity="high"), _row("M3")))
     assert list(df["message_id"]) == ["M1", "M2", "M3"]
+    assert pd.isna(df.loc[1, "received_at"])
+    assert _codes(warnings)["bad_received_at"]["message_ids"] == ["M2"]
+
+
+def test_empty_received_at_keeps_row_with_unknown_time() -> None:
+    # Spec 02 rule 7: empty is as unknown as unreadable.
+    df, warnings = read_export(_csv(_row("M1"), _row("M2", received="", severity="high")))
+    assert list(df["message_id"]) == ["M1", "M2"]
     assert pd.isna(df.loc[1, "received_at"])
     assert _codes(warnings)["bad_received_at"]["message_ids"] == ["M2"]
 

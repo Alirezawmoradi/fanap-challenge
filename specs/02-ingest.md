@@ -29,8 +29,11 @@ Load every message of the export, with correct UTC timestamps, without silently 
 ## Rules and decisions (with your answers)
 1. **Jalali timestamps are Tehran local time** (Asia/Tehran, +03:30), converted to UTC. *(Q1: default)*
 2. **Accepted formats** *(Q2: default)*:
-   - ISO-8601 with `Z` or an offset.
-   - Jalali `YYYY/MM/DD HH:MM`, optional `:SS`, digits Latin, Persian or Arabic-Indic.
+   - ISO-8601 with `Z` or an offset. A single space instead of `T` is accepted (`2026-08-22 08:58:00Z`). *(Review fix (b), approved.)*
+   - Jalali `YYYY/M/D HH:MM`, optional `:SS`, digits Latin, Persian or Arabic-Indic.
+     - Month and day may have one or two digits (`1405/6/1`, `1405/06/01`). *(Review fix (b), approved.)*
+     - Date and time are separated by one or more spaces. *(Review fix (b), approved.)*
+     - Hour, minute and second stay two digits.
    - Surrounding whitespace and invisible characters (ZWNJ, ZWJ, RLM/LRM, NBSP, BOM) are tolerated.
    - Anything else is **unparseable** (rules 7 and 8).
 3. **ISO without an offset** is read as UTC, like the rest of the export. *(Q3: default)*
@@ -40,7 +43,7 @@ Load every message of the export, with correct UTC timestamps, without silently 
    - A date that doesn't exist is unparseable. Examples: `1405/12/30` (1405 is not a leap year), `1405/07/31`, `1405/13/01`.
 5. **Fully blank rows** are not messages. They are dropped, get no `messages[]` entry, and their count is reported as a warning. *(Q5: default)*
 6. **A row with an empty `message_id` but other fields filled** is treated the same way: dropped and counted, because it can't appear in `messages[]` without an id. *(Q6: default)*
-7. **Unparseable `received_at`** *(Q7)*:
+7. **Unparseable or empty `received_at`** *(Q7)*. An empty `received_at` in a row that isn't blank is as unknown as an unreadable one, so it is handled the same way. *(Decided while coding, approved.)*
    - The row is **kept** in `messages[]` (contract: one entry per message), with `received_at` unknown (NaT) and `is_urgent: false` (no clock can be computed).
    - A warning lists the message ids.
    - **A high-severity message with an unknown `received_at` must still appear in the attention list, flagged "time unknown". It must never disappear.** That part is frontend work, in a later spec; this spec only has to keep the row and make the "time unknown" state visible in the data (`received_at: null` in the API).
@@ -66,12 +69,16 @@ Load every message of the export, with correct UTC timestamps, without silently 
 - Jalali Latin digits `1405/06/01 23:20` → `2026-08-23T19:50:00Z`.
 - Jalali Persian digits `۱۴۰۵/۰۵/۲۳ ۱۱:۵۲` → `2026-08-14T08:22:00Z`.
 - Jalali Arabic-Indic digits, Jalali with `:SS`.
+- Jalali with one-digit month/day (`1405/6/1 23:20`, also with Persian digits), with several spaces before the time.
+- ISO with a space instead of `T`, with `Z` and with an offset.
+- Still unparseable: no time, a three-digit month, no space between date and time, two spaces in ISO.
 - Jalali after midnight Tehran that is still the previous day in UTC: `1405/01/22 00:33` → `2026-04-10T21:03:00Z`.
 - Surrounding spaces, ZWNJ, RLM/LRM, NBSP around a timestamp.
 - Invalid Jalali dates: `1405/12/30`, `1405/07/31`, `1405/13/01`, `1405/00/10`, hour `24:00`.
 - Leap year: `1403/12/30` is valid. The expected value is checked against `jdatetime`.
 - Conversion matches `jdatetime` on every day of 1390–1420.
 - A fully blank row → dropped, counted in a warning. A row with only `message_id` empty → dropped, counted.
+- Empty `received_at` in a non-blank row → row kept, `received_at` NaT, `bad_received_at` warning with its id.
 - Unparseable `received_at` → row kept, `received_at` NaT, `is_urgent: false`, warning with its id. `analyze()` and the CLI don't crash.
 - Unparseable `answered_at` (`-`, `pending`) → unanswered, warning with its id.
 - Duplicate `message_id` → both kept, warning.
