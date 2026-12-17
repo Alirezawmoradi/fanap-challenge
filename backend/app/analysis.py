@@ -11,7 +11,7 @@ from .classify import classify_messages
 from .config import Settings, get_settings
 from .dedup import mark_duplicates
 from .drafts import prefetch
-from .ingest import load_messages
+from .ingest import IngestWarning, read_export
 from .orders import extract_order_ref
 from .urgency import is_urgent
 
@@ -98,13 +98,26 @@ def analyze(
     include_details: bool = False,
     prefetch_drafts: bool = False,
 ) -> dict[str, Any]:
+    """Report in the CLI contract format (no warnings)."""
+    report, _ = analyze_with_warnings(source, now, settings, include_details, prefetch_drafts)
+    return report
+
+
+def analyze_with_warnings(
+    source: str | Path | IO[bytes] | IO[str],
+    now: datetime | None = None,
+    settings: Settings | None = None,
+    include_details: bool = False,
+    prefetch_drafts: bool = False,
+) -> tuple[dict[str, Any], list[IngestWarning]]:
+    """Like ``analyze``, plus the ingest warnings (spec 02, decision 12)."""
     settings = settings or get_settings()
     now = now or datetime.now(timezone.utc)
-    df = load_messages(source)
+    df, warnings = read_export(source)
     df = enrich(df, now, settings)
     report = build_report(df, include_details=include_details)
     if prefetch_drafts:
         # drafts are generated up front so they are instant when requested
         urgent = set(report["urgent_message_ids"])
         prefetch([m for m in report["messages"] if m["message_id"] in urgent], settings)
-    return report
+    return report, warnings
