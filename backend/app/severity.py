@@ -25,6 +25,14 @@ import re
 
 from .normalize import comparison_key
 
+# A short window inside one sentence of one field: it can't cross a sentence end or the " || "
+# between subject and body, so a parcel word in the subject can't reach a "lost" in the body.
+_NEAR = r"[^.!?؟|]{0,60}"
+_ACCOUNT = r"(\b(account|hesab)|حساب)"
+_PARCEL = r"(بسته|مرسوله|پست|\bbaste\b|\bparcel)"
+_LOST = r"(گم شده|\bgom shode\b)"
+_HACK = r"(\bhack|هک)"
+
 _GROUPS: dict[str, tuple[str, ...]] = {
     "A1_double_or_unauthorised_charge": (
         r"\b(charged|deducted|debited)\b[^.!?]{0,40}\btwice\b",
@@ -41,8 +49,9 @@ _GROUPS: dict[str, tuple[str, ...]] = {
     "A2_account_takeover": (
         r"\bsomeone (accessed|logged into|got into)\b",
         r"\bcompromised\b",
-        r"\bhack(ed)?\b",
-        r"هک شده",
+        # "hack" alone is not a takeover ("a hack to get free shipping"): it needs an account word
+        _ACCOUNT + _NEAR + _HACK,
+        _HACK + _NEAR + _ACCOUNT,
         r"\b(unfamiliar|unknown) device\b",
         r"\blogin i did not make\b",
         r"دستگاه ناشناس",
@@ -78,8 +87,9 @@ _GROUPS: dict[str, tuple[str, ...]] = {
     ),
     "B2_parcel_lost": (
         r"\b(declared|marked|reported) lost\b",
-        r"گم شده",
-        r"\bgom shode\b",
+        # "lost" alone is not a lost parcel ("رمزم گم شده", a lost discount code): it needs a parcel word
+        _PARCEL + _NEAR + _LOST,
+        _LOST + _NEAR + _PARCEL,
         r"مفقود",
         r"بسته ثبت نشده",
     ),
