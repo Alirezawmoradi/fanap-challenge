@@ -16,6 +16,10 @@ CATEGORIES: tuple[str, ...] = (
 
 
 DEFAULT_SLA_BUSINESS_HOURS = 2.0  # the brief: serious problems get a reply within 2 business hours
+# Spec 05, decision 15 (dry run): 30 messages per batch answered in 6.7 s with reasoning off.
+DEFAULT_LLM_TIMEOUT_SECONDS = 60.0
+DEFAULT_LLM_BATCH_SIZE = 30
+LLM_REASONING_VALUES = ("off", "on")
 
 
 @dataclass(frozen=True)
@@ -26,6 +30,9 @@ class Settings:
     llm_api_key: str | None = field(repr=False)
     llm_model: str
     llm_timeout_seconds: float
+    llm_batch_size: int
+    # "off": ask OpenRouter to skip reasoning; "on": send nothing, the provider's default applies.
+    llm_reasoning: str
 
     @property
     def urgent_sla_minutes(self) -> int:
@@ -56,11 +63,47 @@ def _sla_business_hours() -> float:
     return hours
 
 
+def _llm_timeout_seconds() -> float:
+    """LLM_TIMEOUT_SECONDS: unset or empty -> 60; must be a finite number > 0 (spec 05, decision 17)."""
+    raw = os.environ.get("LLM_TIMEOUT_SECONDS", "").strip()
+    if not raw:
+        return DEFAULT_LLM_TIMEOUT_SECONDS
+    try:
+        seconds = float(raw)
+    except ValueError:
+        raise ValueError(f"LLM_TIMEOUT_SECONDS must be a number of seconds, got {raw!r}") from None
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise ValueError(f"LLM_TIMEOUT_SECONDS must be a positive number of seconds, got {raw!r}")
+    return seconds
+
+
+def _llm_batch_size() -> int:
+    """LLM_BATCH_SIZE: unset or empty -> 30; must be a whole number >= 1 (spec 05, decision 17)."""
+    raw = os.environ.get("LLM_BATCH_SIZE", "").strip()
+    if not raw:
+        return DEFAULT_LLM_BATCH_SIZE
+    if not raw.isdigit() or int(raw) < 1:
+        raise ValueError(f"LLM_BATCH_SIZE must be a whole number of at least 1, got {raw!r}")
+    return int(raw)
+
+
+def _llm_reasoning() -> str:
+    """LLM_REASONING: unset or empty -> "off"; otherwise "off" or "on", any case (spec 05, decision 2)."""
+    raw = os.environ.get("LLM_REASONING", "").strip().lower()
+    if not raw:
+        return "off"
+    if raw not in LLM_REASONING_VALUES:
+        raise ValueError(f"LLM_REASONING must be 'off' or 'on', got {raw!r}")
+    return raw
+
+
 def get_settings() -> Settings:
     return Settings(
         urgent_sla_business_hours=_sla_business_hours(),
         llm_base_url=_optional("LLM_BASE_URL"),
         llm_api_key=_optional("LLM_API_KEY"),
         llm_model=os.environ.get("LLM_MODEL", "").strip() or "gpt-4o-mini",
-        llm_timeout_seconds=float(os.environ.get("LLM_TIMEOUT_SECONDS", "30")),
+        llm_timeout_seconds=_llm_timeout_seconds(),
+        llm_batch_size=_llm_batch_size(),
+        llm_reasoning=_llm_reasoning(),
     )
