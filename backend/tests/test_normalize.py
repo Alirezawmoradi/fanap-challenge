@@ -1,7 +1,7 @@
-"""Spec 02, decision 10: shared normalization helpers (only what ingest needs)."""
+"""Shared normalization helpers: spec 02 (decision 10) and spec 03 (comparison key)."""
 from __future__ import annotations
 
-from app.normalize import strip_invisible, to_latin_digits
+from app.normalize import comparison_key, strip_invisible, to_latin_digits
 
 
 def test_persian_digits_to_latin() -> None:
@@ -29,13 +29,6 @@ def test_strip_invisible_keeps_inner_single_space() -> None:
 # --- Spec 03, rules 1-5: comparison key (for dedup only, never for display) ---
 # Arabic/Persian letters and invisible characters are written as \u escapes so RTL
 # rendering in an editor can't hide or flip them.
-
-import app.normalize as normalize  # noqa: E402
-
-
-def comparison_key(text: str) -> str:
-    # Looked up at call time so each test fails on its own until the function exists.
-    return normalize.comparison_key(text)
 
 
 def test_key_maps_arabic_letters_to_persian() -> None:
