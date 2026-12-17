@@ -10,15 +10,24 @@ def _utc(*args: int) -> datetime:
     return datetime(*args, tzinfo=timezone.utc)
 
 
+# Tehran times are built with a fixed +03:30 offset so the tests don't depend on tzdata.
+TEHRAN = timezone(timedelta(hours=3, minutes=30))
+
+
+def _teh(*args: int) -> datetime:
+    return datetime(*args, tzinfo=TEHRAN)
+
+
 def test_business_hours_within_one_day() -> None:
     # Monday 2026-10-26, 10:00 -> 13:30
     assert business_hours_between(_utc(2026, 10, 26, 10, 0), _utc(2026, 10, 26, 13, 30)) == 3.5
 
 
 def test_business_hours_skip_weekend() -> None:
-    # Friday 16:00 -> Monday 10:00: one hour on Friday, one on Monday
-    start = _utc(2026, 10, 23, 16, 0)
-    end = _utc(2026, 10, 26, 10, 0)
+    # Replaces the starter test, which treated Friday as a workday (see NOTES.md).
+    # Wednesday 16:00 -> Saturday 10:00 Tehran: one hour on Wednesday, Thu/Fri closed, one on Saturday.
+    start = _teh(2026, 10, 21, 16, 0)
+    end = _teh(2026, 10, 24, 10, 0)
     assert business_hours_between(start, end) == 2.0
 
 
@@ -27,22 +36,20 @@ def test_business_hours_empty_interval() -> None:
     assert business_hours_between(t, t) == 0.0
 
 
+def test_reversed_interval_is_zero() -> None:
+    # Spec 01 edge case: end before start (e.g. answered_at before received_at in bad data).
+    assert business_minutes_between(_teh(2026, 10, 24, 11, 0), _teh(2026, 10, 24, 9, 0)) == 0
+
+
 # --- Brief rules: Sat-Wed 09:00-17:00 Asia/Tehran, closed Thu/Fri and 1405 holidays ---
-# Tehran times are built with a fixed +03:30 offset so the tests don't depend on tzdata.
 # Each test names the audit finding it covers (2 = timezone, 3 = Sat-Wed week, 4 = holidays).
-
-TEHRAN = timezone(timedelta(hours=3, minutes=30))
-
-
-def _teh(*args: int) -> datetime:
-    return datetime(*args, tzinfo=TEHRAN)
 
 
 # Finding 2: timezone
 
 
 def test_tz_database_gives_fixed_tehran_offset_in_2026() -> None:
-    # Iran dropped DST in 2022: the zone must be +03:30 in both winter and summer.
+    # Iran has had no DST since 1402 (2023): the zone must be +03:30 in both winter and summer.
     zone = ZoneInfo("Asia/Tehran")
     assert datetime(2026, 1, 15, 12, tzinfo=zone).utcoffset() == timedelta(hours=3, minutes=30)
     assert datetime(2026, 7, 15, 12, tzinfo=zone).utcoffset() == timedelta(hours=3, minutes=30)
