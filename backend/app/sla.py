@@ -55,6 +55,13 @@ def is_business_day(day: date) -> bool:
     return day.weekday() in BUSINESS_WEEKDAYS and day not in HOLIDAYS_1405
 
 
+def _require_aware(value: datetime, name: str) -> None:
+    # A naive datetime would be read as the server's local time by astimezone(),
+    # which differs between machines (spec 01, decision 6).
+    if value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError(f"{name} is a naive datetime; pass a timezone-aware value")
+
+
 def business_hours_between(start: datetime, end: datetime) -> float:
     """Business hours in ``[start, end)``; thin wrapper kept for existing callers."""
     return business_minutes_between(start, end) / 60.0
@@ -63,9 +70,12 @@ def business_hours_between(start: datetime, end: datetime) -> float:
 def business_minutes_between(start: datetime, end: datetime) -> int:
     """Whole business minutes in the half-open interval ``[start, end)``.
 
-    Inputs must be timezone-aware; they are converted to Tehran time.
+    Inputs must be timezone-aware (naive values raise ``ValueError``); they are
+    converted to Tehran time.
     Rounded down: a message has not waited 120 minutes until the full 120 have passed.
     """
+    _require_aware(start, "start")
+    _require_aware(end, "end")
     if end <= start:
         return 0
 
