@@ -50,9 +50,8 @@ async def analyze_upload(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=f"invalid 'now': {exc}") from exc
     try:
-        report, warnings = analyze_with_warnings(
-            io.BytesIO(content), now=reference_time, include_details=True, prefetch_drafts=True
-        )
+        # No draft prefetch: drafts are made only when Sara clicks (brief; spec 05, decision 19).
+        report, warnings = analyze_with_warnings(io.BytesIO(content), now=reference_time, include_details=True)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     report["warnings"] = warnings  # always present, possibly empty (spec 02)
