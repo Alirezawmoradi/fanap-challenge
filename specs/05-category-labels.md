@@ -1,6 +1,6 @@
 # Spec 05 reference set: category rule (labels per template to follow)
 
-Status: **rule approved** (with the step 6 / step 7 precedence fix and open points A and B decided). **Labels: written, waiting for review** (6 templates `unsettled`, see Labels). They were written by this rule before any model output on those messages was looked at (spec 05, decision 6).
+Status: **rule approved** (with the step 6 / step 7 precedence fix and open points A and B decided). **Labels: approved** (reviewed by you; the 6 unsettled templates decided and added to the topic table). They were written by this rule before any model output on those messages was looked at (spec 05, decision 6).
 
 This file fixes *how* a message gets its category, in writing, before labelling. The labels then follow from the rule, not from judgment made while looking at model answers (the lesson from spec 04's tone tags: a judgment label must be made blind to what it will be compared with, or be defined by a rule first).
 
@@ -23,11 +23,11 @@ This file fixes *how* a message gets its category, in writing, before labelling.
 | category | the customer wants / asks about | examples from the data |
 |---|---|---|
 | **delivery** | getting the order to them: when it arrives, tracking, delivery time/slot, shipping cost and rules, delivery address (change, wrong address, sent to another address), courier behaviour, parcel returned to warehouse, given to a neighbour, lost, partly delivered, marked delivered but not received, outer carton damaged with the item fine, damaged delivery where the courier left without a receipt, delivery note or order description changes | Order delayed, tracking code, زمان تحویل, ساعت تحویل, هزینه ارسال, تغییر آدرس تحویل, بسته به آدرس اشتباه رفت, برگشت خوردن بسته, تحویل به همسایه, peyk nayomad, Parcel lost in transit, Only part of my order arrived, Package damaged outside only, پیک تماس نگرفت, سؤال درباره قوانین (fragile shipping), ارسال به آدرس دیگر |
-| **payment** | paying and charges: charged twice, a charge they didn't make, money taken but no order, overcharged, a higher price shown at checkout, payment failing, bank gateway errors, the pay button disabled, payment methods (cash on delivery, installments, gift cards), wallet top-up and how to charge the wallet, discount codes not applying, invoices and VAT on invoices | Charged twice, Unrecognised charge, Money taken but no order, Price changed at checkout, درگاه پرداخت باز نمی‌شود, خطای بانک بعد از پرداخت, گزینه پرداخت غیرفعال, روش‌های پرداخت, پرداخت اقساطی, kart hedye, Wallet top-up missing, کد تخفیف اعمال نمی‌شود, درخواست فاکتور, مالیات بر ارزش افزوده, "Refund or discount code?" (asks to *apply the discount or adjust the charge*) |
+| **payment** | paying and charges: charged twice, a charge they didn't make, money taken but no order, overcharged, a higher price shown at checkout, payment failing, bank gateway errors, the pay button disabled, payment methods (cash on delivery, installments, gift cards, credit purchase, incl. asking whether one will be added), wallet top-up and how to charge the wallet, discount codes not applying, invoices and VAT on invoices | Charged twice, Unrecognised charge, Money taken but no order, Price changed at checkout, درگاه پرداخت باز نمی‌شود, خطای بانک بعد از پرداخت, گزینه پرداخت غیرفعال, روش‌های پرداخت, پرداخت اقساطی, kart hedye, Wallet top-up missing, کد تخفیف اعمال نمی‌شود, درخواست فاکتور, مالیات بر ارزش افزوده, "Refund or discount code?" (asks to *apply the discount or adjust the charge*) |
 | **refund** | getting money back for a purchase the customer no longer wants, or a refund already owed (never a payment error, step 6): where a refund is, a partial or late refund, a cancelled order's money, "I changed my mind, money back", "broken/late, I don't want it, refund me", refund to wallet instead of card | Refund not received, Partial refund only, pul bargasht nakhord, پشیمان شدم, Broken item - money back please, کالا خراب بود، پول می‌خوام, kala dir resid (wants money back), enserafam, refund be kif pul, تبدیل مرجوعی به اعتبار, پول برنگشته و پیک (main issue: money) |
-| **product_quality** | the product itself: damaged, defective, cracked, stopped working, wrong item or model, looks used, missing parts, smell, expiry date too close, colour/packaging/size different from the site, missing manual, warranty questions and claims, an exchange or replacement, a product that is dangerous, a missing sticker or wrong box colour | Arrived broken, Does not turn on, Stopped working after days, ترک روی گوشی, کالای اشتباه ارسال شده, مدل متفاوت, Looks used, قطعات ناقص, بوی بد کالا, تاریخ انقضا نزدیک, رنگ کمی متفاوت, تفاوت جزئی بسته‌بندی, اندازه لباس (asks to exchange), راهنمای استفاده, گارانتی کالا, Swollen battery, باتری باد کرده |
-| **account** | the customer's account: login, password, verification codes / OTP, sign-up, someone else in the account, phone number / email / name / profile changes, profile not saving, blocked account, merging accounts, saved addresses, order history missing from the panel, deleting the account, personal data held about them | Forgot my password, code taeed nemiad, ورود با رمز یک‌بار مصرف, وارد برنامه نمی‌شوم, ثبت‌نام انجام نمی‌شود, Account hacked, تغییر شماره موبایل حساب, Update my name, پروفایل ذخیره نمی‌شود, حساب مسدود شده, دو حساب با یک شماره, افزودن آدرس جدید, سابقه سفارش‌ها نمایش داده نمی‌شود, hazf account, اطلاعات شخصی, Wallet and login problem ("restore access first") |
-| **other** | everything else: questions about the company (branches, management contact, agencies, careers, selling on Bazarcheh, advertising), back-in-stock questions, gift wrapping, customer club, newsletter unsubscribe, feature suggestions, site bugs not about payment or login (search page broken, strange text on a page), complaints about support staff or no reply to a ticket, deleted reviews, general dissatisfaction, thanks | آدرس شعبه, تماس با مدیریت, استخدام, Become a seller, همکاری تبلیغاتی, Back in stock?, Gift wrapping, عضویت در باشگاه مشتریان, لغو اشتراک خبرنامه, پیشنهاد برای سایت, ایراد در سایت, No reply to my ticket, شکایت از رفتار پشتیبان, نظر منفی حذف شد, ناراضی از خدمات, تشکر |
+| **product_quality** | the product itself: damaged, defective, cracked, stopped working, wrong item or model, looks used, missing parts, smell, expiry date too close, colour/packaging/size different from the site, missing manual, product specifications (e.g. does it work on Iranian voltage), warranty questions and claims, an exchange or replacement, a product that is dangerous, a missing sticker or wrong box colour | Arrived broken, Does not turn on, Stopped working after days, ترک روی گوشی, کالای اشتباه ارسال شده, مدل متفاوت, Looks used, قطعات ناقص, بوی بد کالا, تاریخ انقضا نزدیک, رنگ کمی متفاوت, تفاوت جزئی بسته‌بندی, اندازه لباس (asks to exchange), راهنمای استفاده, گارانتی کالا, Swollen battery, باتری باد کرده |
+| **account** | the customer's account: login, password, verification codes / OTP, sign-up, someone else in the account, phone number / email / name / profile changes, profile not saving, blocked account, merging accounts, saved addresses, saved bank cards (deleting a saved card: account data, the customer isn't paying), order history missing from the panel, deleting the account, personal data held about them | Forgot my password, code taeed nemiad, ورود با رمز یک‌بار مصرف, وارد برنامه نمی‌شوم, ثبت‌نام انجام نمی‌شود, Account hacked, تغییر شماره موبایل حساب, Update my name, پروفایل ذخیره نمی‌شود, حساب مسدود شده, دو حساب با یک شماره, افزودن آدرس جدید, سابقه سفارش‌ها نمایش داده نمی‌شود, hazf account, اطلاعات شخصی, Wallet and login problem ("restore access first") |
+| **other** | everything else: questions about the company (branches, management contact, agencies, careers, selling on Bazarcheh, advertising), back-in-stock questions, promotion dates (when a sale starts), gift wrapping, customer club, newsletter unsubscribe, feature suggestions, site bugs not about payment or login (search page broken, strange text on a page), complaints about support staff or no reply to a ticket, deleted reviews, general dissatisfaction, thanks | آدرس شعبه, تماس با مدیریت, استخدام, Become a seller, همکاری تبلیغاتی, Back in stock?, Gift wrapping, عضویت در باشگاه مشتریان, لغو اشتراک خبرنامه, پیشنهاد برای سایت, ایراد در سایت, No reply to my ticket, شکایت از رفتار پشتیبان, نظر منفی حذف شد, ناراضی از خدمات, تشکر |
 
 ## LOUD messages (by topic, as decided)
 | topic | category |
@@ -49,6 +49,8 @@ A return is how the customer gets money back, so return questions are `refund`, 
 | return courier missed me, reschedule the pickup | delivery (the request is a courier action) |
 | size differs, "can I exchange it?" | product_quality (an exchange, not money back) |
 
+*The four additions to the topic table above (saved bank cards, credit purchase, product specifications, promotion dates) were made at label review, for the six templates the first version didn't settle.*
+
 ## Cases already fixed before this rule
 The 8 messages of the model comparison had their expected categories written down before any model was called (`scripts/compare_models.py`, `EXPECTED`). All of them agree with this rule (the negation probe isn't in the data and gets no label).
 
@@ -62,28 +64,28 @@ The 8 messages of the model comparison had their expected categories written dow
 
 Written by the rule above, by Claude Code, before any model output on these messages was looked at. Same 377 templates, in the same order, as `04-severity-labels.md`. The example is that file's (first message, cut at 110 characters, `<`, `>` and `|` escaped). Each template was labelled from the full text of its first message.
 
-**note**: the procedure step when it isn't step 2 (one request, topic table). `B` = return process. **unsettled** = the rule doesn't decide it, with a proposal, brought to you.
+**note**: the procedure step when it isn't step 2 (one request, topic table). `B` = return process. *decided at review* = the first version of the rule didn't settle it; you decided, and the rule's topic table now covers it.
 
 ### Totals
 | category | templates | originals sample / eval |
 |---|---|---|
 | delivery | 84 | 182 / 89 |
-| payment | 64 | 103 / 58 |
+| payment | 62 | 100 / 58 |
 | refund | 58 | 92 / 42 |
 | product_quality | 56 | 84 / 36 |
-| account | 51 | 55 / 36 |
+| account | 53 | 58 / 36 |
 | other | 64 | 79 / 44 |
 | **all** | 377 | 595 / 305 |
 
-### Unsettled (need your decision)
-| # | proposal | question |
+### Decided at review (were unsettled)
+| # | category | reason |
 |---|---|---|
-| 212 | payment | saved bank card in the account: payment method data (payment) or an account setting (account)? proposal: payment |
-| 231 | product_quality | pre-sale product spec question (works on Iranian voltage?): the table has warranty/installation questions under product_quality, but no fault is reported. proposal: product_quality |
-| 245 | payment | will a student credit-purchase option be added? a feature question (other) about a payment method (payment). proposal: payment |
-| 294 | other | when do the Yalda discounts start? a promotion question, not a discount code failing. proposal: other |
+| 212 | account | saved bank card = account data (like saved addresses); the customer isn't paying |
+| 231 | product_quality | product specification question |
+| 245 | payment | credit purchase is a payment method |
+| 294 | other | promotion dates, not a discount code failing |
 | 355 | product_quality | same as #231 |
-| 373 | payment | same as #212 |
+| 373 | account | same as #212 |
 
 ### Table
 | # | category | note | severity group | n S/E | subject | example |
@@ -300,7 +302,7 @@ Written by the rule above, by Claude Code, before any model output on these mess
 | 209 | delivery |  | - | 1/4 | تماس پیک با شماره اشتباه | پیک با شماره اشتباهی تماس می‌گیره و بسته من برگشت خورده. شماره درست رو بدم؟ |
 | 210 | account |  | - | 2/0 | ثبت‌نام انجام نمی‌شود | سلام خسته نباشید هر بار که می‌خوام ثبت‌نام کنم می‌گه این شماره قبلاً ثبت شده، در حالی که من تا حالا حسابی نداش |
 | 211 | account |  | - | 1/0 | حذف حساب کاربری | سلام وقت بخیر می‌خوام حساب کاربری‌ام رو کلاً حذف کنم. روندش چیه؟ |
-| 212 | payment | **unsettled**: saved bank card in the account: payment method data (payment) or an account setting (account)? proposal: payment | - | 2/0 | حذف کارت ذخیره‌شده | درود کارت بانکی ذخیره‌شده در حسابم رو چطور پاک کنم؟ |
+| 212 | account | decided at review: saved bank card = account data (like saved addresses); the customer isn't paying | - | 2/0 | حذف کارت ذخیره‌شده | درود کارت بانکی ذخیره‌شده در حسابم رو چطور پاک کنم؟ |
 | 213 | account |  | - | 1/2 | حساب مسدود شده | حسابم بدون هیچ توضیحی مسدود شده و سفارش BZ-423128 رو نمی‌بینم. دلیلش چیه و چطور فعالش کنم؟ |
 | 214 | product_quality |  | - | 1/1 | خراب شدن بعد از چند روز | درود لپ‌تاپ ایسوس فقط 5 روز کار کرد و بعد خاموش شد. گارانتی رو چطور پیگیری کنم؟ |
 | 215 | payment |  | - | 1/0 | خطای بانک بعد از پرداخت | بعد از پرداخت سفارش BZ-309239 صفحه بانک خطا داد و نمی‌دونم پرداخت انجام شده یا نه. |
@@ -319,7 +321,7 @@ Written by the rule above, by Claude Code, before any model output on these mess
 | 228 | delivery |  | - | 7/1 | زمان تحویل | سلام خسته نباشید سلام وقت بخیر، می‌خواستم بدونم سفارش BZ-602344 تقریباً کی به کرمانشاه می‌رسه؟ |
 | 229 | refund |  | - | 3/1 | زمان واریز | با سلام معمولاً چند روز طول می‌کشه پول مرجوعی به حساب برگرده؟ |
 | 230 | delivery |  | - | 1/0 | سؤال درباره قوانین | درود قوانین ارسال کالاهای شکستنی چیه؟ پیشاپیش ممنون |
-| 231 | product_quality | **unsettled**: pre-sale product spec question (works on Iranian voltage?): the table has warranty/installation questions under product_quality, but no fault is reported. proposal: product_quality | - | 1/1 | سؤال درباره مشخصات | درود, سلام، ماوس بی‌سیم با ولتاژ ایران سازگاره؟ پیشاپیش ممنون, ندا ملکی |
+| 231 | product_quality | decided at review: product specification question | - | 1/1 | سؤال درباره مشخصات | درود, سلام، ماوس بی‌سیم با ولتاژ ایران سازگاره؟ پیشاپیش ممنون, ندا ملکی |
 | 232 | other |  | - | 1/0 | سؤال درباره هدیه | سلام امکان بسته‌بندی کادویی برای سفارش‌ها وجود دارد؟ |
 | 233 | account |  | - | 1/0 | سابقه سفارش‌ها نمایش داده نمی‌شود | با سلام تاریخچه سفارش‌های قبلی من مثل BZ-461276 توی پنل خالیه، مثل اینکه حسابم عوض شده. منتظر پاسخ هستم |
 | 234 | delivery |  | - | 3/2 | ساعت تحویل | امکان داره سفارش BZ-۱۳۴۱۹۲ رو بعد از ساعت شش عصر تحویل بدن؟ |
@@ -333,7 +335,7 @@ Written by the rule above, by Claude Code, before any model output on these mess
 | 242 | refund | B: return process -> refund | - | 3/1 | شرایط بازگشت | اگه بسته رو باز کرده باشم هم می‌تونم کالا رو پس بدم؟ پیشاپیش ممنون |
 | 243 | other |  | - | 3/1 | شکایت از رفتار پشتیبان | سلام اپراتور پشتیبانی در تماس دیروز با من بسیار بی‌ادبانه صحبت کرد و می‌خوام شکایت ثبت بشه. |
 | 244 | other |  | - | 3/1 | عضویت در باشگاه مشتریان | چطور عضو باشگاه مشتریان بازارچه بشم و چه مزایایی داره؟ |
-| 245 | payment | **unsettled**: will a student credit-purchase option be added? a feature question (other) about a payment method (payment). proposal: payment | - | 1/2 | قابلیت جدید | آیا قراره قابلیت خرید اعتباری برای دانشجوها اضافه بشه؟ |
+| 245 | payment | decided at review: credit purchase is a payment method | - | 1/2 | قابلیت جدید | آیا قراره قابلیت خرید اعتباری برای دانشجوها اضافه بشه؟ |
 | 246 | product_quality |  | - | 1/0 | قطعات ناقص | پیچ‌ها و یک قطعه از پرینتر لیزری توی بسته نبود. لطفاً قطعه رو بفرستید. |
 | 247 | other |  | - | 2/1 | لغو اشتراک خبرنامه | سلام خسته نباشید نمی‌خوام دیگه ایمیل تبلیغاتی بگیرم. چطور لغو کنم؟ |
 | 248 | refund |  | - | 3/1 | لغو اقلام از سفارش | سلام خسته نباشید فقط یکی از اقلام سفارش BZ-349379 رو می‌خوام پس بدم و پولش برگرده. |
@@ -382,7 +384,7 @@ Written by the rule above, by Claude Code, before any model output on these mess
 | 291 | other |  | - | 1/0 | کالای مورد نظر در فروشگاه نیست | سلام وقت بخیر, هدفون بلوتوثی را در سایت پیدا نمی‌کنم. آیا از فروش خارج شده؟ مرسی علی رضایی, یزد |
 | 292 | payment |  | - | 2/2 | کد تخفیف اعمال نمی‌شود | کد تخفیفی که توی پیامک داشتم برای سفارش BZ-959950 اعمال نمی‌شه. |
 | 293 | payment |  | - | 3/1 | کد تخفیف دوبار مصرف شد | کد تخفیفم برای پرداخت ناموفق مصرف شد و حالا نمی‌تونم دوباره استفاده کنم. |
-| 294 | other | **unsettled**: when do the Yalda discounts start? a promotion question, not a discount code failing. proposal: other | - | 0/1 | کد تخفیف مناسبتی | تخفیف‌های شب یلدا کی شروع می‌شه؟ با تشکر |
+| 294 | other | decided at review: promotion dates, not a discount code failing | - | 0/1 | کد تخفیف مناسبتی | تخفیف‌های شب یلدا کی شروع می‌شه؟ با تشکر |
 | 295 | payment |  | - | 3/1 | کیف پول | چطور حساب کیف پولم رو شارژ کنم و آیا کارمزد داره؟ |
 | 296 | product_quality |  | - | 2/0 | کیفیت پایین | سلام کیفیت جاروبرقی اصلاً با قیمتش نمی‌خونه و بعد از 12 روز دکمه‌هاش شل شده. |
 | 297 | product_quality |  | - | 3/1 | گارانتی کالا | گارانتی پرینتر لیزری چند ساله‌ست و از کجا فعال می‌شه؟ |
@@ -443,7 +445,7 @@ Written by the rule above, by Claude Code, before any model output on these mess
 | 352 | delivery |  | - | 0/1 | *(blank subject)* | سلام وقت بخیر سلام وقت بخیر، می‌خواستم بدونم سفارش BZ-468769 تقریباً کی به اراک می‌رسه؟ |
 | 353 | delivery |  | - | 0/1 | *(blank subject)* | سلام وقت بخیر سلام. تاریخ دقیق تحویل قهوه‌ساز که سفارش دادم کی هست؟ |
 | 354 | other |  | - | 0/1 | *(blank subject)* | سلام پیشنهادم اینه که بخش مقایسه محصولات هم به سایت اضافه بشه. ممنون از زحماتتون. |
-| 355 | product_quality | **unsettled**: same as #231 | - | 1/0 | *(blank subject)* | سلام، تلویزیون هوشمند با ولتاژ ایران سازگاره؟ |
+| 355 | product_quality | decided at review: same as #231 | - | 1/0 | *(blank subject)* | سلام، تلویزیون هوشمند با ولتاژ ایران سازگاره؟ |
 | 356 | delivery |  | - | 1/0 | *(blank subject)* | سلام، میشه آدرس تحویل سفارش BZ-44374 رو عوض کنم؟ هنوز ارسال نشده. |
 | 357 | refund | B: return process -> refund | - | 1/0 | *(blank subject)* | شماره پیگیری مرجوعی BZ-176144 رو دارم اما وضعیتش تغییر نمی‌کنه. |
 | 358 | payment |  | - | 0/1 | *(blank subject)* | صفحه بانک برای پرداخت سفارش BZ-870457 اصلاً بالا نمیاد. چند بار امتحان کردم. |
@@ -461,7 +463,7 @@ Written by the rule above, by Claude Code, before any model output on these mess
 | 370 | delivery |  | - | 1/0 | *(blank subject)* | پیک با شماره اشتباهی تماس می‌گیره و بسته من برگشت خورده. شماره درست رو بدم؟ مرسی |
 | 371 | delivery |  | - | 0/1 | *(blank subject)* | پیک برای سفارش BZ-877022 اصلاً زنگ نزد و بعد وضعیت شد «مشتری در دسترس نبود». من تمام روز خونه بودم. |
 | 372 | other |  | - | 1/0 | *(blank subject)* | چند روز پیش تیکت زدم و هنوز هیچ پاسخی نگرفتم. لطفاً رسیدگی کنید. |
-| 373 | payment | **unsettled**: same as #212 | - | 1/0 | *(blank subject)* | کارت بانکی ذخیره‌شده در حسابم رو چطور پاک کنم؟ |
+| 373 | account | decided at review: same as #212 | - | 1/0 | *(blank subject)* | کارت بانکی ذخیره‌شده در حسابم رو چطور پاک کنم؟ |
 | 374 | payment |  | - | 1/0 | *(blank subject)* | کد تخفیفی که توی پیامک داشتم برای سفارش BZ-97542 اعمال نمی‌شه. |
 | 375 | product_quality |  | - | 1/0 | *(blank subject)* | کنسول بازی همون روز اول روشن نشد. سفارش BZ-337194 رو چطور تعویض کنم؟ |
 | 376 | refund | 3.2 + 5: unwanted purchase, money back is the request | - | 1/0 | *(blank subject)* | یخچال ساید بای ساید خراب رسید و من دیگه نمی‌خوامش. لطفاً مبلغش رو کامل پس بدید. ممنون |
