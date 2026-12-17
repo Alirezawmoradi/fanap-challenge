@@ -61,7 +61,7 @@ Duplicates found (same customer), adding one normalization step at a time:
     - `BZ` case-insensitive, not directly preceded by a Latin letter or digit (`XBZ-1` doesn't match).
     - Then a hyphen: ASCII `-` or a Unicode dash (U+2010 ‐, U+2011 ‑, U+2013 –, U+2014 —, U+2212 −). Invisible characters around the hyphen are tolerated.
     - Then one or more digits from an explicit class `[0-9۰-۹٠-٩]` (not `\d`, which also matches e.g. Devanagari), mixed scripts allowed, taken as a whole run, no length limit.
-    - No hyphen (`BZ48219`) or a space (`BZ 48219`) → not an order ID.
+    - No hyphen (`BZ48219`), a space instead of the hyphen (`BZ 48219`) or a space after the hyphen (`BZ- 48219`) → not an order ID. No spaces anywhere inside the ID. *(Added after test review: `BZ- 48219` is explicitly rejected.)*
     - Output: `BZ-` + Latin digits, e.g. `BZ-۴۸۲۱۹` → `BZ-48219`.
 12. **Field vs. body** *(Q16: default)*: the `order_ref` field wins; if it is empty or has no valid ID, scan the body; if the body has several IDs, take the first. A field/body conflict is not warned about.
 13. **Tests** *(Q17: default)*: unit tests on synthetic strings (one per variant), regression tests on real pairs copied inline from the exports, and the 57 / 27 counts recorded here as a measured check (not a test that reads `data/`).
@@ -92,7 +92,7 @@ Order IDs:
 - Mixed scripts `BZ-۴8٢19` → `BZ-48219`.
 - `bz-77310` → `BZ-77310` (existing test).
 - Unicode dash `BZ–48219`, invisible character `BZ-\u200c48219` → `BZ-48219`.
-- `BZ48219`, `BZ 48219`, `XBZ-48219`, bare `48219` → `None`.
+- `BZ48219`, `BZ 48219`, `BZ- 48219`, `XBZ-48219`, `2BZ-48219`, bare `48219`, `BZ-`, Devanagari digits → `None`.
 - Field with invalid content (e.g. `BZ-`) → falls back to body.
 - Body with two IDs → first one.
 - Field and body disagree → field wins.
@@ -109,6 +109,7 @@ Order IDs:
 ## Open points
 1. **For the urgency spec: a resend that was answered while its original was not.** The attention list only holds originals (non-duplicates). If Sara replies to the *resend* and not the original, the original still looks unanswered and stays in the attention list, and may count as overdue in `urgent-count`, even though the customer got an answer. The data never has this case (the pattern "resend answered, original not" occurs 0 times in either export), but it is plausible. Proposal to decide there: treat a group as answered at the earliest `answered_at` of any of its members (only if that time is ≤ `now`). *(Q12: carried to the urgency spec, not built here.)*
 2. Carried over from spec 02: resends with `answered_at < received_at` (they carry the original's answer time) must be treated as answered by the urgency spec.
+3. **For the classification spec: the LLM path also keys results by `message_id`.** `classify.classify_messages` maps the LLM's answers back to rows with `results[message_id]`, so two rows sharing an id would get the same category there, before `analysis.py` sees them. Rule 10 fixes only the copy from originals to duplicates in `analysis.py`; the classification spec must key LLM batches by row position (or a per-row token) too. Not in today's data (no duplicate ids). *(Found while writing the rule 10 test.)*
 
 ## Acceptance
 - All edge-case tests above pass; existing tests still pass.
