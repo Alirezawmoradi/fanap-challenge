@@ -31,3 +31,24 @@ def test_invalid_sla_fails(monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
     monkeypatch.setenv("URGENT_SLA_BUSINESS_HOURS", raw)
     with pytest.raises(ValueError, match="URGENT_SLA_BUSINESS_HOURS"):
         get_settings()
+
+
+# --- Secret hygiene (after the spec 05 key leak, see NOTES.md) ---
+
+FAKE_KEY = "sk-or-v1-fake0000test0000secret0000"  # never a real key
+
+
+def test_api_key_not_in_settings_repr(monkeypatch: pytest.MonkeyPatch) -> None:
+    # A failing assertion, log line or traceback prints reprs: the key must never be in one.
+    monkeypatch.setenv("LLM_API_KEY", FAKE_KEY)
+    settings = get_settings()
+    assert settings.llm_api_key == FAKE_KEY  # still usable by the client
+    assert FAKE_KEY not in repr(settings)
+    assert FAKE_KEY not in str(settings)
+
+
+def test_tests_run_without_an_api_key() -> None:
+    # conftest.py removes LLM_API_KEY (not only LLM_BASE_URL), so no test can see a real key.
+    import os
+
+    assert "LLM_API_KEY" not in os.environ
