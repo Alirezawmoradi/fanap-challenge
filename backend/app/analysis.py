@@ -7,13 +7,14 @@ from typing import IO, Any
 
 import pandas as pd
 
-from .classify import classify_messages
+from .classify import classify_rows
 from .config import Settings, get_settings
 from .dedup import original_positions
 from .drafts import prefetch
 from .ingest import IngestWarning, read_export
 from .orders import extract_order_ref
-from .urgency import is_urgent
+from .severity import is_high_severity
+from .urgency import business_minutes_left, is_answered, is_urgent
 
 
 def parse_now(value: str | None) -> datetime:
@@ -31,29 +32,83 @@ def _iso(value: Any) -> str | None:
     return pd.Timestamp(value).tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _group_answered_at(df: pd.DataFrame, original_pos: list[int | None], now: datetime) -> list[Any]:
+    """Per row: when its resend group (original + resends) was first answered, as of ``now``.
+
+    The earliest ``answered_at`` <= ``now`` of any member, else NaT (spec 04, decision 12). So a
+    customer answered on a resend isn't shown as waiting on the original, and an answer stamped
+    after ``now`` doesn't count yet.
+    """
+    first: dict[int, Any] = {}
+    for i, (p, answered) in enumerate(zip(original_pos, df["answered_at"])):
+        if pd.isna(answered) or answered > now:
+            continue
+        g = i if p is None else p
+        if g not in first or answered < first[g]:
+            first[g] = answered
+    return [first.get(i if p is None else p, pd.NaT) for i, p in enumerate(original_pos)]
+
+
 def enrich(df: pd.DataFrame, now: datetime, settings: Settings) -> pd.DataFrame:
-    """Add order_ref, duplicate_of, category and is_urgent columns."""
+    """Add order_ref, duplicate_of, category, severity, urgency and attention columns."""
     df = df.copy()
     df["order_ref"] = [extract_order_ref(o, b) for o, b in zip(df["order_ref"], df["body"])]
     original_pos = original_positions(df)
     ids = df["message_id"].tolist()
     df["duplicate_of"] = [None if p is None else ids[p] for p in original_pos]
 
+    # Classify originals only. Spec 03 rule 10 / spec 04 decision 14: copy category and
+    # severity to resends by row position, not by message_id, so rows sharing an id can't mix.
     canonical = df["duplicate_of"].isna()
-    categories = classify_messages(df[canonical], settings).tolist()
-    # Spec 03, rule 10: copy categories to resends by row position, not by
-    # message_id, so two rows sharing an id can't overwrite each other.
-    by_pos = dict(zip((i for i, c in enumerate(canonical) if c), categories))
-    df["category"] = [by_pos[i if p is None else p] for i, p in enumerate(original_pos)]
+    canonical_pos = [i for i, c in enumerate(canonical) if c]
+    originals = df.iloc[canonical_pos]
+    results = classify_rows(originals, settings)
+    high = {
+        pos: is_high_severity(subject, body, result.severity)
+        for pos, subject, body, result in zip(canonical_pos, originals["subject"], originals["body"], results)
+    }
+    category = {pos: result.category for pos, result in zip(canonical_pos, results)}
+    source = [i if p is None else p for i, p in enumerate(original_pos)]
+    df["category"] = [category[g] for g in source]
+    df["high_severity"] = [high[g] for g in source]
 
-    df["is_urgent"] = [
-        bool(is_canonical)
-        and is_urgent(hint, received, answered, now, settings.urgent_sla_business_hours)
-        for is_canonical, hint, received, answered in zip(
-            canonical, df["severity_hint"], df["received_at"], df["answered_at"]
-        )
+    sla = settings.urgent_sla_minutes
+    answered = _group_answered_at(df, original_pos, now)
+    # Only originals can be urgent or in the attention list (resends count once, via the original).
+    df["needs_attention"] = [
+        bool(c and h and not is_answered(a, now))
+        for c, h, a in zip(canonical, df["high_severity"], answered)
     ]
+    df["is_urgent"] = [
+        bool(c) and is_urgent(h, r, a, now, sla)
+        for c, h, r, a in zip(canonical, df["high_severity"], df["received_at"], answered)
+    ]
+    df["business_minutes_left"] = pd.Series(
+        [business_minutes_left(r, now, sla) if n else None for n, r in zip(df["needs_attention"], df["received_at"])],
+        index=df.index,
+        dtype=object,
+    )
     return df
+
+
+def answered_before_received(df: pd.DataFrame) -> list[IngestWarning]:
+    """Warn on originals answered before they were received (spec 04, decision 13).
+
+    They still count as answered. Resends are left out: in the data they carry their original's
+    answer time, which is expected.
+    """
+    ids = [
+        m
+        for m, dup, received, answered in zip(df["message_id"], df["duplicate_of"], df["received_at"], df["answered_at"])
+        if dup is None and not pd.isna(received) and not pd.isna(answered) and answered < received
+    ]
+    if not ids:
+        return []
+    return [{
+        "code": "answered_before_received",
+        "message": f"{len(ids)} message(s) have answered_at before received_at; treated as answered",
+        "message_ids": ids,
+    }]
 
 
 def build_report(df: pd.DataFrame, include_details: bool = False) -> dict[str, Any]:
@@ -78,8 +133,13 @@ def build_report(df: pd.DataFrame, include_details: bool = False) -> dict[str, A
                     "answered_at": _iso(row.answered_at),
                     "subject": row.subject,
                     "body": row.body,
-                    "severity": row.severity_hint,
-                    "severity_hint": row.severity_hint,
+                    "severity": "high" if row.high_severity else "normal",
+                    "high_severity": bool(row.high_severity),
+                    "severity_hint": row.severity_hint,  # display only, never used to decide
+                    "needs_attention": bool(row.needs_attention),
+                    "business_minutes_left": (
+                        None if row.business_minutes_left is None else int(row.business_minutes_left)
+                    ),
                 }
             )
         messages.append(item)
@@ -116,6 +176,7 @@ def analyze_with_warnings(
     now = now or datetime.now(timezone.utc)
     df, warnings = read_export(source)
     df = enrich(df, now, settings)
+    warnings = warnings + answered_before_received(df)
     report = build_report(df, include_details=include_details)
     if prefetch_drafts:
         # drafts are generated up front so they are instant when requested
