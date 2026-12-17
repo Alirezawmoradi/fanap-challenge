@@ -30,7 +30,7 @@ Per message, `severity_hint` is unreliable. Per template (the data is templated:
 | baseline (no tier, no LOUD) | 687 | 86 | 12.5 |
 
 - All 4 polite high-hint messages are one template ("Marked as delivered but never received", 4/4 high). The other 5 polite tier-A templates are 0 of 17.
-- **Correction:** the first version of this table (blunt 55/72 = 76%, polite 0/24 = 0%) came from tone tags assigned by judgment *after* seeing the hint counts. All 7 tags that break the precise rule leaned toward the hint: 6 low-hint templates without thanks were tagged polite, and the high-hint "Marked as delivered" (which thanks) was tagged blunt. You caught it in review. With the precise rule the effect is smaller, but it is still there. No severity decision changes. See NOTES.md, "Where the AI misled us".
+- **Correction:** the first version of this table (blunt 55/72 = 76%, polite 0/24 = 0%) came from tone tags assigned by judgment *after* seeing the hint counts. All 7 tags that break the precise rule leaned toward the hint: 6 low-hint templates without thanks were tagged polite, and the high-hint "Marked as delivered" (which thanks) was tagged blunt. A review of the labels file (Claude, planning chat) caught it. With the precise rule the effect is smaller, but it is still there. No severity decision changes. See NOTES.md, "Where the AI misled us".
 
 Together these make the hint look like a true label noised by tone: politeness pushes it towards `low`, shouting pushes it to `high`. Consequences:
 - Group rates must be compared **blunt vs. blunt** (decision a). A group with polite templates otherwise looks less severe than it is.

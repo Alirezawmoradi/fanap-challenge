@@ -1,6 +1,6 @@
 # Spec 04 reference set: severity labels per template
 
-Status: **approved as the severity reference set** (reviewed 2026-12-17: no missed highs among the `not high` rows, no trivia among the `high` rows). The tone column was redone after that review with the precise definition below (no severity label changed).
+Status: **approved as the severity reference set** (reviewed 2026-12-17 by Claude in the planning chat: no missed highs among the `not high` rows, no trivia among the `high` rows). The tone column was redone after that review with the precise definition below (no severity label changed).
 
 This is the labeled reference set for severity (spec 04, decision 5). The keyword rules are checked against it, and the LLM's severity will be measured against it in the classification spec.
 
