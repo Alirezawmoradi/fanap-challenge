@@ -1,6 +1,8 @@
 """Spec 04, decisions 10 and 16: the SLA setting (empty = default 2 h, invalid = fail at startup)."""
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from app.config import get_settings
@@ -102,3 +104,46 @@ def test_invalid_llm_reasoning_fails(monkeypatch: pytest.MonkeyPatch, raw: str) 
     monkeypatch.setenv("LLM_REASONING", raw)
     with pytest.raises(ValueError, match="LLM_REASONING"):
         get_settings()
+
+
+# --- Spec 05, decisions 9, 10, 17 and 18: cache and seed paths ---
+
+BACKEND = Path(__file__).resolve().parents[1]
+
+
+@pytest.mark.parametrize("raw", [None, "", "  "])
+def test_cache_path_default(monkeypatch: pytest.MonkeyPatch, raw) -> None:
+    if raw is None:
+        monkeypatch.delenv("LLM_CACHE_PATH", raising=False)
+    else:
+        monkeypatch.setenv("LLM_CACHE_PATH", raw)
+    assert get_settings().llm_cache_path == BACKEND / ".cache" / "llm_cache.json"
+
+
+def test_cache_path_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_CACHE_PATH", "/cache/llm_cache.json")
+    assert get_settings().llm_cache_path == Path("/cache/llm_cache.json")
+
+
+def test_seed_path_default_is_the_committed_seed(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("LLM_SEED_PATH", raising=False)
+    assert get_settings().llm_seed_path == BACKEND / "app" / "llm_seed.json"
+
+
+@pytest.mark.parametrize("raw", ["", "  "])
+def test_empty_seed_path_disables_the_seed(monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
+    monkeypatch.setenv("LLM_SEED_PATH", raw)
+    assert get_settings().llm_seed_path is None
+
+
+def test_seed_path_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_SEED_PATH", "/tmp/seed.json")
+    assert get_settings().llm_seed_path == Path("/tmp/seed.json")
+
+
+def test_tests_never_use_the_real_cache_or_the_seed() -> None:
+    # conftest.py (decision 18): the cache goes to a temp dir, the seed is off, so the spec 04
+    # keyword-path numbers stay what they are.
+    settings = get_settings()
+    assert settings.llm_seed_path is None
+    assert BACKEND not in settings.llm_cache_path.parents
