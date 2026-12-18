@@ -173,6 +173,27 @@ Invalid values stop the app at startup with an error naming the variable.
     python /repo/scripts/draft_live_check.py plan /repo/AI_LOGS/02-claude-code-sessions/06-draft-live
   ```
 
+### Live attention times (`POST /api/attention-times`, spec 07)
+The dashboard keeps the attention list live without re-uploading and **without any LLM call**: once a minute (and when the tab becomes visible again) it sends the browser's clock to this endpoint, and the backend recomputes business time from the upload's own data. Business time is computed only in the backend; the browser has no copy of the calendar.
+
+**From the upload (`POST /api/analyze`, API only; the CLI output is unchanged):**
+- `attention_candidates`: one entry per original (non-resend) high-severity row, answered or not, because an answer stamped after the browser's `now` still counts as unanswered then: `{"row", "message_id", "received_at": ISO|null, "first_answered_at": ISO|null}`. `row` is the index in `messages[]`; `first_answered_at` is the earliest answer in the row's resend group.
+- `sla_business_minutes`: the SLA the backend computed every countdown with, from `URGENT_SLA_BUSINESS_HOURS` (default 2 h → `120`). The dashboard's SLA rings use only this value, so a different SLA in Compose can't make the rings and the countdowns disagree.
+
+**Request:** `{"now": ISO, "items": [<attention_candidates entries, echoed back as they are>]}`
+**Response `200`:** `{"now": ISO, "items": [{"row", "message_id", "needs_attention": bool, "business_minutes_left": int|null}, ...]}`, in request order. Results are matched by `row`, not `message_id`, because an export can repeat a `message_id`. `business_minutes_left` is `null` when the received time is unknown; `<= 0` means overdue (exactly 0 counts). An empty `items` list returns `items: []`.
+
+**`422`** (validation) when: `now` is missing; `now` or any non-null timestamp has no timezone (`Z` or `±hh:mm`), is Jalali or is in another format; `row` is not a non-negative integer; `message_id` is empty; there are extra fields; or there are more than 5,000 items.
+
+**No LLM, by construction:** the endpoint lives in `backend/app/attention.py`, which imports only `urgency`, `sla` and `config`. A test checks that importing it loads no classifier, LLM or HTTP client, and another that it answers correctly while every LLM path is patched to raise. On both real exports at their export time it returns exactly the upload's values, row by row.
+
+### The dashboard (spec 07)
+- **Persian, right to left**, with English customer text left to right in its own element. Font: **Vazirmatn 33.0.3** (SIL Open Font License 1.1, which allows shipping it in this repo), loaded from `frontend/src/assets/fonts/vazirmatn/` with its `OFL.txt`; no CDN.
+- **Live:** the first paint is computed at the browser's clock (the upload sends it as `now`); then the list refreshes every minute through `/api/attention-times` only. If a refresh fails, the last values stay with «آخرین به‌روزرسانی: … به‌روزرسانی ناموفق بود», and the next minute tries again.
+- **One source for every number:** the attention list, the SLA ring on each row, the overview donut and `urgent-count` (the donut's centre, also as `data-count` in Latin digits) are all computed from the same attention rows, so they can't disagree. `urgent-count` = rows with `business_minutes_left <= 0`.
+- **Master/detail:** the queue on one side, the selected message and its draft on the other (stacked below 1100 px wide). `draft-button` in a row selects it and asks for a draft once; the draft (`draft-text`, `draft-approve`) or the reason it was blocked (`draft-warning`, with no text to copy) shows in the detail pane, and each row keeps its own edited draft. Approving only copies the text.
+- **Customer text is never rendered as HTML** (a source test fails on `dangerouslySetInnerHTML` / `innerHTML`); order IDs are highlighted with React elements.
+
 ### LLM cache
 - Every validated classification is cached by content (a hash of the prompt version and the normalised subject and body; no message text is stored). Nothing is classified twice, and a resend reuses its original's answer. In Docker the cache is in the named volume `llm-cache` (`/cache/llm_cache.json`); locally in `backend/.cache/` (git-ignored).
 - **Don't upload a file in the dashboard while a full CLI run is in progress.** Both use the same cache volume, and the last one to save wins: an upload during a CLI run can drop some of the CLI's new entries, and re-classifying them costs quota again.
