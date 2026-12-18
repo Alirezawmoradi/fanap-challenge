@@ -12,7 +12,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .analysis import analyze_with_warnings, parse_now
 from .config import get_settings
-from .drafts import generate
+from .draft_safety import detect_language
+from .drafts import blocked_result, generate
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -66,11 +67,23 @@ async def analyze_upload(
 
 class DraftRequest(BaseModel):
     message_id: str
-    customer_id: str | None = None
-    subject: str = ""
-    body: str = ""
+    customer_id: str | None = None  # accepted for the contract, never used or sent to the LLM
+    subject: str | None = None
+    body: str | None = None
 
 
 @app.post("/api/draft")
 def draft_reply(req: DraftRequest) -> dict[str, Any]:
-    return generate(req.message_id, req.subject, req.body)
+    """Always 200 with the contract's five keys (spec 06): a safe draft, or blocked with the reasons.
+
+    Sync on purpose: FastAPI runs it in a worker thread, so a slow LLM (bounded by
+    LLM_DRAFT_TIMEOUT_SECONDS) never blocks other requests.
+    """
+    try:
+        return generate(req.message_id, req.subject, req.body)
+    except Exception:  # catch-all: no exception text reaches the client (decision 18)
+        try:
+            language = detect_language(req.subject, req.body)
+        except Exception:
+            language = "fa"
+        return blocked_result(req.message_id, language, "internal_error")
