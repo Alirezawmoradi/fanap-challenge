@@ -1,13 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import SummaryTiles from './components/SummaryTiles';
-import CategoryBreakdown from './components/CategoryBreakdown';
-
-describe('SummaryTiles', () => {
-  it('shows totals', () => {
-    render(<SummaryTiles total={1200} urgent={7} />);
-    expect(screen.getByTestId('urgent')).toHaveTextContent('7');
-  });
-});
+import CategoryBreakdown from '../../../src/components/dashboard/CategoryBreakdown';
 
 describe('CategoryBreakdown', () => {
   it('renders all six categories when all are present', () => {

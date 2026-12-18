@@ -1,5 +1,5 @@
-import type { Message } from '../types';
-import { formatCategory, formatDate } from '../format';
+import type { Message } from '../../../types/api';
+import { formatCategory, formatDate } from '../../../utils/format';
 
 const MAX_ROWS = 200;
 

@@ -1,5 +1,5 @@
-import { CATEGORIES, type Category } from '../types';
-import { formatCategory } from '../format';
+import { CATEGORIES, type Category } from '../../../types/api';
+import { formatCategory } from '../../../utils/format';
 
 interface Props {
   counts: Record<Category, number>;

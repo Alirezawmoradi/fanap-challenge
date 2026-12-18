@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { analyze } from './api';
-import type { AnalyzeResult } from './types';
-import UploadForm from './components/UploadForm';
-import SummaryTiles from './components/SummaryTiles';
-import CategoryBreakdown from './components/CategoryBreakdown';
-import AttentionList from './components/AttentionList';
-import MessagesTable from './components/MessagesTable';
+import { analyze } from './services/analyzeService';
+import type { AnalyzeResult } from './types/api';
+import UploadForm from './components/dashboard/UploadForm';
+import SummaryTiles from './components/dashboard/SummaryTiles';
+import CategoryBreakdown from './components/dashboard/CategoryBreakdown';
+import AttentionList from './components/dashboard/AttentionList';
+import MessagesTable from './components/dashboard/MessagesTable';
 
 export default function App() {
   const [result, setResult] = useState<AnalyzeResult | null>(null);

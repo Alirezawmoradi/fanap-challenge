@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { Message } from '../types';
-import { requestDraft } from '../api';
+import type { Message } from '../../../types/api';
+import { requestDraft } from '../../../services/draftService';
 
 interface Props {
   ids: string[];

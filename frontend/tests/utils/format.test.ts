@@ -1,4 +1,4 @@
-import { formatPercent, formatCategory, formatDate } from './format';
+import { formatPercent, formatCategory, formatDate } from '../../src/utils/format';
 
 describe('format helpers', () => {
   it('formats percentages', () => {
