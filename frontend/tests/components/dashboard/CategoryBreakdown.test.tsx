@@ -15,7 +15,8 @@ describe('CategoryBreakdown', () => {
     render(<CategoryBreakdown counts={{ delivery: 3 }} total={3} />);
     expect(screen.getAllByRole('listitem')).toHaveLength(6);
     expect(screen.getByText('۱۰۰٫۰٪')).toBeInTheDocument();
-    expect(screen.getAllByText('۰٪')).toHaveLength(5);
+    // A missing category out of a non-zero total is 0 with one decimal, as utils/digits' approved 0-of-10 case.
+    expect(screen.getAllByText('۰٫۰٪')).toHaveLength(5);
   });
 
   it('shows ۰٪, not NaN%, when the total is 0', () => {
