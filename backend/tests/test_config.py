@@ -147,3 +147,46 @@ def test_tests_never_use_the_real_cache_or_the_seed() -> None:
     settings = get_settings()
     assert settings.llm_seed_path is None
     assert BACKEND not in settings.llm_cache_path.parents
+
+
+# --- Spec 06, decisions 17 and 22: draft timeout and draft cache path ---
+
+@pytest.mark.parametrize(
+    ("raw", "seconds"),
+    [(None, 20.0), ("", 20.0), ("  ", 20.0), ("12.5", 12.5), ("1", 1.0), ("109.9", 109.9)],
+)
+def test_llm_draft_timeout_seconds(monkeypatch: pytest.MonkeyPatch, raw, seconds) -> None:
+    if raw is None:
+        monkeypatch.delenv("LLM_DRAFT_TIMEOUT_SECONDS", raising=False)
+    else:
+        monkeypatch.setenv("LLM_DRAFT_TIMEOUT_SECONDS", raw)
+    assert get_settings().llm_draft_timeout_seconds == seconds
+
+
+@pytest.mark.parametrize("raw", ["abc", "0", "-1", "nan", "inf", "110", "200"])
+def test_invalid_llm_draft_timeout_fails(monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
+    # >= 110 would let a draft request reach nginx's proxy_read_timeout (120 s).
+    monkeypatch.setenv("LLM_DRAFT_TIMEOUT_SECONDS", raw)
+    with pytest.raises(ValueError, match="LLM_DRAFT_TIMEOUT_SECONDS"):
+        get_settings()
+
+
+def test_draft_timeout_is_independent_of_the_classification_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_TIMEOUT_SECONDS", "60")
+    monkeypatch.delenv("LLM_DRAFT_TIMEOUT_SECONDS", raising=False)
+    settings = get_settings()
+    assert (settings.llm_timeout_seconds, settings.llm_draft_timeout_seconds) == (60.0, 20.0)
+
+
+@pytest.mark.parametrize("raw", [None, "", "  "])
+def test_draft_cache_path_default(monkeypatch: pytest.MonkeyPatch, raw) -> None:
+    if raw is None:
+        monkeypatch.delenv("LLM_DRAFT_CACHE_PATH", raising=False)
+    else:
+        monkeypatch.setenv("LLM_DRAFT_CACHE_PATH", raw)
+    assert get_settings().llm_draft_cache_path == BACKEND / ".cache" / "draft_cache.json"
+
+
+def test_draft_cache_path_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_DRAFT_CACHE_PATH", "/cache/draft_cache.json")
+    assert get_settings().llm_draft_cache_path == Path("/cache/draft_cache.json")

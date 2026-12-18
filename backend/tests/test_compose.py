@@ -53,3 +53,15 @@ def test_local_cache_folder_is_git_ignored() -> None:
         pytest.skip(f"{gitignore} not found")
     lines = [line.strip() for line in gitignore.read_text(encoding="utf-8").splitlines()]
     assert ".cache/" in lines or "backend/.cache/" in lines
+
+
+# --- Spec 06, decisions 17 and 22: draft timeout passed through, draft cache on the same volume ---
+
+def test_backend_passes_the_draft_timeout_through() -> None:
+    text = _compose_text()
+    assert re.search(r"^\s+LLM_DRAFT_TIMEOUT_SECONDS:\s*\$\{LLM_DRAFT_TIMEOUT_SECONDS:-\}\s*$", text, re.M)
+
+
+def test_backend_draft_cache_is_on_the_cache_volume() -> None:
+    text = _compose_text()
+    assert re.search(r"^\s+LLM_DRAFT_CACHE_PATH:\s*/cache/draft_cache\.json\s*$", text, re.M)
