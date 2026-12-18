@@ -74,6 +74,8 @@
   --border-width: 1px;
   --content-max-width: 87.5rem; /* 1400px */
   --tap-target-min: 44px;       /* 28k */
+  /* The queue's own scroll box from 1100px up: the viewport minus the detail pane's sticky offset above and below (28k) */
+  --queue-max-height: calc(100vh - 2 * var(--space-4));
   --shadow-raised: 0 22px 44px -28px rgba(0, 45, 75, 0.35);
 
   /* Surfaces and text */

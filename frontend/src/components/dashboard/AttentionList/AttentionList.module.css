@@ -3,6 +3,14 @@
 .head h2 { margin: 0; font-size: var(--font-size-lg); color: var(--color-brand); display: flex; align-items: center; gap: var(--space-3); }
 .head small { color: var(--color-text-muted); font-size: var(--font-size-xs); }
 .chip { display: inline-grid; place-items: center; min-inline-size: 30px; block-size: 26px; padding-inline: var(--space-2); border-radius: var(--radius-pill); background: var(--color-brand); color: var(--color-on-brand); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
+/* The queue's own scroll box from 1100px up (28k): the heading stays above it, the detail pane stays
+   sticky beside it. scroll-padding keeps a row focused by keyboard off the box's edge; the rows'
+   padding is wider than the focus ring and its offset, so the ring is never clipped. */
+@media (min-width: 1101px) {
+  .panel { display: flex; flex-direction: column; max-block-size: var(--queue-max-height); }
+  .head { flex: none; }
+  .scroll { flex: 1 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: var(--space-3); }
+}
 
 .row {
   position: relative;
