@@ -86,3 +86,98 @@ def test_the_committed_seed_passes(cs) -> None:
     module.SEED = real
     assert len(real.read_text(encoding="utf-8")) > 0
     assert module.scan([real]) == []
+
+
+# --- Which files: by default what git would publish; explicit paths otherwise -------------------------
+
+import shutil
+import subprocess
+import types
+
+GIT_CMD = ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"]
+
+
+@pytest.fixture
+def repo(cs, monkeypatch, tmp_path):
+    """A fake repo root: a clean tracked file, an untracked file with a key, an ignored .env with a key."""
+    module, _ = cs
+    root = tmp_path / "repo"
+    (root / "sub").mkdir(parents=True)
+    (root / "clean.txt").write_text("nothing here\n", encoding="utf-8")
+    (root / "sub" / "leak.md").write_text(f"oops {FAKE_OR_KEY}\n", encoding="utf-8")
+    (root / ".env").write_text(f"LLM_API_KEY={FAKE_OR_KEY}\n", encoding="utf-8")
+    monkeypatch.setattr(module, "ROOT", root)
+    return module, root
+
+
+def _fake_git(listing: bytes, calls: list, returncode: int = 0):
+    def run(cmd, **kwargs):
+        calls.append((cmd, kwargs.get("cwd")))
+        if returncode:
+            raise subprocess.CalledProcessError(returncode, cmd, output=b"", stderr=b"fatal: not a git repository")
+        return subprocess.CompletedProcess(cmd, 0, stdout=listing, stderr=b"")
+    return types.SimpleNamespace(run=run, CalledProcessError=subprocess.CalledProcessError)
+
+
+def test_default_scans_what_git_would_publish(repo, monkeypatch, capsys) -> None:
+    module, root = repo
+    calls: list = []
+    # .env is git-ignored, so git doesn't list it; a listed file deleted from disk is skipped.
+    monkeypatch.setattr(module, "subprocess", _fake_git(b"clean.txt\0sub/leak.md\0deleted.txt\0", calls))
+    assert module.main([]) == 1
+    assert calls == [(GIT_CMD, root)]
+    out = capsys.readouterr().out.replace("\\", "/")
+    assert "sub/leak.md:1: sk-or" in out
+    assert ".env" not in out and "deleted.txt" not in out
+
+
+def test_default_clean_when_published_files_are_clean(repo, monkeypatch, capsys) -> None:
+    module, _ = repo
+    monkeypatch.setattr(module, "subprocess", _fake_git(b"clean.txt\0", []))
+    assert module.main([]) == 0
+    assert "clean: 1 file(s) scanned" in capsys.readouterr().out
+
+
+def test_explicit_paths_scan_only_those_and_never_call_git(repo, monkeypatch, tmp_path, capsys) -> None:
+    module, root = repo
+    calls: list = []
+    monkeypatch.setattr(module, "subprocess", _fake_git(b"", calls))
+    transcript = tmp_path / "outside" / "session.jsonl"  # e.g. a transcript before it goes into AI_LOGS
+    transcript.parent.mkdir()
+    transcript.write_text(f'{{"text": "{FAKE_OR_KEY}"}}\n', encoding="utf-8")
+    assert module.main([str(transcript)]) == 1
+    assert module.main([str(root / "clean.txt")]) == 0
+    assert module.main([str(root / ".env")]) == 1  # named explicitly, so scanned even though ignored
+    assert calls == []
+
+
+def test_git_failure_is_an_error_not_clean(repo, monkeypatch, capsys) -> None:
+    module, _ = repo
+    monkeypatch.setattr(module, "subprocess", _fake_git(b"", [], returncode=128))
+    assert module.main([]) == 2
+    err = capsys.readouterr().err
+    assert "git ls-files" in err and "clean" not in err
+
+
+def test_missing_git_is_an_error_not_clean(repo, monkeypatch, capsys) -> None:
+    module, _ = repo
+
+    def no_git(cmd, **kwargs):
+        raise FileNotFoundError("git")
+
+    monkeypatch.setattr(module, "subprocess", types.SimpleNamespace(run=no_git, CalledProcessError=subprocess.CalledProcessError))
+    assert module.main([]) == 2
+    assert "git" in capsys.readouterr().err
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="git not installed (the backend image has none)")
+def test_default_with_real_git_skips_ignored_files(repo, capsys) -> None:
+    module, root = repo
+    (root / ".gitignore").write_text(".env\n", encoding="utf-8")
+    git = lambda *a: subprocess.run(["git", *a], cwd=root, check=True, capture_output=True)
+    git("init", "-q")
+    git("add", "clean.txt", ".gitignore")  # tracked; sub/leak.md stays untracked but not ignored
+    assert module.main([]) == 1
+    out = capsys.readouterr().out.replace("\\", "/")
+    assert "sub/leak.md:1: sk-or" in out
+    assert ".env" not in out
