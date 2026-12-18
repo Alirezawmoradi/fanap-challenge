@@ -42,6 +42,7 @@ Write in {language}: 2 to 4 short sentences of plain text. No name, no signature
 - If the product sounds dangerous (heat, sparks, smoke, a swollen battery, sharp parts), ask the customer to stop using it and keep it away from children.
 - Never write any digit or number, order number, amount, price, currency, date, weekday, time or deadline.
 - Never promise or suggest money back, a refund, a payment, a reversal, compensation, a discount, a voucher, a credit, free shipping or any other result. You may only say that the team is checking it.
+- Name money, a payment, a charge or a refund only in a sentence that says the team is checking or reviewing it.
 - Never write a link, an email address or HTML.
 
 Reply with the draft text only."""
