@@ -1,4 +1,4 @@
-import { ApiError, NetworkError, TimeoutError } from '../services/api';
+import { ApiError, NetworkError, TimeoutError } from '../services/apiErrors';
 
 /** What went wrong, for the UI. `unknown` is kept apart from `network` so a bug in our own code
  *  is never shown to Sara as a connection problem (spec 07, decision 27a). */

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import api, { AbortedError, type DraftRequest } from '../services/api';
+import api, { type DraftRequest } from '../services/api';
+import { AbortedError } from '../services/apiErrors';
 import type { Draft } from '../types/api';
 import { isRetryable, parseDraftWarning, type DraftWarning } from '../utils/draftWarnings';
 import { toFailure } from '../utils/errors';

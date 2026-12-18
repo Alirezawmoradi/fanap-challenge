@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useReducer, useRef } from 'react';
-import api, { AbortedError } from '../services/api';
+import api from '../services/api';
+import { AbortedError } from '../services/apiErrors';
 import type { AnalyzeResult } from '../types/api';
 import { toFailure, type Failure } from '../utils/errors';
 

@@ -1,6 +1,7 @@
 // Shared by the services test: an endpoint call is still pending at timeoutMs - 1 and rejects
 // with TimeoutError at timeoutMs (spec 07, decision 27).
-import { Api, TimeoutError } from '../../src/services/api';
+import { Api } from '../../src/services/api';
+import { TimeoutError } from '../../src/services/apiErrors';
 import { hangingFetch } from './fakeFetch';
 
 /** Pending at timeoutMs - 1, TimeoutError at timeoutMs. */

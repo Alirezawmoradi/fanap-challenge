@@ -1,6 +1,7 @@
 // Spec 07, decisions 2, 15, 27, 27a-27c: one Api class with every endpoint and the shared request
 // logic; tests build their own Api with a fake fetch (no global mocking).
-import api, { AbortedError, Api, ApiError, NetworkError, TimeoutError } from '../../src/services/api';
+import api, { Api } from '../../src/services/api';
+import { AbortedError, ApiError, NetworkError, TimeoutError } from '../../src/services/apiErrors';
 import { expectTimeout } from '../fixtures/expectTimeout';
 import { fakeFetch, hangingFetch, jsonResponse, textResponse } from '../fixtures/fakeFetch';
 

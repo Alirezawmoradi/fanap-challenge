@@ -1,42 +1,7 @@
 // Every backend endpoint the dashboard calls, in one place (spec 07, decisions 27-27c).
 // No React and no app state. Used through the frozen default instance at the bottom.
 import type { AnalyzeResult, AttentionCandidate, AttentionTimesResult, Draft, Message } from '../types/api';
-
-/** The server answered, but not with success (or not with JSON). */
-export class ApiError extends Error {
-  name = 'ApiError';
-  constructor(
-    readonly status: number,
-    readonly detail: string,
-  ) {
-    super(`HTTP ${status}: ${detail}`);
-  }
-}
-
-/** No answer within the request's own timeout. */
-export class TimeoutError extends Error {
-  name = 'TimeoutError';
-  constructor(readonly timeoutMs: number) {
-    super(`no answer within ${timeoutMs} ms`);
-  }
-}
-
-/** Cancelled by the caller (a new upload, unmount): not a failure to show. */
-export class AbortedError extends Error {
-  name = 'AbortedError';
-  constructor() {
-    super('request aborted');
-  }
-}
-
-/** fetch itself rejected (no connection). The original is kept in `cause`, so a bug in our own
- *  code (also a TypeError) can still be told apart and isn't hidden as a connection problem. */
-export class NetworkError extends Error {
-  name = 'NetworkError';
-  constructor(readonly cause: unknown) {
-    super('network request failed');
-  }
-}
+import { AbortedError, ApiError, NetworkError, TimeoutError } from './apiErrors';
 
 /** The backend's 90 s LLM budget plus parsing; just over nginx's 120 s, so nginx answers first. */
 export const ANALYZE_TIMEOUT_MS = 125_000;

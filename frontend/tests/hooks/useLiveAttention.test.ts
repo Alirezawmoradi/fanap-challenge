@@ -2,7 +2,8 @@
 // then every 60 s and on tab return; failures keep the values; stale replies are discarded; no LLM.
 import { act, renderHook } from '@testing-library/react';
 import { useLiveAttention } from '../../src/hooks/useLiveAttention';
-import { Api, NetworkError } from '../../src/services/api';
+import { Api } from '../../src/services/api';
+import { NetworkError } from '../../src/services/apiErrors';
 import type { AnalyzeResult } from '../../src/types/api';
 import { analyzeResult, T0, timesReply } from '../fixtures/analyzeResult';
 

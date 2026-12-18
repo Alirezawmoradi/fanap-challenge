@@ -1,7 +1,8 @@
 // Spec 07, decisions 2, 4, 26: upload with the browser's now, error states, abort on a new upload.
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { useAnalysis } from '../../src/hooks/useAnalysis';
-import { Api, ApiError, NetworkError, TimeoutError } from '../../src/services/api';
+import { Api } from '../../src/services/api';
+import { ApiError, NetworkError, TimeoutError } from '../../src/services/apiErrors';
 import { analyzeResult, T0 } from '../fixtures/analyzeResult';
 
 const file = new File(['message_id\n'], 'export.csv', { type: 'text/csv' });

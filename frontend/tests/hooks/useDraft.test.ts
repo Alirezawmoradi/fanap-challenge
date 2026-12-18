@@ -2,7 +2,8 @@
 // retry rules; reset on a new upload.
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { useDraft } from '../../src/hooks/useDraft';
-import { Api, ApiError, NetworkError, TimeoutError } from '../../src/services/api';
+import { Api } from '../../src/services/api';
+import { ApiError, NetworkError, TimeoutError } from '../../src/services/apiErrors';
 import type { Draft } from '../../src/types/api';
 import { message } from '../fixtures/analyzeResult';
 import { DRAFT_WARNINGS } from '../fixtures/draftWarnings';
