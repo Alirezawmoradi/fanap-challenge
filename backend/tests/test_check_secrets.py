@@ -16,8 +16,10 @@ SCRIPT = REPO / "scripts" / "check_secrets.py"
 if not SCRIPT.exists():
     pytest.skip(f"{SCRIPT} not found (run with the repo mounted)", allow_module_level=True)
 
-KEY_A = "007a4ef23585765cd331e8c34995320a8682b4437e99f8adf1c399e69c67f10e"
-KEY_B = "00a2e6722d421cf1a81d7aadab4426bfd5d3d749cc88064c15343a15820d914e"
+# Built at runtime so this file doesn't trip the scanner itself.
+KEY_A = "ab" * 32
+KEY_B = "cd" * 32
+FAKE_OR_KEY = "sk-or-" + "v1-abcdef123456"
 SEED_TEXT = (
     '{\n "format": 1,\n "entries": {\n'
     f'  "{KEY_A}": {{\n   "category": "account",\n   "severity": "low",\n   "model": "m",\n   "prompt_version": 1\n  }},\n'
@@ -62,7 +64,7 @@ def test_a_hex_value_in_the_seed_is_still_flagged(cs) -> None:
 
 def test_other_rules_still_apply_to_the_seed(cs) -> None:
     module, seed = cs
-    seed.write_text(SEED_TEXT.replace('"model": "m"', '"model": "sk-or-v1-abcdef123456"', 1), encoding="utf-8")
+    seed.write_text(SEED_TEXT.replace('"model": "m"', '"model": "' + FAKE_OR_KEY + '"', 1), encoding="utf-8")
     assert _rules(module.scan([seed])) == [("llm_seed.json", 8, "sk-or")]
 
 
