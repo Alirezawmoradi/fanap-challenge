@@ -16,6 +16,9 @@ services:
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-}
       LLM_CACHE_PATH: /cache/llm_cache.json
+      # Spec 06: draft timeout (empty = 20 s, must stay under nginx's 120 s) and the draft cache
+      LLM_DRAFT_TIMEOUT_SECONDS: ${LLM_DRAFT_TIMEOUT_SECONDS:-}
+      LLM_DRAFT_CACHE_PATH: /cache/draft_cache.json
 
   frontend:
     build: ./frontend

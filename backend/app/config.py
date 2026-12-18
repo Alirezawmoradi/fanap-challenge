@@ -20,10 +20,15 @@ DEFAULT_SLA_BUSINESS_HOURS = 2.0  # the brief: serious problems get a reply with
 # Spec 05, decision 15 (dry run): 30 messages per batch answered in 6.7 s with reasoning off.
 DEFAULT_LLM_TIMEOUT_SECONDS = 60.0
 DEFAULT_LLM_BATCH_SIZE = 30
+# Spec 06, decision 17: one short draft, reasoning off. Below 110 s so a draft request always ends
+# before nginx's proxy_read_timeout (120 s).
+DEFAULT_LLM_DRAFT_TIMEOUT_SECONDS = 20.0
+MAX_LLM_DRAFT_TIMEOUT_SECONDS = 110.0
 LLM_REASONING_VALUES = ("off", "on")
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_LLM_CACHE_PATH = BACKEND_DIR / ".cache" / "llm_cache.json"  # git-ignored; Compose uses a volume
 DEFAULT_LLM_SEED_PATH = BACKEND_DIR / "app" / "llm_seed.json"       # committed, read-only (decision 10)
+DEFAULT_LLM_DRAFT_CACHE_PATH = BACKEND_DIR / ".cache" / "draft_cache.json"  # spec 06, decision 22
 
 
 @dataclass(frozen=True)
@@ -39,6 +44,8 @@ class Settings:
     llm_reasoning: str
     llm_cache_path: Path
     llm_seed_path: Path | None  # None = seed disabled
+    llm_draft_timeout_seconds: float = DEFAULT_LLM_DRAFT_TIMEOUT_SECONDS
+    llm_draft_cache_path: Path = DEFAULT_LLM_DRAFT_CACHE_PATH
 
     @property
     def urgent_sla_minutes(self) -> int:
@@ -81,6 +88,29 @@ def _llm_timeout_seconds() -> float:
     if not math.isfinite(seconds) or seconds <= 0:
         raise ValueError(f"LLM_TIMEOUT_SECONDS must be a positive number of seconds, got {raw!r}")
     return seconds
+
+
+def _llm_draft_timeout_seconds() -> float:
+    """LLM_DRAFT_TIMEOUT_SECONDS: unset or empty -> 20; must be finite, > 0 and < 110 (spec 06, decision 17)."""
+    raw = os.environ.get("LLM_DRAFT_TIMEOUT_SECONDS", "").strip()
+    if not raw:
+        return DEFAULT_LLM_DRAFT_TIMEOUT_SECONDS
+    try:
+        seconds = float(raw)
+    except ValueError:
+        raise ValueError(f"LLM_DRAFT_TIMEOUT_SECONDS must be a number of seconds, got {raw!r}") from None
+    if not math.isfinite(seconds) or not 0 < seconds < MAX_LLM_DRAFT_TIMEOUT_SECONDS:
+        raise ValueError(
+            f"LLM_DRAFT_TIMEOUT_SECONDS must be more than 0 and less than {MAX_LLM_DRAFT_TIMEOUT_SECONDS:g} "
+            f"seconds (nginx gives up at 120), got {raw!r}"
+        )
+    return seconds
+
+
+def _llm_draft_cache_path() -> Path:
+    """LLM_DRAFT_CACHE_PATH: unset or empty -> backend/.cache/draft_cache.json (spec 06, decision 22)."""
+    raw = os.environ.get("LLM_DRAFT_CACHE_PATH", "").strip()
+    return Path(raw) if raw else DEFAULT_LLM_DRAFT_CACHE_PATH
 
 
 def _llm_batch_size() -> int:
@@ -128,4 +158,6 @@ def get_settings() -> Settings:
         llm_reasoning=_llm_reasoning(),
         llm_cache_path=_llm_cache_path(),
         llm_seed_path=_llm_seed_path(),
+        llm_draft_timeout_seconds=_llm_draft_timeout_seconds(),
+        llm_draft_cache_path=_llm_draft_cache_path(),
     )
