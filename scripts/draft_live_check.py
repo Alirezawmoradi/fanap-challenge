@@ -1,9 +1,11 @@
 """Spec 06 live check: real drafts for 11 chosen messages, one request each, stopping at the first failure.
 
 Modes:
-  plan OUTDIR   list the messages and the request count; sends nothing.
-  run  OUTDIR   send the requests (needs LLM_BASE_URL / LLM_API_KEY from the environment) and write
-                one JSON file per message plus summary.json into OUTDIR.
+  plan OUTDIR [--only ID,ID] [--stop-on-block]   list the messages and the request count; sends nothing.
+  run  OUTDIR [--only ID,ID] [--stop-on-block]   send the requests (needs LLM_BASE_URL / LLM_API_KEY from
+                the environment) and write one JSON file per message plus summary.json into OUTDIR.
+  --only           a subset of MESSAGES, in MESSAGES order (the prompt v2 re-check).
+  --stop-on-block  also stop at the first blocked reply, not only at the first failed request.
 
 It uses the app's own pieces (detect_language, the draft prompt, LLMClient.draft, check_draft), not
 generate(), because generate() never returns a blocked draft's text, and judging the checker needs
@@ -55,13 +57,20 @@ def _row(export: str, message_id: str) -> dict[str, str]:
     raise SystemExit(f"{message_id} not found in {export}")
 
 
-def main(mode: str, outdir: str) -> int:
+def main(mode: str, outdir: str, *flags: str) -> int:
     assert len(MESSAGES) <= MAX_REQUESTS
-    rows = [(_row(e, m), why) for e, m, why in MESSAGES]
+    only: set[str] | None = None
+    stop_on_block = "--stop-on-block" in flags
+    if "--only" in flags:
+        only = set(flags[flags.index("--only") + 1].split(","))
+        unknown = only - {m for _, m, _ in MESSAGES}
+        if unknown:
+            raise SystemExit(f"not in MESSAGES: {sorted(unknown)}")
+    rows = [(_row(e, m), why) for e, m, why in MESSAGES if only is None or m in only]
     if mode == "plan":
         for row, why in rows:
             print(f"{row['message_id']:10} {detect_language(row['subject'], row['body'])}  {why}")
-        print(f"{len(rows)} requests planned (max {MAX_REQUESTS}); nothing sent")
+        print(f"{len(rows)} requests planned (max {MAX_REQUESTS}); stop on block: {stop_on_block}; nothing sent")
         return 0
     if mode != "run":
         raise SystemExit("mode must be plan or run")
@@ -106,6 +115,9 @@ def main(mode: str, outdir: str) -> int:
         if outcome.failure:
             print("stopping at the first failed request")
             break
+        if stop_on_block and record["codes"]:
+            print("stopping at the first blocked reply")
+            break
     (out / "summary.json").write_text(json.dumps({"requests_sent": sent, "results": summary}, ensure_ascii=False,
                                                  indent=2), encoding="utf-8")
     print(f"{sent} requests sent")
@@ -113,4 +125,4 @@ def main(mode: str, outdir: str) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:3]))
+    sys.exit(main(*sys.argv[1:]))
