@@ -62,7 +62,7 @@ When Sara clicks "Draft reply", the backend returns an AI-written first draft in
    - A unit on its own passes ("have a nice day", «روز خوبی داشته باشید»), and so does "soon" / «به‌زودی» without a money word. *[Q4: default]*
 5. **Links** (`contains_link`): `http(s)://`, `www.`, a bare domain (`word.word` with a TLD-like ending such as `.example`, `.ir`, `.com`), or an email address. *[Q5: default]*
 6. **HTML** (`contains_html`): any `<` or `>`, and the entities `&lt;` / `&gt;`. No HTML leaves the backend, even though the frontend would show it as text. *[your addition (a); entities: open point 1, approved]*
-7. **Wrong language** (`wrong_language`), checked after the allowed order IDs are removed:
+7. **Wrong language** (`wrong_language`), checked after the allowed order IDs, links, emails, HTML tags and `&lt;`/`&gt;` are removed. The removed spans already block under their own code, so each problem is reported once, by its own code. This never turns a block into a pass. *[added while writing exact-code tests at test review]*
    - `fa`: at least 80 % of the letters are Persian/Arabic script;
    - `en`: no Persian/Arabic letters at all. *[Q10: default]*
 8. **Every failing check is reported**, each code once, in a fixed order. A blocked draft is never returned or quoted, in the response or in a warning.
@@ -74,6 +74,7 @@ When Sara clicks "Draft reply", the backend returns an AI-written first draft in
     - more Persian-script letters than Latin → `fa`;
     - Latin text in which at least 20 % of the words are Finglish marker words (a fixed list: salam, shode, nayomade, sefaresh, pool, hesab…, built from the data's Finglish rows) → `fa`;
     - otherwise → `en`. *[Q9: default]*
+    - **When the language can't be told** (no letters left after removing order IDs: empty text, or only an ID and punctuation), the answer is **`fa`**. It's a Persian shop, most customers write Persian, and Sara is Persian. *[test review: choice 1]*
 12. **Finglish gets a Persian-script reply**, with `language: "fa"`. *[Q8: default]*
 13. **Measured, not only unit-tested:** the detector runs over all 900 originals, and every row where it disagrees with the profile's heuristic is listed for your review. Target: no English message read as `fa`, or each such case explained.
 
