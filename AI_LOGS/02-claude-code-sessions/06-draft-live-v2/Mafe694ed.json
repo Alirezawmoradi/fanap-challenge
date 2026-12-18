@@ -1,0 +1,12 @@
+{
+  "message_id": "Mafe694ed",
+  "why": "attention fa (dangerous product)",
+  "language": "fa",
+  "latency_seconds": 2.0,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "prompt_version": 2,
+  "failure": null,
+  "failure_detail": "",
+  "reply": "سلام، ممنون از اطلاع شما. مشکل باتری سوار دوربین شما توسط تیم پشتیبانی بررسی می‌شود و به شما اطلاع می‌دهیم. لطفاً از استفاده از آن خودداری کنید و آن را دست کودکان دور نگه دارید. لطفاً شماره سفارش خود را به ما بفرستید تا بررسی سریع‌تری انجام شود.",
+  "codes": []
+}

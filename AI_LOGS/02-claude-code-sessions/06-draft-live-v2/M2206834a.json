@@ -1,0 +1,12 @@
+{
+  "message_id": "M2206834a",
+  "why": "attention fa",
+  "language": "fa",
+  "latency_seconds": 4.0,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "prompt_version": 2,
+  "failure": null,
+  "failure_detail": "",
+  "reply": "سلام، ممنون از پیام شما. مشکل بازگشت وجه سفارش BZ-847092 بررسی می‌شود و تیم پشتیبانی پیگیری می‌کند. لطفاً صبر کنید تا نتیجه بررسی به شما اعلام شود.",
+  "codes": []
+}
