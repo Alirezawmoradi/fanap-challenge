@@ -2,6 +2,7 @@
 
 ## Method
 - SDD + TDD: spec in CLAUDE.md → failing tests → code. The AI drafts tests; expected values are verified independently before implementing (see AI_LOGS/README.md).
+- **For the last part of spec 07 (steps 7b–9), tests were limited to the QA contract and safety, because of time and quota, and the look was checked by eye.** A deliberate choice by the developer, not an oversight. Test-first were kept: every QA `data-testid` on the right element (integer `data-business-minutes-left` on each `attention-row`, `data-count` on `urgent-count`); `urgent-count` equal to the overdue rows, with the donut, the list and the count all from `buildAttention`; the XSS payload rendered as text with `window.__xss` undefined; a blocked draft with no textarea and no approve button; the backend `sla_business_minutes` cases. Skipped: new tests for the `ui` components, layout, rings and the workday strip. The 7a token tests stay. The developer also stopped the per-step checks between those steps and reviewed once at the end.
 
 ## Bugs found in the starter code
 | # | Bug | How found | Proof | Fix |
