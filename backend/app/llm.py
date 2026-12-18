@@ -73,6 +73,18 @@ class BatchOutcome:
     detail: str = ""
 
 
+@dataclass(frozen=True)
+class TextOutcome:
+    """A free-text answer (spec 06): ``text`` on success, else ``failure``.
+
+    failure: None, "rate_limited" (429), "auth" (401/403), "timeout", "error" (other HTTP error,
+    connection error, no choices) or "invalid_output" (empty or truncated text).
+    """
+    text: str | None
+    failure: str | None = None
+    detail: str = ""
+
+
 class InvalidOutput(ValueError):
     """The model's reply can't be used for the batch as a whole."""
 
@@ -218,13 +230,35 @@ class LLMClient:
         except InvalidOutput as exc:
             return failed("invalid_output", str(exc))
 
-    def complete_text(self, prompt: str) -> str:
-        """Free text (drafts). Unchanged behaviour; the drafts spec reworks it."""
-        payload = {
+    def draft(self, system: str, user: str, timeout: float, max_tokens: int) -> TextOutcome:
+        """One free-text request (spec 06, decision 27). Never retries, never raises for LLM trouble."""
+        payload: dict = {
             "model": self._model,
             "temperature": 0.3,
-            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": max_tokens,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         }
-        response = self._http.post(self._url, json=payload)
-        response.raise_for_status()
-        return response.json()["choices"][0]["message"]["content"]
+        if self._skip_reasoning:
+            payload["reasoning"] = {"enabled": False}
+        try:
+            response = self._http.post(self._url, json=payload, timeout=timeout)
+        except httpx.TimeoutException as exc:
+            return TextOutcome(None, "timeout", type(exc).__name__)
+        except httpx.HTTPError as exc:  # connection errors; the message holds no headers
+            return TextOutcome(None, "error", type(exc).__name__)
+        if response.status_code == 429:
+            return TextOutcome(None, "rate_limited", "HTTP 429")
+        if response.status_code in (401, 403):
+            return TextOutcome(None, "auth", f"HTTP {response.status_code}")
+        if response.status_code != 200:
+            return TextOutcome(None, "error", f"HTTP {response.status_code}")
+        try:
+            choice = response.json()["choices"][0]
+            content, finish_reason = choice["message"]["content"], choice.get("finish_reason")
+        except (ValueError, KeyError, IndexError, TypeError):
+            return TextOutcome(None, "error", "response has no choices")
+        if finish_reason == "length":
+            return TextOutcome(None, "invalid_output", "output was truncated (finish_reason=length)")
+        if not isinstance(content, str) or not content.strip():
+            return TextOutcome(None, "invalid_output", "empty output")
+        return TextOutcome(content.strip())
