@@ -2,8 +2,7 @@
 // retry rules; reset on a new upload.
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { useDraft } from '../../src/hooks/useDraft';
-import { draftService } from '../../src/services/draftService';
-import { ApiError, NetworkError, TimeoutError } from '../../src/services/http';
+import { Api, ApiError, NetworkError, TimeoutError } from '../../src/services/api';
 import type { Draft } from '../../src/types/api';
 import { message } from '../fixtures/analyzeResult';
 import { DRAFT_WARNINGS } from '../fixtures/draftWarnings';
@@ -21,14 +20,14 @@ function reply(overrides: Partial<Draft>): Draft {
 
 describe('useDraft', () => {
   it('never requests a draft on mount or re-render', () => {
-    const spy = vi.spyOn(draftService, 'request');
+    const spy = vi.spyOn(Api.prototype, 'draft');
     const { rerender } = renderHook(({ k }) => useDraft(k), { initialProps: { k: 1 } });
     rerender({ k: 1 });
     expect(spy).not.toHaveBeenCalled();
   });
 
   it('one click → exactly one request with the message → ready with text and language', async () => {
-    const spy = vi.spyOn(draftService, 'request').mockResolvedValue(reply({ draft: 'Thank you for writing.' }));
+    const spy = vi.spyOn(Api.prototype, 'draft').mockResolvedValue(reply({ draft: 'Thank you for writing.' }));
     const { result } = renderHook(() => useDraft(1));
     act(() => result.current.request(7, m7));
     expect(result.current.drafts[7]).toEqual({ status: 'loading' });
@@ -40,7 +39,7 @@ describe('useDraft', () => {
   });
 
   it('a second click while the row is loading sends nothing', () => {
-    const spy = vi.spyOn(draftService, 'request').mockImplementation(() => new Promise(() => undefined));
+    const spy = vi.spyOn(Api.prototype, 'draft').mockImplementation(() => new Promise(() => undefined));
     const { result } = renderHook(() => useDraft(1));
     act(() => result.current.request(7, m7));
     act(() => result.current.request(7, m7));
@@ -48,7 +47,7 @@ describe('useDraft', () => {
   });
 
   it('edits change the text of a ready draft', async () => {
-    vi.spyOn(draftService, 'request').mockResolvedValue(reply({ draft: 'Draft' }));
+    vi.spyOn(Api.prototype, 'draft').mockResolvedValue(reply({ draft: 'Draft' }));
     const { result } = renderHook(() => useDraft(1));
     act(() => result.current.request(7, m7));
     await waitFor(() => expect(result.current.drafts[7]?.status).toBe('ready'));
@@ -57,7 +56,7 @@ describe('useDraft', () => {
   });
 
   it('a blocked reply exposes the parsed warnings and no text, even if the reply carried some', async () => {
-    vi.spyOn(draftService, 'request').mockResolvedValue(
+    vi.spyOn(Api.prototype, 'draft').mockResolvedValue(
       reply({ blocked: true, draft: 'We will refund 500,000 toman', warnings: [DRAFT_WARNINGS.contains_amount, DRAFT_WARNINGS.contains_digits] }),
     );
     const { result } = renderHook(() => useDraft(1));
@@ -82,7 +81,7 @@ describe('useDraft', () => {
     ['llm_rate_limited', true],
     ['llm_timeout', true],
   ] as const)('blocked with %s → retryable %s', async (code, retryable) => {
-    vi.spyOn(draftService, 'request').mockResolvedValue(reply({ blocked: true, warnings: [DRAFT_WARNINGS[code]] }));
+    vi.spyOn(Api.prototype, 'draft').mockResolvedValue(reply({ blocked: true, warnings: [DRAFT_WARNINGS[code]] }));
     const { result } = renderHook(() => useDraft(1));
     act(() => result.current.request(7, m7));
     await waitFor(() => expect(result.current.drafts[7]?.status).toBe('blocked'));
@@ -95,7 +94,7 @@ describe('useDraft', () => {
     ['network', new NetworkError(new TypeError('Failed to fetch'))],
     ['unknown', new TypeError('a bug in our code')],
   ])('a %s failure → error state, retryable', async (kind, error) => {
-    vi.spyOn(draftService, 'request').mockRejectedValue(error);
+    vi.spyOn(Api.prototype, 'draft').mockRejectedValue(error);
     const { result } = renderHook(() => useDraft(1));
     act(() => result.current.request(7, m7));
     await waitFor(() => expect(result.current.drafts[7]?.status).toBe('error'));
@@ -103,7 +102,7 @@ describe('useDraft', () => {
   });
 
   it('an unblocked reply with an empty draft breaks the contract → error, not an empty textarea', async () => {
-    vi.spyOn(draftService, 'request').mockResolvedValue(reply({ draft: '   ' }));
+    vi.spyOn(Api.prototype, 'draft').mockResolvedValue(reply({ draft: '   ' }));
     const { result } = renderHook(() => useDraft(1));
     act(() => result.current.request(7, m7));
     await waitFor(() => expect(result.current.drafts[7]?.status).toBe('error'));
@@ -112,7 +111,7 @@ describe('useDraft', () => {
 
   it('retry after a failure sends one new request', async () => {
     const spy = vi
-      .spyOn(draftService, 'request')
+      .spyOn(Api.prototype, 'draft')
       .mockRejectedValueOnce(new TimeoutError(30_000))
       .mockResolvedValueOnce(reply({ draft: 'Second try' }));
     const { result } = renderHook(() => useDraft(1));
@@ -124,7 +123,7 @@ describe('useDraft', () => {
   });
 
   it('rows with the same message_id keep separate drafts', async () => {
-    vi.spyOn(draftService, 'request')
+    vi.spyOn(Api.prototype, 'draft')
       .mockResolvedValueOnce(reply({ draft: 'For row 7' }))
       .mockResolvedValueOnce(reply({ draft: 'برای ردیف ۸', language: 'fa' }));
     const { result } = renderHook(() => useDraft(1));
@@ -139,7 +138,7 @@ describe('useDraft', () => {
   it('a new upload (reset key) clears drafts and aborts a pending request; its late reply is dropped', async () => {
     let resolve!: (d: Draft) => void;
     const spy = vi
-      .spyOn(draftService, 'request')
+      .spyOn(Api.prototype, 'draft')
       .mockResolvedValueOnce(reply({ draft: 'Old' }))
       .mockImplementationOnce(() => new Promise((res) => (resolve = res)));
     const { result, rerender } = renderHook(({ k }) => useDraft(k), { initialProps: { k: 1 } });
@@ -154,7 +153,7 @@ describe('useDraft', () => {
   });
 
   it('unmounting aborts a pending request', () => {
-    const spy = vi.spyOn(draftService, 'request').mockImplementation(() => new Promise(() => undefined));
+    const spy = vi.spyOn(Api.prototype, 'draft').mockImplementation(() => new Promise(() => undefined));
     const { result, unmount } = renderHook(() => useDraft(1));
     act(() => result.current.request(7, m7));
     unmount();

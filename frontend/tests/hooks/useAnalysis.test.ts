@@ -1,8 +1,7 @@
 // Spec 07, decisions 2, 4, 26: upload with the browser's now, error states, abort on a new upload.
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { useAnalysis } from '../../src/hooks/useAnalysis';
-import { analyzeService } from '../../src/services/analyzeService';
-import { ApiError, NetworkError, TimeoutError } from '../../src/services/http';
+import { Api, ApiError, NetworkError, TimeoutError } from '../../src/services/api';
 import { analyzeResult, T0 } from '../fixtures/analyzeResult';
 
 const file = new File(['message_id\n'], 'export.csv', { type: 'text/csv' });
@@ -24,7 +23,7 @@ function deferred<T>() {
 
 describe('useAnalysis', () => {
   it('starts idle with no result and sends nothing', () => {
-    const spy = vi.spyOn(analyzeService, 'analyze');
+    const spy = vi.spyOn(Api.prototype, 'analyze');
     const { result } = renderHook(() => useAnalysis());
     expect(result.current.state).toMatchObject({ status: 'idle', result: null, error: null, generation: 0 });
     expect(spy).not.toHaveBeenCalled();
@@ -34,7 +33,7 @@ describe('useAnalysis', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(T0);
     const reply = analyzeResult();
-    const spy = vi.spyOn(analyzeService, 'analyze').mockResolvedValue(reply);
+    const spy = vi.spyOn(Api.prototype, 'analyze').mockResolvedValue(reply);
     const { result } = renderHook(() => useAnalysis());
     act(() => result.current.analyze(file));
     expect(result.current.state.status).toBe('loading');
@@ -54,7 +53,7 @@ describe('useAnalysis', () => {
     ['network', new NetworkError(new TypeError('Failed to fetch')), { kind: 'network' }],
     ['unknown', new TypeError("Cannot read properties of undefined (reading 'x')"), { kind: 'unknown' }],
   ])('a %s failure clears the previous result and records the error kind', async (_n, error, expected) => {
-    const spy = vi.spyOn(analyzeService, 'analyze').mockResolvedValueOnce(analyzeResult()).mockRejectedValueOnce(error);
+    const spy = vi.spyOn(Api.prototype, 'analyze').mockResolvedValueOnce(analyzeResult()).mockRejectedValueOnce(error);
     const { result } = renderHook(() => useAnalysis());
     act(() => result.current.analyze(file));
     await waitFor(() => expect(result.current.state.status).toBe('success'));
@@ -69,7 +68,7 @@ describe('useAnalysis', () => {
     const first = deferred<ReturnType<typeof analyzeResult>>();
     const second = analyzeResult();
     const spy = vi
-      .spyOn(analyzeService, 'analyze')
+      .spyOn(Api.prototype, 'analyze')
       .mockImplementationOnce(() => first.promise)
       .mockResolvedValueOnce(second);
     const { result } = renderHook(() => useAnalysis());
@@ -84,7 +83,7 @@ describe('useAnalysis', () => {
   });
 
   it('unmounting aborts a pending upload', () => {
-    const spy = vi.spyOn(analyzeService, 'analyze').mockImplementation(() => new Promise(() => undefined));
+    const spy = vi.spyOn(Api.prototype, 'analyze').mockImplementation(() => new Promise(() => undefined));
     const { result, unmount } = renderHook(() => useAnalysis());
     act(() => result.current.analyze(file));
     unmount();

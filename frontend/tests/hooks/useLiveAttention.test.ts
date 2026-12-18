@@ -2,10 +2,7 @@
 // then every 60 s and on tab return; failures keep the values; stale replies are discarded; no LLM.
 import { act, renderHook } from '@testing-library/react';
 import { useLiveAttention } from '../../src/hooks/useLiveAttention';
-import { analyzeService } from '../../src/services/analyzeService';
-import { attentionService } from '../../src/services/attentionService';
-import { draftService } from '../../src/services/draftService';
-import { NetworkError } from '../../src/services/http';
+import { Api, NetworkError } from '../../src/services/api';
 import type { AnalyzeResult } from '../../src/types/api';
 import { analyzeResult, T0, timesReply } from '../fixtures/analyzeResult';
 
@@ -47,7 +44,7 @@ afterEach(() => {
 
 describe('useLiveAttention', () => {
   it('is empty and sends nothing without a result', async () => {
-    const spy = vi.spyOn(attentionService, 'times');
+    const spy = vi.spyOn(Api.prototype, 'attentionTimes');
     const { result } = renderHook(() => useLiveAttention(null));
     await flush();
     expect(snapshot(result.current)).toEqual({ rows: [], timeUnknown: [], overdue: 0 });
@@ -55,7 +52,7 @@ describe('useLiveAttention', () => {
   });
 
   it('first paint uses the upload values; with a frozen clock no render ever shows anything else (addition A)', async () => {
-    vi.spyOn(attentionService, 'times').mockResolvedValue(SAME_AS_T0);
+    vi.spyOn(Api.prototype, 'attentionTimes').mockResolvedValue(SAME_AS_T0);
     const renders: Snapshot[] = [];
     const reply = analyzeResult();
     renderHook(() => {
@@ -70,7 +67,7 @@ describe('useLiveAttention', () => {
   });
 
   it('refreshes once right after the upload with the browser now and the candidates as given', async () => {
-    const spy = vi.spyOn(attentionService, 'times').mockResolvedValue(SAME_AS_T0);
+    const spy = vi.spyOn(Api.prototype, 'attentionTimes').mockResolvedValue(SAME_AS_T0);
     const reply = analyzeResult();
     renderHook(() => useLiveAttention(reply));
     await flush();
@@ -83,7 +80,7 @@ describe('useLiveAttention', () => {
 
   it('refreshes every 60 s with the new Date.now() and applies the reply', async () => {
     const spy = vi
-      .spyOn(attentionService, 'times')
+      .spyOn(Api.prototype, 'attentionTimes')
       .mockResolvedValueOnce(SAME_AS_T0)
       .mockResolvedValueOnce(timesReply(T0 + 60_000, [[0, 29], [1, -11], [2, null]]));
     const reply = analyzeResult();
@@ -102,7 +99,7 @@ describe('useLiveAttention', () => {
   });
 
   it('rows, order and urgent-count change together when a row crosses the deadline', async () => {
-    vi.spyOn(attentionService, 'times')
+    vi.spyOn(Api.prototype, 'attentionTimes')
       .mockResolvedValueOnce(SAME_AS_T0)
       .mockResolvedValueOnce(timesReply(T0 + 60_000, [[0, 0], [1, -11], [2, null]]));
     const reply = analyzeResult();
@@ -115,7 +112,7 @@ describe('useLiveAttention', () => {
   });
 
   it('a message answered by now leaves the list', async () => {
-    vi.spyOn(attentionService, 'times').mockResolvedValue(timesReply(T0, [[0, 30], [1, null, false], [2, null]]));
+    vi.spyOn(Api.prototype, 'attentionTimes').mockResolvedValue(timesReply(T0, [[0, 30], [1, null, false], [2, null]]));
     const reply = analyzeResult();
     const { result } = renderHook(() => useLiveAttention(reply));
     await flush();
@@ -123,7 +120,7 @@ describe('useLiveAttention', () => {
   });
 
   it('refreshes when the tab becomes visible again, not when it is hidden', async () => {
-    const spy = vi.spyOn(attentionService, 'times').mockResolvedValue(SAME_AS_T0);
+    const spy = vi.spyOn(Api.prototype, 'attentionTimes').mockResolvedValue(SAME_AS_T0);
     const reply = analyzeResult();
     renderHook(() => useLiveAttention(reply));
     await flush();
@@ -137,7 +134,7 @@ describe('useLiveAttention', () => {
   });
 
   it('a failed refresh keeps the last values and marks them stale until the next success', async () => {
-    vi.spyOn(attentionService, 'times')
+    vi.spyOn(Api.prototype, 'attentionTimes')
       .mockResolvedValueOnce(SAME_AS_T0)
       .mockRejectedValueOnce(new NetworkError(new TypeError('Failed to fetch')))
       .mockResolvedValueOnce(timesReply(T0 + 120_000, [[0, 28], [1, -12], [2, null]]));
@@ -162,7 +159,7 @@ describe('useLiveAttention', () => {
   it('a newer refresh aborts the pending one, whose late reply is discarded', async () => {
     let resolveFirst!: (v: ReturnType<typeof timesReply>) => void;
     const spy = vi
-      .spyOn(attentionService, 'times')
+      .spyOn(Api.prototype, 'attentionTimes')
       .mockImplementationOnce(() => new Promise((res) => (resolveFirst = res)))
       .mockResolvedValueOnce(timesReply(T0 + 60_000, [[0, 29], [1, -11], [2, null]]));
     const reply = analyzeResult();
@@ -179,7 +176,7 @@ describe('useLiveAttention', () => {
   it('a new upload resets: the old refresh is aborted and its reply discarded', async () => {
     let resolveOld!: (v: ReturnType<typeof timesReply>) => void;
     const spy = vi
-      .spyOn(attentionService, 'times')
+      .spyOn(Api.prototype, 'attentionTimes')
       .mockImplementationOnce(() => new Promise((res) => (resolveOld = res)))
       .mockResolvedValueOnce(timesReply(T0, [[0, 5]]));
     const first = analyzeResult();
@@ -196,7 +193,7 @@ describe('useLiveAttention', () => {
   });
 
   it('unmounting stops the timer and aborts a pending refresh', async () => {
-    const spy = vi.spyOn(attentionService, 'times').mockImplementation(() => new Promise(() => undefined));
+    const spy = vi.spyOn(Api.prototype, 'attentionTimes').mockImplementation(() => new Promise(() => undefined));
     const reply = analyzeResult();
     const { unmount } = renderHook(() => useLiveAttention(reply));
     await flush();
@@ -209,9 +206,9 @@ describe('useLiveAttention', () => {
   });
 
   it('never calls analyze or draft, however long it runs (live costs no LLM request)', async () => {
-    const analyze = vi.spyOn(analyzeService, 'analyze');
-    const draft = vi.spyOn(draftService, 'request');
-    const times = vi.spyOn(attentionService, 'times').mockResolvedValue(SAME_AS_T0);
+    const analyze = vi.spyOn(Api.prototype, 'analyze');
+    const draft = vi.spyOn(Api.prototype, 'draft');
+    const times = vi.spyOn(Api.prototype, 'attentionTimes').mockResolvedValue(SAME_AS_T0);
     const reply = analyzeResult();
     renderHook(() => useLiveAttention(reply));
     await act(async () => {
