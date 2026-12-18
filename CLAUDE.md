@@ -118,6 +118,7 @@ Free-tier limits are small. Deduplicate first, then classify only the originals,
 ## Working rules
 
 - At the start of a new session, read NOTES.md and all specs in specs/ before doing anything else.
+- Never open, cat, print or echo .env or any API key: session transcripts are published in AI_LOGS. Read settings only through the app's config. Run tests with LLM_API_KEY and LLM_BASE_URL blanked. Run python scripts/check_secrets.py before committing anything into AI_LOGS.
 - Work in small steps, one concern per change. Commit after each step.
 - Write tests (with the edge cases above) before the logic, and show me the test cases before implementing.
 - Never claim something works without running it. Show the command and its output.
