@@ -135,6 +135,10 @@ Good luck, and thanks!
 
 ## Implementation notes (added by the candidate; everything above is the original brief)
 
+### Running the tests
+- **Backend, whole suite:** `sh scripts/test_backend.sh` (Docker; LLM blanked, all needed paths mounted; see `scripts/README.md`). The only expected skip is the `git` one; any other skip means a missing mount.
+- **Frontend:** `cd frontend && npm test` (and `npm run build`, which type-checks first).
+
 ### LLM settings
 All are read from the environment (`.env`, passed through by Compose). Defaults come from the spec 05 dry run (`specs/05-llm-classification.md`, decision 15).
 
