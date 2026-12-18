@@ -117,6 +117,7 @@ Free-tier limits are small. Deduplicate first, then classify only the originals,
 
 ## Working rules
 
+- At the start of a new session, read NOTES.md and all specs in specs/ before doing anything else.
 - Work in small steps, one concern per change. Commit after each step.
 - Write tests (with the edge cases above) before the logic, and show me the test cases before implementing.
 - Never claim something works without running it. Show the command and its output.

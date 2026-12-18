@@ -130,3 +130,39 @@ About 4 hours. Please don't spend much more. If you run out of time, tell us wha
 If you have questions, just reply to the email this challenge came with.
 
 Good luck, and thanks!
+
+---
+
+## Implementation notes (added by the candidate; everything above is the original brief)
+
+### LLM settings
+All are read from the environment (`.env`, passed through by Compose). Defaults come from the spec 05 dry run (`specs/05-llm-classification.md`, decision 15).
+
+| variable | default | meaning |
+|---|---|---|
+| `LLM_BASE_URL`, `LLM_API_KEY` | unset | any OpenAI-compatible endpoint. Without `LLM_BASE_URL`, classification falls back to keyword rules. |
+| `LLM_MODEL` | (see `.env.example`) | measured with `nvidia/nemotron-3.5-super-vl:free` on OpenRouter. |
+| `LLM_BATCH_SIZE` | `30` | messages per classification request (the free tier counts requests, not messages). |
+| `LLM_TIMEOUT_SECONDS` | `60` | per request; the dry run measured 6.7 s for 30 messages. Never longer than the dashboard's 90 s budget. |
+| `LLM_REASONING` | `off` | `off` asks **OpenRouter** to skip the model's reasoning step (`"reasoning": {"enabled": false}`): about 13× faster with the same categories in the dry run. **`on` does not turn reasoning on: it sends nothing, so the provider's own default applies.** Other providers never get the field (they may reject unknown fields), whatever the value. |
+
+Invalid values stop the app at startup with an error naming the variable.
+
+### LLM cache
+- Every validated classification is cached by content (a hash of the prompt version and the normalised subject and body; no message text is stored). Nothing is classified twice, and a resend reuses its original's answer. In Docker the cache is in the named volume `llm-cache` (`/cache/llm_cache.json`); locally in `backend/.cache/` (git-ignored).
+- **Don't upload a file in the dashboard while a full CLI run is in progress.** Both use the same cache volume, and the last one to save wins: an upload during a CLI run can drop some of the CLI's new entries, and re-classifying them costs quota again.
+
+### LLM seed (results without an API key)
+- **What it is:** `backend/app/llm_seed.json` is a committed, read-only set of LLM classifications (category and severity) for every original message of both exports: 827 distinct texts. It holds no message text, only the SHA-256 cache key of each text and its answer. Lookup order: runtime cache → seed → LLM (if `LLM_BASE_URL` is set) → keyword rules. So with no key, the dashboard and the CLI still show LLM results for the two exports, and any other text falls back to the rules.
+- **How it was made:** 2026-12-18, model `nvidia/nemotron-3.5-super-vl:free`, prompt version 1 (frozen), reasoning off, batches of 30. It took 28 requests with no failures (sample 19, eval 9), via `scripts/full_run.py`, which stops at the first failed request. Measured on 313 labelled sample messages: category accuracy 98.7 % (keyword rules 68.4 %); on 64 eval-only messages held out until after the freeze: 98.4 % (rules 60.9 %). Details: `specs/05-llm-classification.md` (decisions 10, 21, 22), raw results in `AI_LOGS/02-claude-code-sessions/05-full-run/`.
+- **Disable it:** set `LLM_SEED_PATH=` (empty) to classify with the LLM or the keyword rules only. `LLM_SEED_PATH=/path/file.json` uses another seed. The tests always run with it disabled.
+- **Rebuild it** (needs a key; about 28 of the free tier's 50 requests/day), from the repo root:
+  ```bash
+  R='docker compose run --rm --no-deps -e PYTHONPATH=/app -v ./backend:/app -v .:/repo backend python /repo/scripts/full_run.py'
+  $R plan --export sample /repo/AI_LOGS/02-claude-code-sessions/05-full-run   # counts requests, sends nothing
+  $R run  --export sample /repo/AI_LOGS/02-claude-code-sessions/05-full-run
+  $R run  --export eval   /repo/AI_LOGS/02-claude-code-sessions/05-full-run
+  $R seed                 /repo/AI_LOGS/02-claude-code-sessions/05-full-run   # refuses if any original is uncached
+  ```
+  A prompt change must bump `PROMPT_VERSION` in `backend/app/llm.py`: every key changes, so the old seed no longer matches and has to be rebuilt.
+- **`predictions.csv`** was made from the CLI on `eval_messages.csv` with the seed, at the eval export time (`now = 2026-04-15T07:00:00Z`), and checked with `scripts/make_predictions.py check`.

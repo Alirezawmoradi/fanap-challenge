@@ -1,0 +1,81 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "batch_size": 30,
+  "reasoning": "off",
+  "requests": [
+    {
+      "request": 1,
+      "texts": 30,
+      "latency_s": 7.67,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 2,
+      "texts": 30,
+      "latency_s": 6.66,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 3,
+      "texts": 30,
+      "latency_s": 6.4,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 4,
+      "texts": 30,
+      "latency_s": 16.21,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 5,
+      "texts": 30,
+      "latency_s": 7.54,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 6,
+      "texts": 30,
+      "latency_s": 21.32,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 7,
+      "texts": 30,
+      "latency_s": 6.59,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 8,
+      "texts": 30,
+      "latency_s": 7.95,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 9,
+      "texts": 25,
+      "latency_s": 12.47,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    }
+  ],
+  "stopped": null,
+  "cache_warnings": []
+}

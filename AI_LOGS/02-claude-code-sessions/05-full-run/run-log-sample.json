@@ -1,0 +1,161 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "batch_size": 30,
+  "reasoning": "off",
+  "requests": [
+    {
+      "request": 1,
+      "texts": 30,
+      "latency_s": 7.71,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 2,
+      "texts": 30,
+      "latency_s": 6.78,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 3,
+      "texts": 30,
+      "latency_s": 8.08,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 4,
+      "texts": 30,
+      "latency_s": 6.31,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 5,
+      "texts": 30,
+      "latency_s": 6.4,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 6,
+      "texts": 30,
+      "latency_s": 6.92,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 7,
+      "texts": 30,
+      "latency_s": 7.28,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 8,
+      "texts": 30,
+      "latency_s": 13.89,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 9,
+      "texts": 30,
+      "latency_s": 5.66,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 10,
+      "texts": 30,
+      "latency_s": 12.24,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 11,
+      "texts": 30,
+      "latency_s": 7.78,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 12,
+      "texts": 30,
+      "latency_s": 6.79,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 13,
+      "texts": 30,
+      "latency_s": 7.22,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 14,
+      "texts": 30,
+      "latency_s": 6.69,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 15,
+      "texts": 30,
+      "latency_s": 7.13,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 16,
+      "texts": 30,
+      "latency_s": 7.82,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 17,
+      "texts": 30,
+      "latency_s": 16.18,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 18,
+      "texts": 30,
+      "latency_s": 10.91,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    },
+    {
+      "request": 19,
+      "texts": 22,
+      "latency_s": 4.68,
+      "failure": null,
+      "detail": "",
+      "invalid_rows": []
+    }
+  ],
+  "stopped": null,
+  "cache_warnings": []
+}

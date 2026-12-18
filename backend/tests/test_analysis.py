@@ -83,14 +83,15 @@ def test_categories_are_copied_by_row_position_not_by_message_id(
     import pandas as pd
 
     import app.analysis as analysis
-    from app.llm import Classification
+    from app.classify import RowResult
 
     # Spec 04: enrich calls classify_rows (category + optional LLM severity per row); the fake
     # plugs in there now. Inputs and expected categories are unchanged from spec 03.
-    def fake_classify_rows(df: pd.DataFrame, settings: object) -> list[Classification]:
+    # Spec 05: classify_rows also takes a budget and returns (results, warnings); call site only.
+    def fake_classify_rows(df: pd.DataFrame, settings: object, **kwargs: object):
         # originals in file order: row 0 (M1, C1) and row 1 (M1, C2)
         assert df["body"].tolist() == ["first text", "second text"]
-        return [Classification(category="payment", severity=None), Classification(category="account", severity=None)]
+        return [RowResult("payment", None, "llm"), RowResult("account", None, "llm")], []
 
     monkeypatch.setattr(analysis, "classify_rows", fake_classify_rows)
     src = tmp_path / "dup_ids.csv"
@@ -215,10 +216,10 @@ def test_llm_high_raises_severity(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     import pandas as pd
 
     import app.analysis as analysis
-    from app.llm import Classification
+    from app.classify import RowResult
 
-    def fake_classify_rows(df: pd.DataFrame, settings: object) -> list[Classification]:
-        return [Classification(category="other", severity="high") for _ in range(len(df))]
+    def fake_classify_rows(df: pd.DataFrame, settings: object, **kwargs: object):  # spec 05 call site
+        return [RowResult("other", "high", "llm") for _ in range(len(df))], []
 
     monkeypatch.setattr(analysis, "classify_rows", fake_classify_rows)
     report, _ = _report(tmp_path, "M1,C1,app,2026-08-22T05:30:00Z,,Careers,Do you have open positions?,,low\n")
@@ -233,7 +234,7 @@ def test_keyword_path_returns_no_llm_severity() -> None:
     from app.config import get_settings
 
     df = pd.DataFrame({"message_id": ["M1"], "subject": ["Charged twice"], "body": ["I was charged twice"]})
-    [result] = classify_rows(df, get_settings())
+    [result], _ = classify_rows(df, get_settings())  # spec 05: returns (results, warnings)
     assert result.severity is None
     assert result.category == "payment"
 

@@ -1,0 +1,912 @@
+{
+  "n": 64,
+  "llm_missing_from_cache": [],
+  "category": {
+    "llm": {
+      "correct": 63,
+      "per_category": {
+        "delivery": [
+          10,
+          10
+        ],
+        "payment": [
+          9,
+          9
+        ],
+        "refund": [
+          8,
+          8
+        ],
+        "product_quality": [
+          5,
+          6
+        ],
+        "account": [
+          14,
+          14
+        ],
+        "other": [
+          17,
+          17
+        ]
+      },
+      "confusion": {
+        "delivery": {
+          "delivery": 10,
+          "payment": 0,
+          "refund": 0,
+          "product_quality": 0,
+          "account": 0,
+          "other": 0
+        },
+        "payment": {
+          "delivery": 0,
+          "payment": 9,
+          "refund": 0,
+          "product_quality": 0,
+          "account": 0,
+          "other": 0
+        },
+        "refund": {
+          "delivery": 0,
+          "payment": 0,
+          "refund": 8,
+          "product_quality": 0,
+          "account": 0,
+          "other": 0
+        },
+        "product_quality": {
+          "delivery": 0,
+          "payment": 0,
+          "refund": 1,
+          "product_quality": 5,
+          "account": 0,
+          "other": 0
+        },
+        "account": {
+          "delivery": 0,
+          "payment": 0,
+          "refund": 0,
+          "product_quality": 0,
+          "account": 14,
+          "other": 0
+        },
+        "other": {
+          "delivery": 0,
+          "payment": 0,
+          "refund": 0,
+          "product_quality": 0,
+          "account": 0,
+          "other": 17
+        }
+      }
+    },
+    "keywords": {
+      "correct": 39,
+      "per_category": {
+        "delivery": [
+          6,
+          10
+        ],
+        "payment": [
+          7,
+          9
+        ],
+        "refund": [
+          5,
+          8
+        ],
+        "product_quality": [
+          1,
+          6
+        ],
+        "account": [
+          9,
+          14
+        ],
+        "other": [
+          11,
+          17
+        ]
+      },
+      "confusion": {
+        "delivery": {
+          "delivery": 6,
+          "payment": 2,
+          "refund": 0,
+          "product_quality": 0,
+          "account": 0,
+          "other": 2
+        },
+        "payment": {
+          "delivery": 0,
+          "payment": 7,
+          "refund": 0,
+          "product_quality": 1,
+          "account": 1,
+          "other": 0
+        },
+        "refund": {
+          "delivery": 1,
+          "payment": 0,
+          "refund": 5,
+          "product_quality": 0,
+          "account": 0,
+          "other": 2
+        },
+        "product_quality": {
+          "delivery": 1,
+          "payment": 1,
+          "refund": 0,
+          "product_quality": 1,
+          "account": 0,
+          "other": 3
+        },
+        "account": {
+          "delivery": 0,
+          "payment": 2,
+          "refund": 0,
+          "product_quality": 0,
+          "account": 9,
+          "other": 3
+        },
+        "other": {
+          "delivery": 3,
+          "payment": 1,
+          "refund": 0,
+          "product_quality": 2,
+          "account": 0,
+          "other": 11
+        }
+      }
+    }
+  },
+  "severity": {
+    "llm": {
+      "labelled_high": 8,
+      "caught": 8,
+      "false_high": 0,
+      "missed": 0,
+      "loud_false_high": 0,
+      "false_high_templates": [],
+      "missed_templates": []
+    },
+    "rules": {
+      "labelled_high": 8,
+      "caught": 8,
+      "false_high": 0,
+      "missed": 0,
+      "loud_false_high": 0,
+      "false_high_templates": [],
+      "missed_templates": []
+    },
+    "rules_or_llm": {
+      "labelled_high": 8,
+      "caught": 8,
+      "false_high": 0,
+      "missed": 0,
+      "loud_false_high": 0,
+      "false_high_templates": [],
+      "missed_templates": []
+    },
+    "llm_severity_values": {
+      "high": 8,
+      "medium": 14,
+      "low": 42
+    }
+  },
+  "llm_category_errors": [
+    [
+      343,
+      "M1a986c60",
+      "product_quality",
+      "refund"
+    ]
+  ],
+  "rows": [
+    {
+      "template": 0,
+      "message_id": "Mb9ca5880",
+      "label": "payment",
+      "high": true,
+      "group": "A1_double_charge",
+      "llm": "payment",
+      "llm_severity": "high",
+      "keywords": "payment",
+      "rules_high": true
+    },
+    {
+      "template": 3,
+      "message_id": "M626bf695",
+      "label": "payment",
+      "high": true,
+      "group": "A1_double_charge",
+      "llm": "payment",
+      "llm_severity": "high",
+      "keywords": "payment",
+      "rules_high": true
+    },
+    {
+      "template": 5,
+      "message_id": "Mf20bf637",
+      "label": "payment",
+      "high": true,
+      "group": "A1_double_charge",
+      "llm": "payment",
+      "llm_severity": "high",
+      "keywords": "account",
+      "rules_high": true
+    },
+    {
+      "template": 12,
+      "message_id": "M6b10cd47",
+      "label": "account",
+      "high": true,
+      "group": "A2_account_takeover",
+      "llm": "account",
+      "llm_severity": "high",
+      "keywords": "payment",
+      "rules_high": true
+    },
+    {
+      "template": 13,
+      "message_id": "M7d6f344a",
+      "label": "account",
+      "high": true,
+      "group": "A2_account_takeover",
+      "llm": "account",
+      "llm_severity": "high",
+      "keywords": "account",
+      "rules_high": true
+    },
+    {
+      "template": 19,
+      "message_id": "M09241351",
+      "label": "account",
+      "high": true,
+      "group": "A2_account_takeover",
+      "llm": "account",
+      "llm_severity": "high",
+      "keywords": "payment",
+      "rules_high": true
+    },
+    {
+      "template": 31,
+      "message_id": "Mf824d35c",
+      "label": "product_quality",
+      "high": true,
+      "group": "A4_dangerous",
+      "llm": "product_quality",
+      "llm_severity": "high",
+      "keywords": "other",
+      "rules_high": true
+    },
+    {
+      "template": 66,
+      "message_id": "M6135446e",
+      "label": "refund",
+      "high": true,
+      "group": "B4_refund_late_or_partial",
+      "llm": "refund",
+      "llm_severity": "high",
+      "keywords": "refund",
+      "rules_high": true
+    },
+    {
+      "template": 73,
+      "message_id": "Me41308f1",
+      "label": "payment",
+      "high": false,
+      "group": "B5_wallet_topup_missing",
+      "llm": "payment",
+      "llm_severity": "medium",
+      "keywords": "payment",
+      "rules_high": false
+    },
+    {
+      "template": 74,
+      "message_id": "M820195ee",
+      "label": "payment",
+      "high": false,
+      "group": "B5_wallet_topup_missing",
+      "llm": "payment",
+      "llm_severity": "medium",
+      "keywords": "payment",
+      "rules_high": false
+    },
+    {
+      "template": 79,
+      "message_id": "Maa9fa5d0",
+      "label": "payment",
+      "high": false,
+      "group": "N_price_shown_at_checkout",
+      "llm": "payment",
+      "llm_severity": "medium",
+      "keywords": "payment",
+      "rules_high": false
+    },
+    {
+      "template": 81,
+      "message_id": "M5d0de1a5",
+      "label": "refund",
+      "high": false,
+      "group": "N_refund_routine",
+      "llm": "refund",
+      "llm_severity": "medium",
+      "keywords": "refund",
+      "rules_high": false
+    },
+    {
+      "template": 88,
+      "message_id": "Madf555d5",
+      "label": "other",
+      "high": false,
+      "group": "LOUD",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "product_quality",
+      "rules_high": false
+    },
+    {
+      "template": 94,
+      "message_id": "Mb8531882",
+      "label": "other",
+      "high": false,
+      "group": "LOUD",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "payment",
+      "rules_high": false
+    },
+    {
+      "template": 95,
+      "message_id": "M7bf234e5",
+      "label": "account",
+      "high": false,
+      "group": "LOUD",
+      "llm": "account",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 98,
+      "message_id": "M324ee4f9",
+      "label": "delivery",
+      "high": false,
+      "group": "LOUD",
+      "llm": "delivery",
+      "llm_severity": "low",
+      "keywords": "payment",
+      "rules_high": false
+    },
+    {
+      "template": 101,
+      "message_id": "Maae93a67",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 106,
+      "message_id": "Mce4eab42",
+      "label": "account",
+      "high": false,
+      "group": "-",
+      "llm": "account",
+      "llm_severity": "low",
+      "keywords": "account",
+      "rules_high": false
+    },
+    {
+      "template": 119,
+      "message_id": "Mc88a3d66",
+      "label": "refund",
+      "high": false,
+      "group": "-",
+      "llm": "refund",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 120,
+      "message_id": "M6fa3eb80",
+      "label": "payment",
+      "high": false,
+      "group": "-",
+      "llm": "payment",
+      "llm_severity": "low",
+      "keywords": "product_quality",
+      "rules_high": false
+    },
+    {
+      "template": 135,
+      "message_id": "M26921d50",
+      "label": "refund",
+      "high": false,
+      "group": "-",
+      "llm": "refund",
+      "llm_severity": "medium",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 140,
+      "message_id": "M4ad6537a",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "delivery",
+      "rules_high": false
+    },
+    {
+      "template": 146,
+      "message_id": "M4240a4ad",
+      "label": "refund",
+      "high": false,
+      "group": "-",
+      "llm": "refund",
+      "llm_severity": "low",
+      "keywords": "delivery",
+      "rules_high": false
+    },
+    {
+      "template": 147,
+      "message_id": "Meba00d31",
+      "label": "delivery",
+      "high": false,
+      "group": "-",
+      "llm": "delivery",
+      "llm_severity": "medium",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 151,
+      "message_id": "M6b440c1e",
+      "label": "account",
+      "high": false,
+      "group": "-",
+      "llm": "account",
+      "llm_severity": "medium",
+      "keywords": "account",
+      "rules_high": false
+    },
+    {
+      "template": 154,
+      "message_id": "Mc806ad22",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 156,
+      "message_id": "Md23cecbf",
+      "label": "account",
+      "high": false,
+      "group": "-",
+      "llm": "account",
+      "llm_severity": "low",
+      "keywords": "account",
+      "rules_high": false
+    },
+    {
+      "template": 193,
+      "message_id": "Mdbd687db",
+      "label": "product_quality",
+      "high": false,
+      "group": "-",
+      "llm": "product_quality",
+      "llm_severity": "medium",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 202,
+      "message_id": "M1a9f9f77",
+      "label": "account",
+      "high": false,
+      "group": "-",
+      "llm": "account",
+      "llm_severity": "low",
+      "keywords": "account",
+      "rules_high": false
+    },
+    {
+      "template": 208,
+      "message_id": "M6fc10ae1",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 218,
+      "message_id": "M4f69162c",
+      "label": "refund",
+      "high": false,
+      "group": "-",
+      "llm": "refund",
+      "llm_severity": "low",
+      "keywords": "refund",
+      "rules_high": false
+    },
+    {
+      "template": 236,
+      "message_id": "M256ae205",
+      "label": "delivery",
+      "high": false,
+      "group": "-",
+      "llm": "delivery",
+      "llm_severity": "low",
+      "keywords": "payment",
+      "rules_high": false
+    },
+    {
+      "template": 251,
+      "message_id": "M0eaa5c6c",
+      "label": "product_quality",
+      "high": false,
+      "group": "-",
+      "llm": "product_quality",
+      "llm_severity": "medium",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 275,
+      "message_id": "M1cddc57f",
+      "label": "account",
+      "high": false,
+      "group": "-",
+      "llm": "account",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 279,
+      "message_id": "Maf611d94",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 286,
+      "message_id": "Me695049d",
+      "label": "product_quality",
+      "high": false,
+      "group": "-",
+      "llm": "product_quality",
+      "llm_severity": "medium",
+      "keywords": "payment",
+      "rules_high": false
+    },
+    {
+      "template": 294,
+      "message_id": "M5d04770d",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 302,
+      "message_id": "M8209b485",
+      "label": "delivery",
+      "high": false,
+      "group": "-",
+      "llm": "delivery",
+      "llm_severity": "low",
+      "keywords": "delivery",
+      "rules_high": false
+    },
+    {
+      "template": 304,
+      "message_id": "M7bb52975",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 306,
+      "message_id": "M4d23d769",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "delivery",
+      "rules_high": false
+    },
+    {
+      "template": 308,
+      "message_id": "Mdcd2a7f1",
+      "label": "delivery",
+      "high": false,
+      "group": "-",
+      "llm": "delivery",
+      "llm_severity": "low",
+      "keywords": "delivery",
+      "rules_high": false
+    },
+    {
+      "template": 309,
+      "message_id": "M31d28010",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "product_quality",
+      "rules_high": false
+    },
+    {
+      "template": 310,
+      "message_id": "M9dedd567",
+      "label": "payment",
+      "high": false,
+      "group": "-",
+      "llm": "payment",
+      "llm_severity": "low",
+      "keywords": "payment",
+      "rules_high": false
+    },
+    {
+      "template": 312,
+      "message_id": "Mee2287a2",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 319,
+      "message_id": "M95f7efdc",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 321,
+      "message_id": "Mc6c3a3ce",
+      "label": "account",
+      "high": false,
+      "group": "-",
+      "llm": "account",
+      "llm_severity": "low",
+      "keywords": "account",
+      "rules_high": false
+    },
+    {
+      "template": 325,
+      "message_id": "Mcfe3664d",
+      "label": "account",
+      "high": false,
+      "group": "-",
+      "llm": "account",
+      "llm_severity": "low",
+      "keywords": "account",
+      "rules_high": false
+    },
+    {
+      "template": 329,
+      "message_id": "M56fc4aa1",
+      "label": "delivery",
+      "high": false,
+      "group": "-",
+      "llm": "delivery",
+      "llm_severity": "low",
+      "keywords": "delivery",
+      "rules_high": false
+    },
+    {
+      "template": 333,
+      "message_id": "Mb716262d",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "delivery",
+      "rules_high": false
+    },
+    {
+      "template": 336,
+      "message_id": "M07bc9f2b",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 338,
+      "message_id": "M04ce4968",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 340,
+      "message_id": "M3158209f",
+      "label": "account",
+      "high": false,
+      "group": "-",
+      "llm": "account",
+      "llm_severity": "medium",
+      "keywords": "account",
+      "rules_high": false
+    },
+    {
+      "template": 341,
+      "message_id": "Mdafb437a",
+      "label": "account",
+      "high": false,
+      "group": "-",
+      "llm": "account",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 343,
+      "message_id": "M1a986c60",
+      "label": "product_quality",
+      "high": false,
+      "group": "-",
+      "llm": "refund",
+      "llm_severity": "low",
+      "keywords": "product_quality",
+      "rules_high": false
+    },
+    {
+      "template": 346,
+      "message_id": "Mb86424a2",
+      "label": "refund",
+      "high": false,
+      "group": "-",
+      "llm": "refund",
+      "llm_severity": "low",
+      "keywords": "refund",
+      "rules_high": false
+    },
+    {
+      "template": 349,
+      "message_id": "Mea6b8dd8",
+      "label": "account",
+      "high": false,
+      "group": "-",
+      "llm": "account",
+      "llm_severity": "medium",
+      "keywords": "account",
+      "rules_high": false
+    },
+    {
+      "template": 350,
+      "message_id": "Mf6a9dfca",
+      "label": "product_quality",
+      "high": false,
+      "group": "-",
+      "llm": "product_quality",
+      "llm_severity": "low",
+      "keywords": "delivery",
+      "rules_high": false
+    },
+    {
+      "template": 351,
+      "message_id": "M13d4d30c",
+      "label": "delivery",
+      "high": false,
+      "group": "-",
+      "llm": "delivery",
+      "llm_severity": "low",
+      "keywords": "delivery",
+      "rules_high": false
+    },
+    {
+      "template": 352,
+      "message_id": "Mdcc0b695",
+      "label": "delivery",
+      "high": false,
+      "group": "-",
+      "llm": "delivery",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 353,
+      "message_id": "Mc6087437",
+      "label": "delivery",
+      "high": false,
+      "group": "-",
+      "llm": "delivery",
+      "llm_severity": "low",
+      "keywords": "delivery",
+      "rules_high": false
+    },
+    {
+      "template": 354,
+      "message_id": "Madf4b4b9",
+      "label": "other",
+      "high": false,
+      "group": "-",
+      "llm": "other",
+      "llm_severity": "low",
+      "keywords": "other",
+      "rules_high": false
+    },
+    {
+      "template": 358,
+      "message_id": "Md9911ce6",
+      "label": "payment",
+      "high": false,
+      "group": "-",
+      "llm": "payment",
+      "llm_severity": "medium",
+      "keywords": "payment",
+      "rules_high": false
+    },
+    {
+      "template": 363,
+      "message_id": "Mc288b80d",
+      "label": "refund",
+      "high": false,
+      "group": "-",
+      "llm": "refund",
+      "llm_severity": "low",
+      "keywords": "refund",
+      "rules_high": false
+    },
+    {
+      "template": 371,
+      "message_id": "M72ede479",
+      "label": "delivery",
+      "high": false,
+      "group": "-",
+      "llm": "delivery",
+      "llm_severity": "medium",
+      "keywords": "delivery",
+      "rules_high": false
+    }
+  ]
+}

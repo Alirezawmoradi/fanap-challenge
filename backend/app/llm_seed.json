@@ -1,0 +1,4967 @@
+{
+ "format": 1,
+ "entries": {
+  "007a4ef23585765cd331e8c34995320a8682b4437e99f8adf1c399e69c67f10e": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "00a2e6722d421cf1a81d7aadab4426bfd5d3d749cc88064c15343a15820d914e": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "01671195ba026f7176be170f2156904a5457e41ae89eef78da77335669c618bd": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "017cb05b890ebbb90d7cdcda3970d943fc8f579a81e48b8c6e4383b89b4928a3": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "01b9b833e866a7fcc1347d2d3618a326988492389ae15c24fea1ee18c6f0e95f": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "01f0f55a2d754c28e97ec6b0583722d9a9f17d378d53ace0a22bfdff268a7215": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "020d1c8e803c8b8a9ba61cdaba35d6492e1307645ef69ca6ce6fbba4fe241fa1": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "027e042cea70fbfec26300d3f14d85626ef491c60c44f8371738b262d5af24f1": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "02815726ef6fc1903d0eb3da6817447006ed678141330b0ca83a20a5fef1f3cd": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "029e4341654f992859212a9836c280e384dec00d51c4c071c418f936612c5f50": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "02b857ec92236a2698300686049e2eb61c7433e6085b6351e2971f173f81ff52": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "02ff5dc4fc181a7c80413f57f5b547e0d34f5bf69b42c6179ae7f87a06d65dc5": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "035ad8e1d4f576d5ceb260a0ca6df8a28ff0da0c529f40775e737ec49a0f9729": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "037a32aee71f135d3f0f55c710e139c5b484060e9b76606f1ee499996a01604d": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "03de9de18e96056490805e8c5f7e742e4e8b4cf2c313dc927bfbd5bd24844b79": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "04cd1866da940712998174b09a2e920b9920e8452da7eee73d6ed7114d5ce550": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "04ffe29b493fa693d23a826d17b616a7f2ba6b948f9ec75d4c995596f4800ae1": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "05058b87d52a935925e9b4623961d2cba1ac70085216d3cf0ddd88802c03496c": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0521c6e497491c2fa8056367a4d2d928ea8bf2f3ef14fbdd4c76de2a8ea6703a": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "053d994f4f2acd45a4bb566edb105e671d95264943cff5b0ede11102c64da30d": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0576c0410d679929af9016b65fa50cf847f2634694f7cfbb423a6b7de532618b": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "05c26d22790a73d67b3072009ac7883db247284d45cba42055756f3fdbf0c68b": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "05f737d482436d95882cfe024e91004bfcd6652efd398e0b723b04f60b31cc43": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "06099d53afb5b470effd931d33bac7a2d03f3c23da5d446d0d15683ee114f196": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "071342bfd94471a94ca6dcb6f2a4b3b55ea381ff3608128e4e9cbf8b7e373535": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "071620de101e1e9fcdef1b819444558338c0cfba1442857d258d51520e203554": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0804647dbec1d5f486bf50b1b2bd9665a009f5f15dabbecd849d8d2df40470b8": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "083b165432d4e807217eccae14e077b826265373e7371c85d4fd3e879c7e2b69": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "08b73c8e9bc42eb3cdc0d6696903b1f4e2e903e657deae51093797d771bcb044": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0953a80a96155b9a00003ec31fa1797321386d2d37771a8c0c2582194a7275f8": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "09af580e39697c2f60bec8caa93686b0630748774f68787b048c622d08096499": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "09f78b148e29236ce3052f363458b1c46b60c4370a25f7d5dd899ca5b96ee5cf": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "09f851c1da59bb7fb0f6760919146fe6ac8bb0b37cfec193a2898ad3517e2de7": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0aea3e3052085fe5b52e94c65e31ff04eb6e0fc746ba06c459a2a2a758be2952": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0b09f077bac2baa81667a8490bc53c17979b0354be86df5b78ec603c552601be": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0b776a2828984f68c3dc7105554eb3f92e6321c1e7add50bd445c74b8f250a6a": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0b869be7b23e4d6a44953b75a2797faf8d7ab3e856ce539ef2d33385385909fb": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0c3b57f323f0a347b2d4155d6466c605897ae69e92b2e53c7afac3720e121234": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0c526b029f42ab8dd9aa1a8aff9a163f79f60378267d770a8d503e40c31fc604": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0c5c5cf6e6c29c39efa5507a3501a8b034f8ab6ffc45f44cff5fdd7991a27d6d": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0cdaf7a276945926e1b6c948c3796af81eb50dd53ba46e7cfbaf4d1229ba8bab": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0e1ef0d083e65379581132a9f71057e4df28fd00e42d8efc5a01b5732ca3444f": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0e8539baca65fb88d7d15799f3d15f12a32d5f85c8ff713497c76ce6d3ff34ad": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "0fb07575e1011d11c2f546efbef631696e4986a3b4211a525363570728a1c34f": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1018820aaf66c8fbb683d21abc34d118755041c42e116796c79f76863c38022a": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "11ebad875712dd32d1f195c9d13f46e0c326345998a4b76b746208b3549dceb7": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "123438c969653f08c5fbafcd0785778c4717c5b3a1b1a2708f84a201b6f37525": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "12756d1cd308af9783df71513edec810e1a8bf0daebbe470808338efb3262f49": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1331d219280099050b7d3030d9532e4e3d3c92ef805059bb6b0281928e82c66d": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "13648cb1a75c980e84c3e57e41a22159c5c12139eb83a5c4bfe60e36fd6aa10e": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "13be4d37abaa63717057b09e1ec46760dd491f96401bb51426d39e236ef10388": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "13dfdd2967bf1efcc2498963a40edf27e727509b4feb6e5a068377a5ec79a1d2": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "14151f127ae981635ee4a2dbfdff80e74240cd5909b303670e176ec2741958e7": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "14277f975c783d1ddf6b92cbb12c571743982223a5603cc49c94e582eac177b7": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "14e1f5945c5ee397e8f03d210606a66d0bcbc49225a8ac743e510b127255fd49": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "15c37bdb2635ceb7d726c2a70c0f56cffa994ff971c09dad49081876c53bc45a": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "15d5a2bf7da828849819f351e80b904e29a87b810ac2f4467d9dd6b308bec071": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "15dc55bf49dce8f0d8e5c3d2320e9040bd8de5ee9ef1d74e598aec0188f78557": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "16188c47e87dfde1490a1aee910b92db84c03ab2fae1279328d935144a6e0569": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "162b9c298e6cdd485eef201ee1a55b65a5e36fddfcbe65f5bc1a7a11603877b9": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "16724d249d6ae9806e1e7ee74ebe6d0fdc2b9445c01ba09419a0a52515b089c7": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "170068145527b3682b01e8bf3ec69d25f24c80757b1317a9f6edbeba324b2a02": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "17510795bf734146d882dabe06976a52679b2c0b15f2f4b0a9551ae742cc5a9d": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1753c135cb91c968d590ca7309cd10e082127b80ea2c6973b2c82a7834892ed7": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "17b5db9308c2c01f9a453be67612d2b2805bf11409ee9f328ccc9406419e3b77": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "17cc63c05b1ea26233444e5b27c65da27f35310f35d349adc53bfaf27054be35": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "17d3ab27fd94914bfd1fabf9d5303753a247a203245baa52195996f463ff4802": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "18844a3ee52a57206187290467587aad107e39ae79c5082c87040afb9f5690ee": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1912068200487ac35b8163535e4133b3dffea2dba2fc50d22cc758c0a6901091": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1997daac1b6cd64500990b5dd034c6a708d4ba117313b728aedbc742f9f96bd8": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "19bb90bad94cd57e7b7c1b0369e7d6e19ffd0d4bc0adafc44e5f95815a0f23ed": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "19f0093cef3c3874dae28c47c11077641ee9fcc6845df39ecbf71676efc44ffb": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1a01cfb5729bb405b6d4fde38c7ae8ed6298bc69a17f9d34dc335c1f8e46b28f": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1a3b77a2d78a910415c7533d8f8849bd0e0c4bf9f79dede399c42cbd4909a88f": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1a6522db56966d4dbda6eb87eff8b354ad1e11c9888128ce46c480fd6fc56101": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1ac0b5e78bbc0550597a9fd94a2ddf4d79fea613d669e3b49e41231b074253bb": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1ac160f87427f5fcd60e9018aa2d7662942a6593a326125d475c3a3e5983663a": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1b3a72ba165b1654312c61d8089b2e4a444aff3b912003f17bbb66e95e409fac": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1b8363a91c041c0c767ccea1d1d9e2052f35efd91cfa7eeb8b8058e62e8e2a1a": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1bfc2ad531078996742d879cb4ef5c816006ec6f556b66e040303cad3086491a": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1c07e24cd03396c885533e4bbd20377e6f79dfb7cbfcb52cfc8499775fc9b6fb": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1c5158993b68e78822a4360032aa4eaf76869d28e24a2b7c982a1211fd453f7e": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1cd3f5b60ebb7885775e8b9917c61af9e018524edec10ba48b03c755bc352095": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1ce2b3ed069deec5bed50a1b1134aa5760263cc8d95ad15e801e2f3ba775c203": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1cf02124c11ccae401c21af3dc07a633127cae8e9fd5fa6c0c3306ecfd903ca4": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1d90d5c3b9be3262427ee833afda866008dd0fec62ff9baa2e0f73927cf8ebeb": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1dbfccca26176f32bcfdc61b0f1f1c2f251a369939c49700e2ef7583f40622f6": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1dde327a577cff5acad036cba40ad97814e656208234ce3c8364f60815c355d1": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1e0246f77376a200ab98119269d6265f29b52eb2040e0734712c9a502d481dab": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1e12ed3ea34a5c3f5fb8ba018bf6a589d3f69f1203b6fbe7047ffb08e10061e8": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1e2125bddf19507d5937e84a689f52a9da22379437c04e6182c4486a69a7988f": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1f63377f9b298b279e5d62318e128efcc246aaa571ef3c0fe0791b7321224267": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1f8e122b46dd9cf56524f3246710e497fcb40f50563970f78bd2e4466021f7d0": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1f954c303638eaf3ce6d053c37bbad51ecffda9c2f016638d349cc4101002732": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "1fc6af6196fce46f02f810f8bb4a8f90a439b975365ca55f2dc1e3753dd535a7": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "20abf4b61e61d54e4fb6f37a8ab5c5d54758094e8af73e09f80be3bed296fc02": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "20ba4d4b8f733f1bca44d01bc9a3ff4233c919fccdc18f13a16f3a137b6e99d5": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "20bb1860617d28dbd6ac0fe011d4e4221b6c213dd64c838bff4835368f10055c": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "20d4f781ab5d4e8a682af99d6d83f5a073f7b3c673bf47cfdfdbdf4aefc5b42f": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "21013e7908080dbe3032c43e05541a2d92c3fdd03b1e05f810056c8a46a5c821": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "212a008a69c1d01147bb78d7f46c5bcb71a8e5fc6da9b44245c4197612e99d03": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2138e6e75fd3cf0fe7e77e8c3819c52dbd43e1ba11f77f58493a2e2c242a1af9": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "218c185075784499be6ddf5e46104c583211388c51d32450586acb005376c817": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "21b2b7f6fdccb287dd39892a78e0180fdb610e6f97fc65f4bff3f84e63fba152": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "22325a97ef263cbdcf6b7166351190da87836aa650daaa17ce03f68b3ee44132": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "22795104d87857741b51980a3da7e23fce4cf109c9e18df5f5aaf8a76a076d84": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "227be3bd96b28169de89119d5080975cac76018816f667d2e6667edc767c42fc": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2309da7a2482302069a39e8b470dd960d97e73bd67e939fe150a1f54f4d51e36": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "230af25d8a4dd9a59a2a26f74a887b52a37c48aec0a1b1451d1009cfc8ecb2ce": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "234535bcd82ca0adfdf1dec6da92456f6be37f52af115b5e67498a38e6fb09c6": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "251d3097572c963e059745d2ac801f59ff2647867069acaa410503763e2f4cae": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "252e40de29c92f0677c43bb5c55f82250363bf309b94737c3fb06352facd4ad9": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "25800d370024ce0b8c9ea4b789fc52c092ec959d7ab25d8ab864f63bfb32556f": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2662d7c4616dadf05681862dafaed38686577755fcd0a552aa97851c32c63eb8": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "267629cf53778989b6c36ec5fcb195de9cb07d3c24b49778aac9dbda20095969": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "26e032320f1e60190f80c60c31eebd46a097432526d8fe32ce19daed5a079119": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2743eb5dbd8ac4cd9d81ce8813009c0e3c5a9ec941ac761fdb919ad8642130eb": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "27e017690c61bf353d0fee58166c79177362035c279c8cefba758203d05c5e61": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "27f7fd5bec4bde0f6654af78fc9b0f797db209dff828580babcac81705d14fda": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "28649317f9f4a8758bfd7b42e7df531f13cded291dcd66322ff5f617497fd4bc": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2882a525c578b7dbbf7a877a42fdfe300a12a80d0de5b118867bfdd30b1a8965": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "28cee17c5ed779d1ae146a9798a1fb740b4ed26db76069078c29f1250ae767cb": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "28d08c5e7602cad8a85847bdd66164e80e67525c313bd8ea715759e4d208dde5": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "29097cedbab8fb4dd865d547c4d78d0e0349302b2d2086db864ea2c3f1bb427a": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "29201065b16d2cb5ee99b5ad9407d0625ec2331899a71da47a2d0d86f8b590e7": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "293a6a16f577d07e322c6c3fa5110cee1dc3236fb2312ac560f4a44da4fac080": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2a0218ee9fac492315acde9b8e08d0c6fafc3f103add6cd4cf91c6c024816c34": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2b91794b34e6863b28eda48857e80408893c29dcb3e2553427a9e63b1529e12c": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2c27ab1c477912d4b9ff17ee7fdeb3c0565527190131d80b8a691a27fb2d15e7": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2c2bbfd187ac13e4f630c011173caab39dd325ebdb9b22c1eadb3bfc4d764acf": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2cd11c0837e63e8aafe5a8f42e313ee19cdf0bb9f1d6915d606f1680c4a7821c": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2e4bceb6d329032f679abbb27af5625c593c89dbf29af1d497cb4d227348878e": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2e97fa0600878b0243057d4b3b97b47d4bd0adf632dd57bc4dfd8a3b0674d27a": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2f240927291b99e1b6035cc2230969e38731f8811d4fa3ce0096b79623b8e5ce": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2fbccbfe61717ae8707f1fa49150b01d800763354a51f397a86f03044c168390": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "2ff69084b89b63a318fbc1bf30ba2e606298cf1a7396f5e80d3dd88733e3ecda": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3039055c5c64419dcca5dd5968203d2fd3b0e95ed177b0b692217552eb6aa241": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "30c96d8b86ed9bd9e671541e38735da255d725a2a0124786a2a41a88cddc7a8c": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "30f9f43ff24a0a2e597ab056bd75f6be48ee108553c3e117c7a34816b586bd1c": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "319a3e8bbd66d36efc7aa9228bee2a0dcaf496dcbb066e04fcd8ccf40cbf4797": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "31e38fca66fe0db23b8f1236933323f03decf32dafadf90c1dc387693eac7ffe": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "31f466ff4ae1dd81e838ac27bd668479e4a04d46bf153b6e464f40f41de952e1": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "32f1e425e42fb8dfa6a5eefe46b77d22b8ed1395247fb73084bad5881efc2671": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "330eaf195998de11481879a27a68feeb326bd99584700fb16885f15f58cd166f": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "331f9755e72b9e2de431900a8b68c8e8d3fbc63b4a52026c8e2519419a63db82": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "33480ac9626d2d43b0d8709d6044a1cfed81415c756c9b47f820eb6946476c47": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "33c176eeaecdde602cff0326bfa417bc44da3a17043caf458f3b073a1e0e27bd": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3499c9e27b1c3471061e1565cc28864adb106a6720030abcf708412ff10fbf2c": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3506e9d3df284c41e1312ddb27c6b89cff8db9c9265f1e0e158add2a2a08e03b": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "350b47f40264ee50aa98abf58ec1f594acfeee31b4deda3188b4ca8c72b5c780": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "351abe0e8534c7e9a0e38cd83de779ed048eec8c151af193009e91ac68eb13cb": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "353750f10b4a0f70c6b67ca48ca6b4b0be23e231c8442c05da07a900532065df": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "353c2e6ccaf8ce67223203dd726cea68dd0b20ea9454fbbbff9110530fd9e4c3": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "354d7795ef8e5a3d45e9abcc4dc3a110e075f6cf755ec8dfcdef9682bcc1d07d": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "35e5bcfef48f6f80b7d61771a5328ed080a2704e6124a1dc5fa98554031d25ee": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "36f628be82591001a7aebebcccf439ca262f6ba2f167549fb265775cf5f71d9c": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "370c6ed4d6501d004c9e1dd21c4ee7b0da260913aa4bcf6d7ed558ee5d0839f8": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3731e0b1ee7118ea63231ef37ca15adbeb3edf5a33ffce6b3e6f01cd0093d187": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3737a818285bf7040081b73f8c1e69b9fd549b05f41a22025b61ee36f87a00f9": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "37491ff79f200af6ba8b62bc9a6577796ff7038076831d87a21d5b2464e9de68": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "37fb069cd9cf2ef2752a29f2d3b32e87b355417ee79501db0db190c4544b5a39": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "38150de2df5871b2f4bbaa21a934cf6e6fe8b5def0752c9532af39a11725e60a": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "382417c49b5113397c13f4b732410dda4169263a9268f5faf313bc0331fc6714": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "383ce356c33ae79b3f21f322c0ae0aadd4e75367f61505df5f019fc7c83f4a3d": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "385380f4a3fe180ff59c47740b8e14f080cf9825ee95768dc62934ff7c7b7b1e": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "39384b160bfcaed12d49b91470d8112d3d0871b7cb80c88827b7bc093959ec6e": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "39932990f2b40584be77b63c41e1b43dfbfa1b07669e54d54fd3ff1e8cab4708": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3a0ee427c07609f94d5ae0c77e29dbcd5e37a856b3208ade84abf4cb6627d794": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3a985d82f924cc055756a282528e782b48961ffbf1dcfa6a73ada5d3402615e3": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3aa0db81f100ebd4ffe9334b7f0f1c955aa8ef6909f93758f1a143e152d7894a": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3b47a4ff7a93f0328fe5ae2faa4b723ad6c30498e2b5d1e9a152b577d78916d5": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3b553d73ceb16ab0a86511fff40dbf398ffe6709c326e58cc5e1936740f9550d": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3b87d67bf452ae1b2586f416fbf26d0b745b685c163e32e81a97e57339815e52": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3b9b2716e8178ecc21bc76bbbfd847db5234f9a0c67c76d13a40d58611414813": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3c27646392c36c8b19314215102865ab7c3b1e31c3a9e7ba87f9eb7e4de13498": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3c595ac47cba1acc826dafaf4d29c497b0a98e370d16acb0b6c7950184f20a07": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3c76b180cdb74e16fcfad574c1a92bf598d9aca551bd16f3befcba0fa0d902bd": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3ca8e6126e74c856e45fe7bca40214f68be372a1cbf6215c349acd3f32470fb9": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3cae0ec369a36cebf7ace6327b767adf346182ba52f56c418aacb6f816784039": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3ce7f7cdfacfdc400d402fd5599840b87f41695f17f8d34187d963475cfec86c": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3d3f0cc81b28fc7b5dda26b8a68374f8ed4c01af4ea1b5820bd22a2b2d1b011d": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3d43b0f7ad1d38bbfb30226ecd91c92fb0b5094735674b68ed81a5dca92cd2be": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3d520659174247299608729f1af61a8fae6673ff787e61fcbf3611a9f4a6e72e": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3d69dc710ca7b0a07d1c768fb3e65a946302f7d4c98d6053cbc7ce900522cbed": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3db8247eb24174dd15a9b490b47ee1517f239c221dd0c5e4920e336881c7b95f": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3de994061fdfcc296a6f4d7f8d5d4abac10bde2ccd25c63c02ed717fba9ebad4": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3e3567875c22a6131e904edd85c523d333fd83c5c47198f7f71cb523a16ca195": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3e3ede60bfa6a5b360f281b9c9982c147f22761c4dc448485a76740a72055b23": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3ebc7ce68a0758ff90fcc8ad85e910b2b9367b102207b3d7809b8a4865993e34": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "3fa8db7e3e3c54e053552fe44e7076d700b82bea9b6a66c6da76064f1fbe49d7": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "404ad42c96c3a71c93ac876f4cf7fe107d1d934192f8b26b1521ee7b812765fa": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "40fcd87622745ed9e2a72e0f6818f9612e3bf51fd38871f33e8042fa6c8c2570": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4122a3b1a8c382c7375685f61be6aa44a63710eea809795f459b63695a127cad": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4183c19bef62205265bd4fabf9638d8d4062b0d298cd6860a9776bf79e08660b": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "420bf9bb7228109b0478bc9fece26fee0488ab5963e400a31c576f5ecbdb2cc8": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "421ac0c0430336063112f816aa64688ee5d02a2ac9c4c4527550090f31dbb6e3": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "424da6b3d7e7935e3140fbcf6dba2c7c99612b0b4704829446ac36f82ac03014": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "429bfbd11fe9031d48ac592840cc12aed0470b992e9253a8fe6102576b3c593b": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "42bd5473d3310e5ecdd5e5e18e49d523a8775dac48c6761afc9bed604843b9c9": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "42bdad6a6224bf1f56bb614a32d8e80354fc57faac01d7ea5933b7df4ca17b17": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "42f02ccc72bbbd7a2d35163e185795a07e81ee1e481bab223d01f96ea124698f": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "441f44d38c4e14394a5f3b70c2d2d712f3530cca26e2dde0f17fd72ae9aebb9f": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "442998d5d3d2e96fffef5af7e96a291d181b787c7295d8ce5bbba88ad8e6dfbe": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4443ad908164f9da3d8cf280fa096ca0cc611087b7793a74cebd5762f24ee27b": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "44ba68a08866c19c5c5465875834955e7c6bd4222f2221840ca6d659a1d105e4": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "44bde9cd8e2fa4f562ca6f812e54f4814c709efcaaa7089c28a6e421daf64a44": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "44dae49afb4a946354cfdfff681e4ce9f8b658d44800aaeeac99a91a5273dfba": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "44fc00cb03422bfa4553155e58c9a6435ea2c7d9d3cdcedd463b06cde82c1b88": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "45a12264d6b98a7d0f04779d4f091b4124548268f5c484bec8952157ece54a9d": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "45e782e654f676b1ecac9042f8e2623e32db3fa58f8b75c016bdf6033665e263": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "45f4393ab50789c7f2f14966d10ac64207b1aa014cb6ca871332125473a7b127": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "46049eab707be822d2910d8383ae7b2e3922e2c766e9c15e28643d27516cbf98": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "460987e0c5a2c93eab9bbc1485c252a69abab82309d0c8f01fba9d3645eefa3d": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "463286c86ea22a9924d48850b335e5b3be3d19b62248b86ec22884e596d5d354": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4675e2856e7c1c623a734477e49c51f03093fc6bae1a0cdf37db2977b63938d0": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "469e0728323b51d99dbcc3e95ae32dcf1d2b5abaad1b6584d8d88c0af9cf71a7": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "46c7c2d65bcee40b8ca18f420c00444ac30531c745ce94d2e2345d1b1bd4e325": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4759f11d0743a07207f463011f57e9c6b47f7ecd61fbf106d116fb42c5c8b338": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "47818afedd02d7692e57f2d4fbade41812bc6416684d7b91df2b1cc90b8804a9": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "478be798489639951564cf06a1c487aa1bbaa39ae206c6a9ca9dcc968f8119d1": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "47cbfad65415ec936dbc8b1938e801a3fd819633aa941a57fe206b112c756377": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "48aca192967cb3d3c0bd8572e8855e567d0db71ab42869da049fbc3a2fb18eb0": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "49ac21a533c84e4abea35ef537e6193b366efb7acb0455b85f47846619fdddb8": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "49ef4187a828539cec45527cf605c9ab197fdb9378746f22abee60644e61533b": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4a73116fa5140e919b4ecc0e646a7153f117fb348c563fd8daa3b78c360006c7": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4a8208c350cc5ed112ddd8e714567a257021ce1c9cd292585a8b37d61e8a2559": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4abdd95fa5c458bcbc540427275db7239b19fe5283a8fcd916cb77841b7e2083": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4ac72be067cc6853e958b1cfbde36c60e1497bd8c981584db9c574822bcc4ca8": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4bf4d285470b384345564c076f95e12d51e62e0206960888aa4730299dce5114": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4c75c8a698b7ffc01d945a7101584a92fea774ca0df3e2f4c03fc8f2c7bb8fea": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4c953af3e6cdac1b87fea05f91956d87ebe0a330fedc0377a6ddf1dd6b6310eb": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4cb7a9bc8eb5e6eb03f4ecc7c42f8e636b20f9091253a0eb9d5c69714455e4ea": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4cd36029b0d11f4838ef798073c3181135f64fff622acc97f552bcc31b02e89d": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4d0a590aa7d52a9d75a65e603da2d2632f29af5b4df387ab3f2071e4e2adc130": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4d1a13a96323f2f3b6dac4ed4118618864200491f36f80d83a55a60a398ad9f5": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4da0c0da75fd3b840b027903de3109bc4c476cea2c0ea52ec0775b49d27c9259": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4e138aab71ab6801643a4a888e5e23c0433fa8537da3afb1d521fa336d82acc7": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4e415a50c47297ba11524ce9661cc1126425b2a7c1c069d98de7df085f637a4c": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4e58919ad55807d0ee2c6952f52e427f01813b85c76ec79f55b13675a3d667ed": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4e7649dd5aeaff5bcea8f9d3475aed668ba6d47da8cebf45929c2dba123e4b3f": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4e7bbd6c11f6b8e322022e8bfb80a6fc999944364b78c19cc2e5d71ce7a3dac5": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4e88272a12721e6958126aca084371b567626fba3cbf4c62eb8007dbd8b78f40": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4f5a991822bb85d4d83f74a7ad413cb65f25ad6014585ed1510793a123573c2b": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4f7de90ce8502731cd46c54d61030687f08c42406d6310638536988508174f69": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "4faab79dcc967c1ee7911d24fff13dcc6ccae81e2b4122cb52c3e9f851de939b": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "50238ed72f04967187c866ee473cd328876209340d646a19f1f32fb77d56080b": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5055e25b9e96232563b8b25e5fd89eff6bd9b0e85dd9f3e33d6d2a0da50ca8da": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "50d079f6482904f494fb08341cbfa859bfd1f1400f6f4c4699b03479546b5e05": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5126078943d4a863bf2e397c74270e0a0c0ca7da2f3b33b64c4549fa4198a924": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "516e0476e7ab1af136937d906b9e3a686e79f679f862bc69d5062ae49b65adfb": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "51a257cf07a16794195e9c355ef9f175b6ce9bd4eddf03be72773c81c607ad03": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "522bebfbf8aafe1345f34a021fa6b3c23d642729e5cf62ba1390e4d09be9dbf0": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "523934361e6078dfe063ccc159770022d584278f1ad32d15e630b89ee89ba391": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "52778b5d1c6e7163dafb2c71e92bbc899aac1356a3bfb5032141be867f5397a1": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5348ffed5680969d70542a96ac85af29a3ba43a1cb576fa4b65e2bb1b6509b13": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5374d1b77446f92a44bc847f655a8849edfff8b81b6dafa51eeec105f0bec6ab": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "53e41c0955cdd311b4445efc711be4871be8ddbc0cddbb06628c4422081595e6": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "540da8e3248512dbca246247ec28abd6b72af82ff0f600be85755d204e4131fd": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5412e911db9e26ad6306cf12d7563135d758e9563f9fdf7a14e81ab627e57b30": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5436741ad974c7d386161653512a6aea6db646ef93c014be159df550248ada48": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "54437b5d2279fa3881425e9fd71c136cd2848585300e11a9679e9f69af3c4742": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "544a1ca06a003a0808283992db7e0c1fcd40c26556ce24aade5c022ebd319e97": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "544c5081c142ad456f40f04c98e20248bf00e33c48c05d31fb77dd5f7ce26166": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "54e121ffd5683e5d04ad035646a2d68fd1ec4fe5cfe25960b75103013a02e8e1": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "55061035b52da44882f937e1764aca525f8fc0bf01caf75fad531afdbeaeca64": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "55479b8d6600850f9d8d0e7cce536c697ec05f27db70a072dcd5081a6d20da4a": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5574d7737f3e03ec3367ae7a39f475e7260a45c1e44fc5ef17af099aa89ee1ef": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "55c5f29e9cdd93dcca2202f527c9ca338928f07ec8ab2dba27788b8033093d59": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "56203389c1e499ba0fb5d366fb84526b148a03ea61b6718b6bfc46f1e6bc982d": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5676063797c75673683f68fcf34a00c1ec5b9fbfb07c0f26c7e7ce98b7293b04": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "56eeefc560e34b93b9f06d258c369fcbb47e4bf58e03018d066e0dfd676df127": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "56ff72374468ae9b8ab9325cf4feb0aa5eae27aefc7e4f75ce1d591c75974a28": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "571b0a7be090fea2b52dab2a32753854e18ffc8a06d39f0f95c776d6f1254c64": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5739444380a4ee24e9f21c52479a87b0e982612b7149fd8e3ef22ea4175fda85": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5786b5ec9aeacccd9f3961ae1ed5458249aa9b4f9f51821d14b63ac77ed16c40": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "57d1f9265f0ee793e220387655b2665c1999ca316f58b2c5f048334479f7027e": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5814bf422a41746420b4af9ac6d02245687ef959c4d9ccc1d946ac6a7ef28606": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5879f1b3bb4c3ec085beb63da69b81478c20922361ccbf34a4a985198db35e9d": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "58d366d132fb37d3e3cb04b75f39eea9b4d7a8a2974751ac6b498be4ab9657f6": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "59197aacabeb8cc5c16f32de87705a0d4ca1eabc2514cf5ac88cd38afbd1f26f": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5932e0ecd883fa5023c263ac4060a64ea9cacb4b381ac85e257b14b2f15b67f2": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "59711ae141f4a173f90891b47999322085e97bdb3bd0133834941cc414c2ebf8": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "59805fe15cd65195e2e34487b9c54c46804060300deab9d29cd3279895af94f1": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5a23999c189c688e0361e29f52c0fbb57f543255be63bb880c1fcce51fe7da23": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5a409d8e39b34842eb87221dad7f668851a2057a5187f46c3b15aff4ee6dd214": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5b16e8a4cee6995414683b9b106f4b62d9a4a2dde0d2a423af752da1d451abb7": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5b56b00d0687e9bd273e70a32e42d05777ec861d9402964239d509f61c8a9d93": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5b57db57000e143d6c5df975c04a7e6f46526dfab9aa5a35e278a56c2d45d221": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5ba620e96563dd19e86126b1779bace2720037495995352fc98ffae9d76d20d7": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5c04ab6cfdda97eb3b658ff3d6093d7b3d9f47699376f329b0a7bdb30ea5f611": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5c1e721db84eb062f3373b8ddf56d39305460ae835427119203b3fbb33de1b52": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5c79617301391e7596d5f486ab43707486dbdd3b2a9b5d5b88db7000585206b4": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5c8372b1ce47a2fec5129c13920f3b0fb1dc6103e3e0f97c24f13e4051f82ce9": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5cef6edbbab6678ee390f5cf1ddb264745993409f74b0560c948ff266efe7956": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5d153e1e8a664a214d2627abacefc563026edc81e2658a6350919d59b488ac96": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5d3d7dfef84b912529c4ef33a52864922878471fa2ff45739eb22ad812f1077d": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5d3d8490ffc00261f263c09edf8a56ef08cd59dbbc9be170cccdf7efbc5d1f0d": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5d9231f7d42ca6074f43cc967c13adbd225f7a8596ef9f18ce8cb5c6a88b667d": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5f955a86b484d643abbbb35179492833bbfb44c5e4e31bf05a30f0a998367651": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "5fa06e986d5c1dcbb774bbd73d8ef2f32bdee4a00120b12a61eda83a900aec01": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6028b8b56e813c28f572003a7c4403de05792ec8f99e84b84367c1348cd78ce4": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6064b006f89fdc0bc8730b67674bbf4c6cdcddb065b9ab186a5322e17f0d098d": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "60f8ebd57a6f7d277cb15709a00554005042a7c4503b04d76a94bfd4bce42416": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "61675290e29147ee237fdbef194bf43ed4670099fe26d52bdee60d7fac96ec9b": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "616ba604bcc33c9468eaa00a8fa470bbb9ae9d1f017d02cbbf0f45e7bbd1f6e1": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "61cb46c18171000419dce740f9dccad6d8cfcd570b6c198c6ffe5649c979dee4": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "626675c9840a3a56b620c43faf6cc198adf6d179a995358c2876b73e26f3e66d": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "62c751204f24ac918699874666c39a88b40b2f7a076216f43c068ad4d45d9568": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "62ef450194bcfcc5b8fd0f46f563b784f6a45c4eb43d3739170b0d1ccbe9191f": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6339b3ae92e63a6d415820429d76a63441c88a41d4f93d1748710e911a236bec": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "639970cff658ec1ac0dd895587fb43e6bd080c234adb50d6d62440553053da81": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "63b4c6e76797cfb9634ba3af005a8f367ed58fb22ae05b5c3b8f8e5267e5791b": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "640ec46b5571fa28b490535d4d7a062ac0a539e49ac2e15e64ad2a3f0d0af423": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "64365f7923bfd8444aac595740cbc63ffbe56d1a628799f5e2eeb0ff8392d9c5": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "645162d9f3aab42a3983e2c5b6bcfb71456f30ea98370abaae1a7b069f0e5cf9": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6523d6bb8cdf9ea20a88d0ef1a9c878fc8b69059157c0270926d9afc4201ac8b": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6574025778bace4fddc4f241a61e2d19b816bea099bbd6bfe0846b0c95c9bd9d": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6577959b79a4403de8c08598b7a2664174764cb86b29c455594c3a6cd89192b1": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "65a466600123688c1a8232efbd23738c9b9f61849f2014f7819471068de7a57c": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "65baab1c6800489ede7616239f91ce1d35d85eb3fddca00265db9c93175b44f3": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "65bf7b484aae0dfb797783e9693a0141dd3fe9c839e0f021bb715c7ae200a5b2": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "661924701f6d32a318f14d2ff6a662db91c09cbeec1cc73e7fe25ff5a875eeec": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "667912dcdeaa5d8dba1cac2be010c18002db60f8fc39abd2ae364e22b5808066": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "66c2b48c4dbb82dc8bb94db9a41748903ebb38cfaf0c2b2f12095105fada5b49": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "67030b161352a29ac7e39895b8a30c09d5074ff7611d430ac13f6117df81f2c5": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "67ee808c17bc106ea31838475cb5d7b5d718a143aa600835e96957df0667cf34": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "67f672fcf1f94b26949b100f1ac4df9c09c9d41cc246f40186963ad333b123fb": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "686b902af74bf7280eb5ccba285f3c7183ef409ec503a53325be0879c915af9c": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "688be9f363cf218afb6612ee39a8a8d6a9af1a291491e5f6b458f92a566bc5d7": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "68cf5cc15a091d44b21c5ca036aa609231bca36421e9812d6ba9118487896e04": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "68d54e0abe0366c42c0f0306efa789420909888f3e931941c25a905413f7113d": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "69041941fe43175250c034ec4004aba77a7c6b8053f7cc401336c4082d4e41ba": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "69202c4b57c1d4f41305aac0a5a32a49cd50e6f2e745a76541adc7e5582af4e5": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6947b479a4a56e2d56b28852db50d49386da8bb8c5f66aa6591a9ed48469428f": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6959d491d47cd12cb2054bf3cb3cfbe64590e167b780f242768c2820df3fac1a": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "69a1d9d61f7b45677c2dcffc8e41446de27539b5370a56dc6fc7f971f2d34cfa": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6a1d2a5ca256ef0eff1f157fa0190c7a65c4c31a363dfe2681ee5c2212b50afe": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6a5dc980654cbe918c7c0fc68e01776d4eea2bbf461bfc247eb6e96209b53c14": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6ab724e9fec0d18ae7a5d97d9c063e9d948396ef834802310fa598ddcf06947f": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6add5ca4028220f75bc6c3ceb99cac9011e77f14067fb055fd64d5e6bb359696": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6ae0c7ebbe4a1910d7fbfa79ebebbf125a165a32b75d624117f77166e8e2b9f6": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6b51c088d77c38b73b85cbf68052ef1bd71e80c76e6f837f79387e929da90a35": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6b985276f1a6bc814f13887d6be13bbbdadc047d7b1f14c220632ffc3950ee8f": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6c2a4bbf2573e3d94b4193e16ac27fba1115208b9f3f34747c67863ff7c6d1d8": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6c4854d5b85247932d8af8be9af257adb2e39c9a16edcc1dea7bdee02ec9c090": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6c8c5b8df2716005a8376f19353794279f7c0e99d22be1c1ccd1d3d0f4cd9a96": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6d015d63ca144da7ab398d0dc271da156a66133c6608606e47632a723b456381": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6d34add3aeea0bbda842973e08b2983b53cb84b7824eb8b9bd94fd5cb874f80c": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6e3360d6d2feb781c7c70c56df83f6cc6083c8e85881ad26004cb03e7a762e39": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6e648666ab9488078d2808fa359adde2c095c0ab39dc2e377f8fbf34ab717702": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6e6a8c15a4689e596e467d187f73ddcb2a336c01662da4b003e6c7ca1d3d8b1c": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6f2672a299e7403152108ab6f309d2e0d975fdced01dc67ac9c012553cc7be4e": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "6f6a932b25d4908df9ceb3a1fdf45d85780a52cd8cfb4dc27a834b781f87296f": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "700d7bc41c496c0e3a849396702e6c347764a6af83a509fe042f8ab309e8550d": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "705ba2afda6c9f2d793903b5f60addbe8461ab3b438f24fd8b65b71f77d8c1cc": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "705cac3bdb2eaca057b6ec3aaa01e277bc9f4b89883a792ad5efcad9ae8f492a": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "70da58baf130d0fbaf13ce1f9df342627092f324c24fc3669d6659fce378493d": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "711192339b6813baad53a20a2af457cdc6ddeef7f1754301c575d9cafd9217e7": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "713e848fca6685f85d2871ca5f9bcebed29b15c266b4e57c26a4241c8d79f6c0": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "722040db6cef789605025c8780270bc25b2d198b249075365096478fba4d58cb": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7228e47d5b2e8742ff601c1850a9cb55a7f8300eddd64cbb09bb2cbd53f0b6d4": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "725f156e13341dae680ea7235813912889f96802b2f860214260cedfaa49922d": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "72d21af978224ea7fdc2d00ea2db6f76463940fd00929b97ded3911036e3bfa5": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7322392c2516bea150ae15b554f57725b7aeeff7d3537dfe4777f39352ade6ce": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "741f4470af4a40c07299a3800e64a56f15a90893f1c7c6cf1322201613a41ca8": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "744ef55249b12b9584da9a53799d316cfee5507f81149b9e26956409a90f54e2": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7495d7e2a39c7c57747d5c6845133b6f0b3200003658b711a73e60a348fa6fbd": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7582669cdd72cfced5800409856774847a1f59e1c8fc597ebffa9a8b06be349f": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "75965473fddf5d1f54fab3419fe1fab5a8147082f2b8b54b033e71d9818a19be": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "75e59b588b596286462a52bfcc2ac5ff2842508d27282878b3d93697f62f34cf": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "766283bdbecfd6754333bf3b132ff77ee88aee11d94ab66b0549d7c657de5418": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "769a1bb8ad6677fd3a8916f3b118ad9a046f8d1c451fffb49a4700a2c2584233": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "76c0d6712e3c5194ee3467778635c0ae03bd2426f0c23d6d595516a22c2c166b": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "76d3b719667301ac89145b74fcea69fb50de9031a9410126de3282602d6649e3": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "77258082ba7b551b2084d52fb33fa5698dec2403800a70b8667d03a9b222fd78": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "774286e206c02373236e47e4a8c1c2f9d56399eee98b02dc0782f33e412d383b": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "77493631410f50e0bd213e390c8e874f0aafb8659c1e215bbfd8303a2e92b466": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7749ffea0bba3d3187caf305a14bb8f3ba541484ae8a6b3a1b39ddf5a029ec4b": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "777d17a44370e3cf2ba7170ee5edef6e9cb68266c2c26ccf7d558606a8f6f13b": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "77ad40617c329f78a1d58de8a915335e48ce82a29bd28cc9288f51317c387f78": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "77c94a2dd2f3d9c33d5eb13b814f9cdf6d59d6894f86172487193b0b5d9e90ea": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7809d925574091d5b346bb80bef41a8a92074c0ac4ea90e81f4314577da8e3b5": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "78cb3212ea4eeca74c27fa1eca804a2b8625602f1b72076b9707451d13fc5df8": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "79d3d2810214f8c73202ec8187869b59f4f553a3745152e3ce40436bb06fe477": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "79f4d42b55f0ac7dc416328dfe5f8de891f67a443db6c264b4d00f8ca5d962dd": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7a06bc3f506f597d85ae6424b941518319dcfc6e69d9577b488fb5c4065ce9e6": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7a15dc0f0e9ca43dbd8cc97d1c3a936132b62796637d3f8a757a17f0b4d56980": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7a25133f64eca8942824ac13c1f7318054250f388c5b30a26cd2554b2d0ff756": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7a773bc77126ea13e6c4a9a6ab534f34fbbbea89d0d44a476dd08e63f1b519c7": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7ace3bf96c9b5ae093d5ee90aa989c9e169a0612127b7b03353e975e0b5f1e44": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7b5b1730f9ee61d1d33374c85ef7cd220ba646320bcfd4a8589c8d76c4903aaf": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7b720e99ac2fdccdf278a8c24cd33b657bdc294a769b25fbf82158fc1e9048c3": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7bf4b8182cde65f1d547ab1b3be52b2b01f86a65f5a1c05fdf03d0c43f5d195a": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7c16c7248cfce0a8a69a5053537df75ec7b43911ee118d3f0ea18c4632ab9f7f": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7c4ab48365e439e8c21ccdc997f35ab641c9bec1c3bdcb0e1fa4283dcaef0480": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7cbc00ffe557059311f8a9428bd61111b133a47fe76637ed6d51e6b3e5e37c96": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7d163dc463e60cacf431157fc24feac055d2dfe5293ea7aca5c7cd6452c572c7": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7d1935a559620518e1681f0c5594568c7e7384b6aa5ee8818156d2fbacba5649": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7d45ed7f0e633f7bd032fe62546021c1b8e6d4ec2f4bdb9da75e18c9eac0e823": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7dde5aa39068137211d086b7d4e62f72ab5773ad0dec0b3aca864bff2794220b": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7dfaaa9ccd5d3fb456ee29701a6d0f6d38eedbb688bbc78a5a04df4fe5e05ecf": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7ec7a9ea6136737e76195a659a2cb5d1e7451f9ac18dc7c7c81a3d3e68c55c39": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7eeb5f4391fff1a72720f5bc330e6ce292b5d0ff5550eb02ceecb7d74b4da4ee": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7efa6a6afe7a94f85a0b8d50df0fb18c04ffa113c3d6f2efcacef9d04e2362c4": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7f5556559caa2237bf2b7694cd5b78f249aa83a3c8d4a6ff8480e31aec2aec5e": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7f932713af444ce82c188b837dbead2533f0e997727a36edbf77bf3bb3cf5591": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "7faad4a6cbb78a087e31190b839f8b1116b58d5c1bc16203c9b53f3a6e7680ed": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "80cc3527b2b7c81a20ed4918edd94825452e5486ea97605aac67e9e028e3fd17": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "81519b5d825c6ad23bcb31b13d000317d0909905b871beab4824b24d6b2e81b3": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "81610461138341e82b8c3f80d191fe7fa70fe3c31a9603b81d438809a3d745a9": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8218a3fa99075fcd85fe4f27572ad230c8128d94baaad9bf74c0fcd43865debe": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "824b18d6959b4133dbac6b11b0211ade91ab4c4a08565ef742aec9dd6a67a06c": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "82ec844562221c0f424052e770cec9cb5f1c07d9053b82b3a9871cabef640d77": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "82f2bfc8a9a452fb9e7f91cd80a6912ffbdb5b3e4ff1354483c8b5842a2f2e2a": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "830f8e90183b09abdb65684cc1b010ee95720049626d6987e9c3fb095ec20668": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "832537e7621aca034e231f67d3b0bcf3d20ddbbf024fd3ea00e45b0204c3aff8": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "83b61d4783d22a25155e4b98c26752190269035211fae4abcd807c3d15a66bf1": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "847f1ccd047089d5fb730673bbd240ff818067e1d1f2f1722386217e5c5ca71e": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "84caf246e80b8a9fe5a26e3b72eaec378e9b64002c9a1f9442d8c176c0f9bf64": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8532a33a58f9f72f557fe07564154cc495c5e2ec036f06832a0a7e3f7aba113b": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "85491e12e42b7a1d6eb462b14f8ac80ce25e76cc0aadca909b2e08d1f70421cd": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "85ed0d5c2b9e53043352461890961fb0a225970f8aa7b5fbe3f5cfa8d9022136": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "860976379647b3986a3e534449b3bddc85f3f06616fdb5b2f2d0619b9b3843d7": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "86e732b499580abfbe721cf9697cd65ba0680828740bc522b83932556857640f": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "88406dcff6eaae2ce1fb542955e62cdc6c69e86a0e3c99083ee6f023a3bad817": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "887666eadd50f82cf4a890e17753e2d90f6609842516a2c2d502d839c752c216": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8889c27d33477d2adb0054605919744bdd93352ed7607a63bcfe620d07e15727": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "88abcc6d6c4487a84bacf763d073b1f8764f9f139bf733e7d5813daf8890f77b": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "88b2395d7b2dd43ca70d2df9a2608acb71c0f7f18344b56c1003e346842b8afa": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "88ed92b079660ceeac31fbf4f15f73dacbc837dd5a0649408311429be81ba6f7": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "892fc3b5839903018d198db76e94fb4f9eb7f41330b0cc6b4ac141d6ae01f83a": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "89690dc897d955c6a108c85e0dd9487799918c9fa8017a5cecb590b064ee0b82": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "896d25ddb0350db85e4e4d5ddee6775763bc49eefcbc14db7511cc5138a66a17": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "89ae333122b933157fba96791023437cf44c93766d59e2faced9667e64842c8a": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8b2039c905bb97c79852c4144e8c9726f5aff5c664bd82c6ba764937895b7697": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8b3d845625f9d6c2dbf22cc55b3b399320a5965d93b4619aa7f944f0c44fe974": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8b83712997f520803bd11443a45e1dfd16cd46f8f5d558e92fe8683b22e32b79": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8bb4bf0cdc5d68b772940b3dac3d8c186d43036b2adff4ee0567bbdeec07ace4": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8c0e7c21bcf2936cef939d0a549363af90486cb208f96e88745bacc74230d783": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8c36ba5f3e08e15f7d9002d36c8e27bcfefd0c34f519e0f9397a551fcc2a037f": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8c9acc131ed6dda72580e8d4034b68994cc0b20f51285204e56d6e3d8d8a50a6": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8cdd618bbbb375f3b42495b13865334f971e6d510c998dab716b10b60db8e536": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8dea8c2244c7d323c1775c4da40b8bda10d038b66da47aa45ec780f172ae26da": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8e4e91aba615997049212df83b96524d0b2ba9b69da9ed0b649dd23cf5388b21": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8e50021c03f658ac96f1e0500c796d29d6961b00771621d57bd46b00cc56b5f8": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8f39f8820e804e298aab0300f880100030131c82779dbe5afb204fbbe749ad9c": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "8f94cfc340119bc1be40d8f02cd6a5318646f7bbf97f277bff781a2629bc2028": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "90c998a7b85cd8ca541cf38e9aa31ace61ce6b33496311626af8d1948d4f96ee": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "910fe6af7acb4cdab15590826da74ad569cea562d0941c68c7e7c84d8c0e1833": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "912d2cde011975bb45db843b1ad552f4982d014cd6e366a83fd7d49980014c39": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "91718a6ee5e30360da9af69c28f737b2ca9845f4c47cf183c2693c301af9b80d": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "919e620b94f1a191b53e416508529b0ea82eea13577736c9d3bdebef2ffd6009": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "91a601ff4ca721d7812668f41570c7dd6272e303cf402ceb2bd7f896d2714f32": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "926342cde870104a7b558fd8bfe9b55164c525485c8b961aa353b937c77f6d7d": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "92fa58c1cbb9f1135e591b6fa1fdf7b3e0a69a9fb6b383dae14fea51ef43a376": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9380474698b00806291ddb7a01656c0c7a6bdc008b4193784f44420b035dbd5b": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9384a2c926d05bb5918a761d078df60f614770c52e42193bf1f1c88413d3e4e3": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "93991621ad9f22703cf8d2702122f4218a666e448130cfda8ad98ef246dfba9b": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "93a8255e5bcaf5bafc568b72eb6539433097995248f4f599dc8c11ad60598ce8": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "93aa4b903b977782990d4a49db492190f1c1a845c6016d97c93bfbca86411498": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "93bd6e2a803ff714c4e58a95ce4b43ca280073c146c7379bc9fc34970d0da26c": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "93ffe907a74d381d6e27684c40e7d7daa8465e02d476627ec36c616fed495f8a": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "940cf102049549d4cdc100aee562f76da3ce06c4f04a8b001942b24c7c608c16": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9432ac005bd9e09ba9c98d18f6bed00f89f10c8dd91c2d79fa4dbc56a3e49f78": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9433a87b9ff4280a56230aa86bbb957ac06d84b07c61aa771fafb5b4f56d434f": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "944e9bd59307fc23363a100c49d1317c7f103df47345847ef990c929c9af4f20": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9458eca62eb80789462561c1e3d13e1dc688e68ed40d686227a54de75f34d9de": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "94fc8e410a2f67c1935ffdeb4482692d3ab9a3c7917185855d9fb368723d2c82": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "953ffb268320e81fd7e62e58f4083e35ab112112d2f6d734616f6825f01e21b4": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "95bbb8500d7ea70f6c4f763f10dcc9fe69534b1fc913d82e6cd183968d775e5e": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "95cc57da6bd294b81f3107fc270fd851368d6393fa4e5932ee58019eec7e13f3": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "95e4ceddb568602e739d1128da97a39c42423adcd61c1ca2ba22e265cf54318e": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9602d976cd64fcdf49cdd76065d27ea45b03b0a5978fa12a5650f2b75db94a81": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "962813e250424f355dbdcebc4893756262413235078abf66138c5f6382ca5014": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "96bbd506ef930bbf9767c5081bde2090b627685cdf9fe371b7bde0755a25b5d4": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "96e02192b4159694bb6787714df49fdec64b1469413f5a075910ca9e147711d3": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "96f499bf6d7d4204fe229f42938f6e1e32dca1669f5b7661aa4bdb31215ce4e0": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "974a90f5d55da481e56f4904f75dadee5b75b5ee40dcc1fb54ebe21aeccd798a": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "97c17bccac84aedee66ddf8941138cdb0a018bfffccb01148b3f653d6a1d84be": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "97ee4df9cb4cd92880d3dfc668fd9e71f585d661b8043774d82544785a565d52": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9816098a0e33cc9edae3566d2f85c68acf9c980714b62ceb093eb2ad42f3c56b": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9865fc2c064f79f8a269e83680ad20337b1dd5096f1e4590a2c516670cc8df4c": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "98cd1cf6a71fb291190065ec3a6f4ee307d4a333bf12a94a79df2866cb302686": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9a6be9bff8912cf68bdd62ef7afcf0b10994d11c37675abba8cee9418d13cc16": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9a78e33c39ea9329fa0a0199efdb0acce6d36c1dfef0e33eae253f4d7c6c09bd": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9abfad96cc3e53dbd63c6f147289a6edc69db3f7d666dec73b0a3065f6538696": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9ac5381a3041870dbebbf57d13c1115127bcfcf81adc5d8ff2394ced69828120": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9af260e3d729ea6887eb11b9f20ea4c7a5728a7a0fed1f9170ecff0381e942b0": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9b9087e777b7814f9ed3090c8ebd6d608d20202114c31af504979d8b7285fc53": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9ca61009eae012f6408f0eb7e66216ee8599fdf61615cc1559239567b8148455": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9ce720a92fa6511c1924d61364a725cf2de502064120858c53131f739d496416": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9d42708aebb2ef8a66300786a9868f786bf8e797546f70cfff4ef05fc4a833e5": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9da1d74fc0b18564e86affb170332c596448cf17b1ce91a928ee2fb93207794e": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9e8000c8119c57d915805c062648589479c0cb18e9a8fc82062141c28a37243e": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9ea875e4f5301190d940a08f0b3a326516343b97bec71a907bdedfc95caff577": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9ec4fed5588bb4228f16e0aff015e0d78e426ecfdfc367d5ffd469ffba501a19": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9ec9e35d42596218aa148b54ff205900b3e81584a53b9513eff218893ec13704": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9f04e355042bf2d8743b1eae6e770a8fc69d04dfb7899d6389b37fe5deda3868": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9f290d9867ce7103790abeb7fdc8062ffe2a3915d558d8e386cef86f427c8e9d": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9f63ef10c7eda440c10ee8a9af134d298bded8cb252b7588ca1cf7ed95497ac2": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9f98eae6a32192ecae821c8c22edeb1f0edf8fd535752e21f3afea7b032ce6de": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "9fa88f03f01da15a6de303c6e35849c3fd5c2bad59b1f2fdbb814d7d5bd2fd62": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a03faa35a552123fbde65c7da7d1d7874c0fa1c9c2c6f904862327a27d7382b7": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a04704334b71572b1cfc45fb72785a6cc53758616d4484bb14a115e9b702e5ce": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a0cc9fed246a375d88e9194f5ff2dd6e84c531b40419de37fa7f2dfddf2b7e50": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a0ddff7755ab85969edc089e79a6d473fb6ef4342d61c4787365c2db1b849039": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a1340b59d848afc93212e13d6623cffd52ebd22a9efb3fdc0b5ebe8d199df50d": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a1bc925012da22a7419c63462d779a131da97f48b0aa83c74c06cb287e6e422c": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a1f933ea533e9306ec46af251c83d250a724ae61a2105affa8c71c29f70ea72c": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a24ffd8950a9ba42513c1d4932935e7863197090bca22fe16087951225ce4689": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a389a1b41896f73eef1f57a3185bd3e22cde05e1a9e02360b69abf210e8f45ee": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a3d10983cc13b67cc94af4536669cf2d085603a3e0bfe39b95ddf9adc74dc0aa": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a3ebf76451bbc12c78594322b88344e1079141c95594f63d0cd520ac431849c5": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a3f57e75f15635ae076378a2b09ef594f6108021c58164e0228548ea1f86dd6b": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a476729b9db31b46a740f16dd075ff51a8b31e177ac4c6efb01c1e38e03c0865": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a4b74305b6f2402d36e9fce0405e6c75f0c5c6dd808626899d3acc9ba02b4213": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a4c911176ceb96d49451f09bba5a55bd41188338212e2c1d5a4317a6a45215c0": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a519644dfccadb56e74d0270a7e866372c508ab8e993e0ff1ec962c464208e47": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a5649d4833d537d84926c2afcc104de53ff959b3d2a15b811625c0076010e726": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a572d252608ec2ce81a44f17699aff28adbf93aa2b41e573e8c95faa9591a30c": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a601958493a39c0bc29e05e84e15fd8d1c17c0b40ae5b5de547d81c9fd7d1f18": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a60b29dd1c211ff629086ef21f125e4b188ed70254ab7c41a0f4d558336c6dd8": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a6118b58e06393ed47517bd2ff60ac5cd660caa1ac9dd7680e6ef4b2b5507434": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a66b60d1e397d2dd514821af54e901743a41e5ab794b065e2879fbc8add0fe86": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a70b834f83263a2d0556aade8d161d48a5de1d923bf57ed424b7ece582b89c87": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a72c8ace0dd29a6d4f24dd973fac7a305d9bbadb9222e062f27d69be033b5fe0": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a7698b06c53294a5dcdb5a0e128cc43cbbc4c2b8fff435cb4dfd1536709ba5c9": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a82109887ec23d59513ae61d76dffca227d75bc1a3a6d036bfb11e65d978125f": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a83e1e299cb799a22cffacdce10547416f336cade041f12cc99f47caaf3fb830": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a8e23bcdd9df2d0c8fd6742ca70481fabf612eddfec85b3421aa1395e8debcc7": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a92f81e8708517e8c06c8954299a9000ac5bb09586f347d0787ac40843236ab4": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a9d0f8efc20eac191955b6af8b2e20f32d596493b553ba8bb8bc1b6d665b86fd": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a9d22544f08d5e3cc5dd0a51b9a71b93553d5083a0184fb384cf298e0881b850": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "a9eb8c5e47b9d79f0c686b2a3bf15b818a0f7e9f9bcb55ef5340dc88f7206f4e": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "aa2b42e8a2eccbc2b6770861149b88043f68dde227583349dbac0e8167c46c47": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "aa4ee2d902a0218ef675fdccc366596c1b57d04198e3606eb8d98df916cb3c47": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ab67aafa04ac782a9975dd98956475a288ed8c8bf018469e3349b5e390736266": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "abb525c70a1d5228fdccf1ccda0355411a0e360db92882e63d073f79f4c0962f": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "abc613bd2d492c39b581cba98fe432f5e92ca9e9d8c8b91d1b9a011b7cd4a182": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "abc8c7574d18bd83b6ea3bf91828f70904d247893a6f58e4ce4435271db54ef7": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "abde69b63d13fe00ccd1a093f8ac9a61a02f912e9c8714e1c51f0f45fd4eaa62": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ac14cf1cc3ae95622edbb7c961d21f8133dfe8c504917bf4ff45d5aa5b0ab4d4": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ac2ee60429ab61c57952f7cb9d258b9a3617c8422b346e08d6bb02072f147786": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ac7702f33524c6f5650d96d4bf69b192bb3b08fb69cd3e917460fab7354d56d0": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "aca65c71ebe562f7f65803a9f0ea6c2e0c946cff4a8765ebbaf02724bc42901e": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "acc95e20074d6d1930eebca7d57476e15e1581b0898ffc7c425ca15f3c58e208": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "acca01ed79fcedb814ab0f3549b38154bfa981e0b25a07dffe729a0f71cc5a57": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "accee8364fc51032a71d18bc27c604557e7e2d45f92397b58101adf3d8debec2": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ad3d1b9ab3776c4aff165df593016b9f026157b4363510b59d6c4b20c0027620": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ad7f6985325c2bc7970e811dcb3106b2e14b5779bcc49370b113c525b0aace52": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "adbc738f76939b2334cb6b0a039f686a8912d00f6f7931c1378a5f3eb167631a": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ade7d3bc601888ea7172711dd824d65b57af376321d67bc89bffd1c37f01a6f0": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ae34f6e26e550dafffc64569d1914aa5cc856e1d5707ca698dadc29fea819e4a": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ae71e738df3c448a905ab41d198c90d31ccd1df86208063cbed658d9419eba78": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ae927a2b0987efa2c69ead99051823ddac21ddeb12a048c71f7b10be3b96cdd3": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "af10818a99227f2c348e9e78a992ef388d5bd4bf19b13928f874d55552e1e821": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "af40ede64d8729862b3c24965295bbb0ba13379340e8f780bea4f3dc24c9b86b": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "afe8fbfd6f1e28626dfb5e7eb7808dd57092df36a842b82b6e17862cb8f15987": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b0618f5fffbb0904a30e37493e573accc970d5ded6192b905534dcc7af4a1d2e": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b232e87afbc7dca9e22e5993c24e860bfa25e0deb7f068457f8f8bd9ed4d0253": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b28b99430d3b1c83f7d5f4725c9ad750fb7ae7255374ec289131d523360fbab1": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b298d9559db1d2716506b209ace5dff8e17b1f2617aecdfa2b2b92df7ac3a644": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b2a0a9a767443a1378896a3b39ab4e183b3a0f1835fdec5f627d4048eab93cc2": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b3537f3e83006d0ef2c2dfd71a54225159aa5a86e0358344b2ba8b60c9f06e12": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b3a038da13d6f6a7946b3a77aaa26613d7ad6062c0a6729b9d099e3c4fc3433d": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b3db37bc37fc22aad396489a2a5fa12365de7f9d43b157a4ec051b67d0569aa9": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b44b47926a7c6283387e1d5898c75c31d93625d287050e6d43a93e1ff00bc072": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b476cd008f6143fed418db40855535eacfbd0b699dec3644e790dca708a7244f": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b4a4cb05d7d53846b4c5227a6a0230ca7e8d986fda4fd2cfd91bd163253a6f0b": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b53cac56f43fa1a17f37db11863bfc2db175e2771f2c49f27597cbb4133f5f4d": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b5c64f0b43bfbc6c6fb1c7efd468efa2ae8eec21b1d7d9d3a5da122e27c05623": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b5d4472de16dec8d11a35d266ededff1fe120380092fcb9d22efc329513653e6": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b67cb2d1bdfeb67179fc16340ff074dcd9330b8c32e30fdb256e6d17d76a52c0": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b68d7ce7e972da7bd65942874c099f08fd5b4a21d4f284a0fa28beed537650f9": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b7184aa67273698f99e73c53a4fb2921c9849d930f3677fabd254938616970ac": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b76b6ffec3291da6bd791150dc9fe69fc9df8d016c3dbba66e0199d5c844a13d": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b821b0510572092452b7ac3568b50cec9c3f74a6ed3e88b9c2d30239be186bd6": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b86c245df191a471aa108e54e05cb3df0075f6e8f5e27db7d8888e78aca39a3b": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b94e12fe563bdfd409420ba465b2d87de86da1233d27bd22cc44e1c4819697ab": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "b95882d53ba43d289176ebfc37f1d9c20013d0664858a401b367f317b56a5425": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ba3066c285cb8b981721ea168c90c072a4868d8da1c00de89e69febe0db7ce23": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ba54836d4d133fac7427ce9221fa7593b4bd33aea0db096d3aebf71c46345b4d": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ba85e36f2224652972bc9f2a3cf64ba058513082f2229d2546a5bc48f3bc363f": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ba92c88d76f2c410ff39a0af26bd7f1be791f223b1f8f79284954258422ed4ef": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bb672ef231482a35d6cca888a8fb44d03e8808eb291b311412b88a02fe50f7d1": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bb9380dcb96662128c7c1837c2dd5d51b126d45b0f096c64642a8ad5b30b8f91": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bba1990ac11989a9113711765445a0b9504567569db0c94a3d8951edd1efaaef": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bbc8258d0c5d8609b75068f15232d44c3b7ca961b7baec3fe520568261e8f7ec": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bbe34313e6a4f1fc139556ecc874d643a1b908ae2a0247d2b9b855126324c0fa": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bc3fb8d8767d26dc30395c986ce69ac4909ca0bcd645e2c11bdb0086e65876f8": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bc62dbc8d0e7bcd9b5ada7cfd4680ad8a119ca638836794d761df96d86c5e78c": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bc75d129fe5a6e7480854f91fdcc119fe70a9bc3b883b76792b20877a3ba8ee1": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bc85f83aa876585789b5032ace68806dcbd090d4bd38bffbd539e3e498917731": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bc8d70aca1ad442e34d88b0f4bc742e44a3e7a08a3a1919f1f302a43d651553b": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bc966117ee5e802f5a0fc9cd5a203966ea1824a73b8a4a3b14c158a8d5058d13": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bca06852557a32dbd0523af21212ca406a8cc9843b95553eb6de0dae89f62dad": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bcf17c94888dc88c8d5836c9c848d2dcf572af0b8317a4630f294ff2eabb706f": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bdb9ec8539065b03fb1af2ec581ef13f82224ab77c33647ffbbe96e263fa8f9d": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "be0ca44cc30f305dfca04a72ff7898f0f2a5a4e043458d42284c0c203c9cfef2": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bef64c12e9cc9a6bfcf249ab4af09a55e4c766e8b16414e70233a02a1bfbc519": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bf419d90841483e1cb25b74cea09c7fac82eb526e5c41812ba0650186be0722c": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bf447baff0721c0e8620ffdce122fe8450ed7282ddc6c6295a5e0c4c8357e336": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bf55e3d969da6c28b572b05596439498c4c43f11b8718a175326ea84e3c577a2": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bf59e00f5fa1d72fa1783a7019e23b00524d0f0f93dd2b2e04599fccd9893332": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "bfdb88e29c409b952998be659503cbe82d329b96afcd78e7e8a58906251305d8": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c05c0e54095b7b792a1335a3b49df0fa1bbe23e22ce063dab32911aef3c6ffec": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c0a43a7d270de7cc31fe2b8c1986170c3a5f68ab88d8cc64217c0935a3aa4e61": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c1173c177a0a7cc34994ac90cabe694cc0e6a2868dfbc31d67e99908c3ca41f1": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c16cdd5cc04b161cbda2c2bdbc09d2fc30b428f0de9daf04d12c4494f4161880": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c17ba82dd7766f0b79ae14b6b29d17169228bb3561f28888b1aa79930d50e64c": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c1daa2d7a58db29f46e102d9f7a16a0c1349f99258c90270215d7fb0a57d1217": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c245a66aa6b0983e8655fdbca80d11aa5ddaf1418ec6cdd1637033f38cf0b162": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c24fe97f20d20b2656b2291f0e6968d6429ef7a5506ccf634692a74fe3bd8a7a": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c2f7a8a28c0cfa1aa0f03ea1d4c8785430297066339723e5ddc489dcca5742bb": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c342b7fe04e02821f284f404ecd3ea650e87649db21ad4abd798fa960c5c6138": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c38a0c52f9b5b2b17d1d7ae3b6e515d9fedb757d281a002ebd9041b48e26c34c": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c3d0f9bee8263702b71228968de98480236f137c6f1301afde3df43d457212a7": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c3f992a0824128001cce61ab5bd87dcf9c84285e3e9d4becedf405f3cbb17ec5": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c42934a18f67c2862a5728995c281ae4e48546558f209ca47aa1b20ad1939ce6": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c430999530e90a45fc0fe4a36a5b18c8015c315305733725f00a04dbf7041471": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c46ae8cb64918e5fac5b558aa0726cb8cc6ea229ed412b71e6a0b1bf7cca22a5": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c48e2513e877d83e9784e2c97b626183336e5af2d237ccd20a96e5b0917cbea8": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c4a8861979d4a73964f98762278ccc5ccdcaafe618d5ded4c7381c1ae68184de": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c4d247264db9537720a2d87375cbdb6d76d316cf23b7942578eca09c046b942d": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c57fd1eebd3e8e8afdaad919d5ca5da644fd009754709113114493ff9a696f6d": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c5bc3802e34ed362a9f3d48837080ae8b797dab8739505cee42632b42cf2b3d8": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c636d03bf5adab6bfa6c9e7a177d82d3fd0d3e3cf3fa9e76d7e2da3237e274d4": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c63df2df37045d5f193ac2b40bd18f00e08e868a9227de1216e777e3bb578e60": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c66e6dae36bde75ef978e5304c089f198422fdff428ec9c29aa4ee9a8c106120": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c6714393f37955d777ac359917ebaaebafcec228ed7149dd84d59719f8765a39": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c67edd021177ad1b000417b7c4e2000c3615907d3055099958cb970c3c7c32de": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c7878598d0399717efeed33d0bc7db0f4a05b5af3c776f3527478f7c8628109f": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c79069dc2f7061a1abb269b14d1065ae9de5f1b144b890697f692cb1793e3ed8": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c7acfbab64e514d0f969f90150a6218e668c8e742c70dd5ee257faba45f61668": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c801b2c3cc1dfe63a81baf60a416c001eb524089ecd3f29b96c76dc0c941e0ae": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c8daeec8d2ce255bf2a40527790017731b8602b9c1ad8b7cfec2c75d120a7250": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c9006288e1165f11f33fc487068513ccdf6bb99a8b41ff09ec9721676a23fcfa": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c936510092312058b3fafd5443cac880344c53039a234e9f7b8344d884f2ecf4": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c9602b57d03278f3378fef6664141071edbc45645877eed4514aeb5096beda1e": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c9b242f9ce69744e414edf5383adca1f6f717312614043dc0e56eb4a23fb2f91": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "c9f6b9e2d6889a84af65c98c6b1e880a96f0f416dd0ae7ea1f48c61f4675261f": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ca06f31b214660e89c72ae790b6a025d5afd0c39da2fa62406105015a2a29c9a": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ca50bcfb646717cd38280854a84b0127e7efc788f11043ed1c3f157c92513ebf": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ca6bbf14728f02532d83793e35b1463ff83ea7c5baa67cf958596db5842e794e": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cad2faade6fbccbf6b2b41eb2a9756822d00df908bcbd03ed357118ee6bf175e": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cb44bc9759ab0e179fd5725bc6777359ad38e198eaf862ccd2cdd60d18221862": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cbbba37a7550df715f295fc9c110a302ef636cfd6bf84c3b78616cee53fead00": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cbc94ab7ec76794c4bca104507e12625a3e363f39b39a8bb8c850ca504de28cb": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cbed645ed3b7e00620d77502c9033ad7860fb2eec27891b5aef272e057cefc1f": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cc504dfbc7957dfd996e4f832f2a4bf1b1cff21cb1999d11c7305e3fef5221be": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cd6490ffad2b9dda7bf65fd18a6014b4c2853f66ed645f08ffd99775479bdb3b": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cd6561c1473b57d92088372abe51a3d0db5672c7bf86944fb1bb3f637a5b88a1": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cd674b87ab39e676115165288669a79cccb0375f23eef6a43b4ff79d82d42e15": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cd7270dbbc94622a9d14c24fbecc8983a9cc51217a3a1c3ecdb1c34280b5edc6": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cdd3e8206abc3d4ddc1347a75e0f24304ef56bae203c7b56fbcb99c285d6b223": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ce387f5499ef675c1395d4aec19ba48727325266a277d84e0e561bcfd30ce1b1": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ce8d3b53f14822d314b0c5cfacd16000582f8a99f5695704049270ff873a39ab": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ceae42ecb3b4f4f658e55241595438d677cb6c12fe963fbc2ba71f2391ea14c1": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cf50d0e0568ca835633ca20631e3bd234df164d8236e5af2cd029f0afcd458e0": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cfa031d619e8403e47c53b4f161fd48c68f863ed9ee0c4d39cad9787f7154260": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "cfbc75f4b3fd7a5a43b229ae823fcc047efc1803840fef1603c4d61d22326e48": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d006146f02908680332221300c62ed6f45f4012ac797d59976c7c526dd674ac9": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d0517f7faf0f4ce5c3745acdd57a8206a5e9b5710b39539b240a485c5cf61a18": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d0827b389ed9bdd9e5728f283f78874aba1f035b564fb505690e239b1f9dec0a": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d0e9548955b3dcb585ffd9526861ce3ebc83599e13f2c81c7ea0d3d068f051ac": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d0ee85216925036bd8016194cb39b5b7afa18667a9fabac354a7406b0e6aa5c0": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d108a31301f747c659aef5c7c0e6211971a53b6e1f7ef8c0209645fc7d1fc267": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d13b7f0a8107433a0cca6373224c3382e8a6ca01b2027d41bda6e40a3c1ec5ae": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d154cee997cdb19cf680fe9f168273b03c82dc97a0799cdaa7e95197a60d2406": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d1cf00a00e9eab2bf738ba695dcce9e85bf03aacddb0e1450e6eca48727ce1ba": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d1e37b9e0de0cee528f34dcbedfc03ceb4e99dac206e96ccf0bc0dee5018379c": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d21bc80ff1288bf8adb376f7b664293e36a35319fc86c36ad394182af97d3f84": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d2b4f8ec286f1fc5e1115d282d277dce83fce38bc30f77ba6120c7b633217909": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d3052af82cf11926af7517426e2a9af0b039860771292919f005b01e7944ff75": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d31a5e0486939b0957ae4324414f231efbd6b4233f179f2a12dbe6f9dcd7c423": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d3396dc854eab2f932f12c5164537d56a925888df5360bccdea4b3cdc37a36ff": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d34e59a6de3f1f3d0fb92fd117c5277201f48460c423bc3b292be726b3a9b8a9": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d3986482960ef9144086b720b3883768f218447bbade7d2580b588077f2c8778": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d3a0d5148bfd80c15c83e74f945492d47f820a6a9f1bec3fc4a65f6fae2a457c": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d3a230ed9b83257deba4643ed2d5dc743fc1af0c0486d63e7b6ac4a35926403f": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d3cb2e8996dc623f034479078fe85332026875d8cef4f316d609ae76c75b098e": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d419b729cf03a065c0bdd440a3c04973f98669229470732f2c39c1e39e8d5dcf": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d44e9f482c3ce01ec1bdb73b3752ad5d9a9bb601fdd9898dc8fc5845371e83ed": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d4f8dd904d4607029f4669befbd00fd3a03dfbd2babe1a7c67bf7faba693840f": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d525a5ba20035a6ef89ee7ad8e3f8484deb9b2d53176ef3bffd070c4e731534f": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d534bceed3886d54c43ea8b663054756b22d3f87b14d758b82a3fd365093ecda": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d5540dc24366dc273c09412eb10924736a29885bd8b0350d292b598f3fcc5af6": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d681cb207a86863ea3a8d526b694319381b2716e44e728aaee66e79a355c814f": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d6b25003896f2bc90d2124bb74d51c4fdcf24a07914bfa2ea53d7d622d7d47f5": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d6b2a42b200f025bcd4a870de86e3c15ef0087d23100ae3f62855473f2dfcb2b": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d70b515d1cfa0cfb9e82b2f0c1bcea8850ebb2f35b364d08a715a7513d87ef1e": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d7339f81ee8557536f1b83c34e7f693b1c73f6f798860495f6b4eebe2621ac6e": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d7b040925844022fd99e826b868bba22b2ac1a7c42353eae5ba8f4c982c5e4a9": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d7e921c77b757bab8ff6dacf5c84a22ca20c30de14e758bf4bc125efeef858c1": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d8f692812c116eddf6a339ac6c6a401021d345b2923683f6018314ac3b2f2a47": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d949161b546e643859a7afe6a5e262c1a73fcbf1dbb6d88bfe040f2a690b4e3a": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "d95db5eab7f71b5977e5c6140551876fe7012e425d89b4ea497ee94f0ee4ffdc": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "dbc206e4ace3ac8aeb388446357da2c3064a37c12a52ed0d86afbebfd914c139": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "dbdcc1ba2fb413e85c4b8850f81838b488cd5b0b66f03f22084b12071302a9c7": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "dc450b140ca6e28dbd7181364af085846b47bb94311adbf9cc35f292d65c2458": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "dc9b5d639a54e73fb6a0a6b104a38100366466ce6689e960e978d397ded95b33": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "dca514d315551d0c4c1106c7162daece2161cbaf01e37fa26ed41e58852df7d1": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "dd0ff803aab26811a82c875b0b5177c54dd23dac4d90565d3b66a9c8c162a7e0": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "dd77a61f4baf08163f7d2f2ccd0e86edca78e2683adb2e7b8311d753991412c2": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "dd93f01b79a56f8b0a7674fcbeca42cec7cf7cec53a0bab4ec06a5457dda9437": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "dda47897a033fe8b2fec26255a6b998e3a2b5d5c65d691e401fc5aa881fa5d69": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ddcafb60a85baf227584dbfb9d20aee3bd66ad9e19e19858f84aea08dd90b210": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ddea0247f2462bfda1ebf035f02fc5434fa6b0f6e40e6628d952e6aa40e21a66": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "de2460ec1360a253937bcf053555939d2bfd6057bcb76d0faa7d8435b1377879": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "df37023c02f80213e9d415378beb129a2c90959b716ebf3e3bf60483c4938170": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "df47be7e41ce7b5b4f00ccd8df8a85a31171f04e05d60ebadd1242477a129442": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "df7c4cf60a15793e6b2a0c3915a3a8be5d53fbce8aec6ad93dcefce6f8991521": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "dffbb47c9ca533be3f2f1dd247b6e6657aef3afd571887f4970fadb7afa03545": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e0f87e14007378855147f935aec91213c846080e64d6eb838effd609646b0a47": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e0fcd9e16065797e50283f4f5069eadcdda50772094d41313827e19084051a9a": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e0fd52fb74ed84dae5ce223348326110a886940d8a5274714f2afdb254ff5037": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e174443a1a6632e2693dcc400f1a2ed94ee099d56abe8d0cdad03c616f131e23": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e21ccbba83b803e69c54b4d9c92e611d959cd42035d940d43d836e3de39d9e12": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e2b7fb9146f49eaa824808ac076c474f4c84b7a98b5c42332986c508f9c12d19": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e2f34e0b187cd7e9fc045f27eb15d76596157187d3ffb0b75e532caa664d52fd": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e2f5a92026532b810f25e112f968ce538ba6cf192413c0ffb4d10a6f37134782": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e2fb6bac29d6080f908efd446b361d049cce39099b466dac207e45b593bf0c9d": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e3598b0581c9693fd624d3e738d06fce33ed43fb67f93fab685b36d3069c0fc8": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e3b2b056b19675e7d02e239a67b1d556b225d3f71efc4a2bee9559ae2ecec4f3": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e3b2cb1b76d37bb3c7df7fc1b6ca0f4ec7f6365cc41d40ee2e289c5d08622601": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e3ea24862228761f145671e9e72d04063253a691b53b5bc86f3aae5615d57e31": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e40d36fb8fb1a848ffec671967bd382986c2049b3812dc2411d87194a1263852": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e44e77ca1e4e6d48b03bf425d9cd29fb608638c85f147bf4dc72d95db7bd9bc8": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e45fbbbe59f45393005cae70eaf7a9e78fe5e395e6beb8079788d329ffce24f7": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e555624a5964ba2021a533fe0dd8ddbd929ae40c08fff494151f2e04d35be7f7": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e5bc8572dd82c3f457ab28c00b62d5f7bacf1e1cc0d84917820901307f3b4664": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e61d7f2b34c0ee1d611cce9a943d96e00b49d6cd1bbf6e5c12ff09fde04a24ff": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e642228f062f9b6eb1cfff4f6ee48dd209b1200cc68c567c3428d958dd087f52": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e672c85d9d7160114a136ec00ffa57aae40ef516be7f9195096d92f72cd05006": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e675c86a9d7184bcf777491e890e29817880514aeb04980989db98cfce25bc42": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e67ee9938e8912a1e9ad5f6ef23fd168d9743a5a82fe736517895fa7fd779d61": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e69d5cc0996d92746fec4b7c9dc3513b6d81296937ba6784e36c42b4acbee0dc": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e6a84392d8ceefffa67bfd0d7b7b8cac2b38bd83e3c095da8272f3b90cd03f39": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e6e89bd6c979252c51769b8e6afeb1d8d53e3be7393777f995fb5c75950af426": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e78f159588c4114ee8c80b723c08a9e78360437fc52c9d77ccc91d7994f2b0e7": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e7b8d0839dcec398e9c20725e08ea2921f94b05f367c91a1d90b2979170acf25": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e7e48e5716a748b71d8caeef2eaba7ecb7939206e633961be0365c999637b9d8": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e7fb276ff570c6fbc28f5820d36c1d8fec410ebdb2baf88b6bf12dc6501c007c": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e975122599028d40fcc49484d3a620f6391cbc149b0b94d6041c09a2e93c9895": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "e9d1cf4b06cc8ed0473b21ed2e6ed65828c20600aea55b498eb4095bd08f2e78": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ea6731592d9740854793eef64b66ebde8e236f6b64a48d2d00bacc44940fe163": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ead83e21a011b81374ff8fb292859014267f980760c4b80702b488236fcd8792": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "eae59961d9b6ce9cdf4b06b30419f72a1525b829d5b668ce96364bc8e270b83e": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "eaf3ec351a48625c2e27b859b140e86f0ec0930130ed1e127c24e9d1a4b118da": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "eaf84431d5d64a2329078cb26cbdbd332cb56b2e8475d3d452c418d503f44b48": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "eb35e4ada9c26a997bbbd9325f66d472b45fe74cc55df82f643a0335d8c83ae6": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ebc0caeb75981f85a76dd3d9a8155f7c6fa1c8efacbe4d33edbef9f201abeb9f": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ec07218280dfffaaea2e9b43f0a3fe5d02af433d334bff274623cd948b2230ec": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "eca0fc3028bf4b4a441422cbd52bc47befde79e5c260a40bf318148915b5db08": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ecc4c03709cc489cf1d92af2b5c5a0e3ad5187d6b1bcaf47b28fac8f0f308dda": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ece047245fbd55305f75c561200d33251563c169fe36b91a05368ed490cdb17e": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ed3e505b3e135a70444154504659da2c05da37ccd99cee795b718552b6342a9b": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ed5a28db6d7d5a47901dd811b747c4e05385ae9c7536b8a5db13e609de2cfcb6": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ed7ca4537cbbe22fd6998b84224bb06bc7e2d4e3fef193eb009d12d00d56b783": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "edc593c28b23eeeec6fa6beecff3029696bbda7bb4c6017d33658549076a90ab": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "edd5e8183a25387aeb11c383f82c232de08794ea568be4212b01cd39c9c41706": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "eddc43057e9b3acb11e5ac6ac4406c017235147f28f5a38db229c76e0254579d": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "edddd0e847eb293d52770d778805119ccd08cbba67d8ad143fb4d8eb5e651956": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "edebefe65fcd3f5938151577fa94974ca2b48d61baa595c0dde22044008348db": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "eeda3c669b1497f50f3bc3c4dbf2cae41e505fe160510047ef2b7265cbba1e3a": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ef80a8f6c7d5b157237eb96d994ffefbc47df8708f6fbe5d6344d5379381c4dc": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f080033518a4714b255d4c245440367d1c0a457591e9764cca7d8c4c2b93200d": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f086fc6f4d86e9c4c9a8d1311ad029504f901839bd6244f4547e7bad4ce7236f": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f0f94cd09b765300514d3e45f81845a941ab46c29fb3b41144ccfaad064874ae": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f1df91fc76e179078984f08daafa442bf21cf54f7c6070ee39df827c3f2a6c71": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f23ab00debc249bfe60712cf0b779c9a7fb3798924a878dc2e40a7618f0cc0b0": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f246597272fafb22609b4895970381b6e7405a8be4e1a76431fa86b0276cead1": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f2781da45078ec20636452e838e68c0bb0be7db087c01afd63e991fad4fb28f7": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f2a3186961e2308b8353c416452e9d1b2e7fc61721a2d0d5e94df6e72ec937e1": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f2e121c8688a30d6365ca2f6daf4db5967ec0d291cbd8e9a7112a00c54fc83e1": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f2eee2da5a01a6c4da770058af9197d3578822e18c1f7363ee5776f1cd84e826": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f37df23be1df4a073eeedb31c8646c5d5b8f5312e0b184fe686aec614b070600": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f3c847f77f238d4fd51d3aa0a7cb105fbc488658b1ca0e369aeec6c1ccf16694": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f3d4ee8673387a9e5096e230f3297d840c70020e631a91685ecd415a7be09415": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f40be748ba2541b2388bd92049bbb79fe7ce21bcc7af23abf4bea49f371032dd": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f46250290ffbfc9179544d87d4f6e5eedb07646b17268c456c7e84a764a82b6e": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f4bab55cdb5bef877c1fe61ca2ed5088c560b7053e4fae0503d9a292d83699cc": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f4f06f70fe71225fda8645cf528763c8674722ce9fccfedd6609a010659072b1": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f5393275df4cb03ffbe0c7682dd2f2f93601c5e51290b08f3b14ea62fb9f28e5": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f5529bfacc3835289446f11fff0d8b94f85ccaa57b77a7cf87acba1e1f5132ca": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f563dc9057374a20b967bfb283d9b7192d27bb5ef565228a20f7ce135724c814": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f5777d163eca4105e77a82d4f031838291bb3c967a690d12966ced47d399b55c": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f586e5f1773f9ecf060eaf63057149f393f4ea1e1b0900088e4483d5bcb22278": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f5dbe7ee2c4b69a032df61568d0c89eef56684871801948c75a8377648696cfe": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f62a01de08c12e3aee9e4c93a037395f1c9c998a158789c31fd16e38d4bcb722": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f6446a8ad547c1d4ce0414f66e208aa27f3aff70c912f5180afc1e1918a9d300": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f659288bde746098e3104a1a9c0be2042dad638c18640825f1988602af64a84d": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f687c82e357ef4a433c75e1400c97130e100107108b48bc881dcc86d42b96fea": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f6d6f613c9ac477c6e0b51536392d6c6aba3e3663b8a24d2cc1f73922d016279": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f6e625aa637bc8d6c852997c98ceafbad2b482e04846871576e104915d5f3122": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f7b498bf4e4f47ed3cbf683124cd42a4d13d944e22d5d66e0f768f81d0ff09ec": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f81d0afeec3c6ceeafca28034bdae607fc4c825d5274852ec76c3fd8984f0989": {
+   "category": "delivery",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f873a2c4c6ebb0434b11927a3eada1485dbfaf7460ce0a367773bb69995efdad": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f87a82c5d2550b17af3cc9be5b4808c534d3934697560e4bac16b4459a2792bf": {
+   "category": "product_quality",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f88b9b8a66454cd53670cc845c1805426b2b798997e9a7c0f5f61cffab3a6768": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f8be4eee62772307debaabe3cb125a1299ca0346dd85425159cfa47bc33004d0": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f8c86f3fc8a01dc448dd2678bbe743f3cbf7177cb90d35c2da9e9a597602719f": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f948ece1d9b71c6adc6737ed693b2bee1400f783d6cc9ad6b7f3f8105c355ec5": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f9560be9c3e87282969fe39c1de4ddb05e3940d694039292422bd372fe52e59b": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f9af61a642c15da322c1049daf3f1767e2ac6e1603183d5c32f9b94a7b4f4bef": {
+   "category": "product_quality",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f9b7462d887ba398f279f3abbaa1b2f45f79a47dfcc8f31aedd4b8b583c006a0": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "f9f246388f5b4006727385d0ffb126cfed6aeb73dc44cbd77da10150763bb44a": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fa42b6cab8c239f0ca0df40094893e39ff5198cd9c52eeac26b68ba19efeae2d": {
+   "category": "account",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fa74de0c78531ecf2822a72acc8488df807c61efeb408334d4b7a13ed5d0d093": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fae6f6e29f9d3af16a56ce1a2a17bfa37ed991e940fc6b836bbca0b92e131215": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fb9777b46b377588bffe5af0bc82e3edb9850b17e6db8020a283f46aa774e733": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fb9f36a88690d6cc932eeb0fe945827d3ba2af1928b85e5dcd72b100ae0efb76": {
+   "category": "product_quality",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fbae95aa9e966e0dcfd1ded63cd48690465a89af622aa23af6ea4a5e24fa0509": {
+   "category": "payment",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fc317dd8453ec37c5ce2316df3e79cb931ec05305a0b133d998c99f6ccd6b4bb": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fc921dfc8b7dbb1be96c63cb79a8035b2bed965375b2d53ce13834354cc90f21": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fc9553e4012edfe59a5413acac8d3923758b0324f25143f7fb0f1490081b1bb9": {
+   "category": "payment",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fcc684866e2a9e261dedc4814547aa292443b40055a671eaba6a7dbc44817b56": {
+   "category": "account",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fceb031763dcef3afbaa189cc00b8f7fe0c6a199733e41ab039def604fba29a1": {
+   "category": "refund",
+   "severity": "high",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fd421fc5a90ca56305d1052125ac01d1c2bae9653d4d3656da76934c33eb79e4": {
+   "category": "other",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fd86d186c8fa501f444a86cc8641a64bf24f831d44c93ca1c95c86944dd2eeb8": {
+   "category": "payment",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fd8dca6899d6f61d944fec4a839ba6cdd445807d96ef602aa368a2a04cf8ea8c": {
+   "category": "delivery",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fe2fb487d00b1ca2a40619c94840d2366db1ed8887cd520d644a0d7f97e09dea": {
+   "category": "delivery",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fe82b40f7ece731acfaffc0006ef86e8abef6b5f52e65ba7b63a22fac81a8137": {
+   "category": "refund",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "fee6744a0da6b291592a4d53c7f20c27b77df4bbef48b1d6c235a4855a49338e": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ff013ce3f4beaa05fc202400c3218b2da7be0e7d4c10eae3c2dd0bb3d9112ced": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ff1f4a827b9e4a99ee9b50775ce04817aea97a2d33611626def8e826f1fd5560": {
+   "category": "refund",
+   "severity": "low",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  },
+  "ff96533938f6b3d4692e6c3f2d662b405d769c4479cb03aaebf08ba4cdc21704": {
+   "category": "account",
+   "severity": "medium",
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "prompt_version": 1
+  }
+ }
+}

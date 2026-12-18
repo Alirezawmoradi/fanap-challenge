@@ -5,6 +5,8 @@ services:
       - "8000:8000"
     volumes:
       - ./data:/data
+      # LLM classification cache, kept across restarts (spec 05, decision 9)
+      - llm-cache:/cache
     env_file:
       - path: .env
         required: false
@@ -13,6 +15,7 @@ services:
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-}
+      LLM_CACHE_PATH: /cache/llm_cache.json
 
   frontend:
     build: ./frontend
@@ -20,3 +23,6 @@ services:
       - "5173:80"
     depends_on:
       - backend
+
+volumes:
+  llm-cache:
