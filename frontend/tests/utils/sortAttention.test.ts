@@ -59,6 +59,17 @@ describe('buildAttention', () => {
     ]);
   });
 
+  it('breaks minute ties by the real received time, not by the string', () => {
+    // 09:35+03:30 is 06:05Z, earlier than 06:10Z, but sorts after it as a string
+    const mixed = [msg(0, '2026-10-26T06:10:00+00:00'), msg(1, '2026-10-26T09:35:00+03:30'), msg(2, '2026-10-26T06:07:00Z')];
+    const result = buildAttention(mixed, [
+      { row: 0, needs_attention: true, business_minutes_left: -5 },
+      { row: 1, needs_attention: true, business_minutes_left: -5 },
+      { row: 2, needs_attention: true, business_minutes_left: -5 },
+    ]);
+    expect(result.rows.map((r) => r.row)).toEqual([1, 2, 0]); // 06:05Z, 06:07Z, 06:10Z
+  });
+
   it('orders the time-unknown block by row', () => {
     const result = buildAttention([msg(0, null), msg(1, null)], [
       { row: 1, needs_attention: true, business_minutes_left: null },
