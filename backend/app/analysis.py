@@ -128,7 +128,9 @@ def answered_before_received(df: pd.DataFrame) -> list[IngestWarning]:
     }]
 
 
-def build_report(df: pd.DataFrame, include_details: bool = False) -> dict[str, Any]:
+def build_report(
+    df: pd.DataFrame, include_details: bool = False, sla_business_minutes: int | None = None
+) -> dict[str, Any]:
     unique = df[df["duplicate_of"].isna()]
     counts = unique["category"].value_counts()
 
@@ -172,6 +174,10 @@ def build_report(df: pd.DataFrame, include_details: bool = False) -> dict[str, A
     }
     if include_details:
         report["attention_candidates"] = attention_candidates(df)
+        # The SLA the countdowns were computed with, so the dashboard's rings can't use another one
+        # (spec 07, decision 5a). API only: the CLI contract has exactly the four keys above.
+        if sla_business_minutes is not None:
+            report["sla_business_minutes"] = int(sla_business_minutes)
     return report
 
 
@@ -221,5 +227,5 @@ def analyze_with_warnings(
     df, warnings = read_export(source)
     df, classify_warnings = enrich(df, now, settings, llm_budget_seconds)
     warnings = warnings + answered_before_received(df) + classify_warnings
-    report = build_report(df, include_details=include_details)
+    report = build_report(df, include_details=include_details, sla_business_minutes=settings.urgent_sla_minutes)
     return report, warnings
