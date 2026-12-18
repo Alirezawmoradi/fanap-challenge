@@ -1,5 +1,5 @@
 // Spec 07, decision 27a/27c: one HttpClient owns timeout, abort, errors and JSON; tests inject fetch.
-import { AbortedError, ApiError, HttpClient, TimeoutError, httpClient } from '../../src/services/http';
+import { AbortedError, ApiError, HttpClient, NetworkError, TimeoutError, httpClient } from '../../src/services/http';
 import { fakeFetch, hangingFetch, jsonResponse, textResponse } from '../fixtures/fakeFetch';
 
 afterEach(() => {
@@ -75,10 +75,20 @@ describe('HttpClient: errors', () => {
     expect(e).toMatchObject({ status: 200 });
   });
 
-  it('a network error rejects with the original error', async () => {
+  it('a fetch rejection → NetworkError that keeps the original in cause', async () => {
     const boom = new TypeError('Failed to fetch');
     const client = new HttpClient({ fetch: (() => Promise.reject(boom)) as typeof fetch });
-    await expect(client.post('/api/x', {}, { timeoutMs: 1000 })).rejects.toBe(boom);
+    const e = await client.post('/api/x', {}, { timeoutMs: 1000 }).catch((err: unknown) => err);
+    expect(e).toBeInstanceOf(NetworkError);
+    expect((e as NetworkError).cause).toBe(boom);
+  });
+
+  it('an AbortError from fetch is still an AbortedError, not a NetworkError', async () => {
+    const abort = new DOMException('The operation was aborted.', 'AbortError');
+    const client = new HttpClient({ fetch: (() => Promise.reject(abort)) as typeof fetch });
+    const e = await client.post('/api/x', {}, { timeoutMs: 1000 }).catch((err: unknown) => err);
+    expect(e).toBeInstanceOf(AbortedError);
+    expect(e).not.toBeInstanceOf(NetworkError);
   });
 });
 
