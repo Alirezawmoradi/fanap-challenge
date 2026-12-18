@@ -1,85 +1,53 @@
-import { useState } from 'react';
-import type { Message } from '../../../types/api';
-import api from '../../../services/api';
+import Panel from '../../ui/Panel';
+import { fa } from '../../../constants/fa';
+import type { DraftState } from '../../../hooks/useDraft';
+import { toPersianDigits } from '../../../utils/digits';
+import type { Attention, AttentionRowEntry } from '../../../utils/sortAttention';
+import TimeUnknownBlock from '../TimeUnknownBlock';
+import AttentionRow from './AttentionRow';
+import styles from './AttentionList.module.css';
 
 interface Props {
-  ids: string[];
-  messages: Message[];
+  attention: Attention;
+  slaMinutes: number;
+  selectedRow: number | null;
+  drafts: Record<number, DraftState>;
+  onSelect: (entry: AttentionRowEntry) => void;
+  onDraft: (entry: AttentionRowEntry) => void;
 }
 
-function minutesLeft(receivedAt: string): number {
-  const elapsed = (Date.now() - Date.parse(receivedAt)) / 60000;
-  return Math.round(120 - elapsed);
-}
-
-function describe(minutes: number): string {
-  const abs = Math.abs(minutes);
-  const h = Math.floor(abs / 60);
-  const m = abs % 60;
-  const t = h > 0 ? `${h}h ${m}m` : `${m}m`;
-  return minutes > 0 ? `${t} left` : `overdue by ${t}`;
-}
-
-export default function AttentionList({ ids, messages }: Props) {
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const [busy, setBusy] = useState<string | null>(null);
-  const byId = new Map(messages.map((m) => [m.message_id, m]));
-
-  async function onDraft(m: Message) {
-    setBusy(m.message_id);
-    try {
-      const d = await api.draft({
-        message_id: m.message_id,
-        customer_id: m.customer_id,
-        subject: m.subject,
-        body: m.body,
-      });
-      setDrafts((prev) => ({ ...prev, [m.message_id]: d.draft }));
-    } finally {
-      setBusy(null);
-    }
-  }
-
+/** The queue (spec 07, decisions 6-11, 15): most overdue first, then closest to breach. */
+export default function AttentionList({ attention, slaMinutes, selectedRow, drafts, onSelect, onDraft }: Props) {
   return (
-    <section className="card">
-      <h2>Needs attention ({ids.length})</h2>
-      {ids.length === 0 ? (
-        <p className="muted">Nothing needs attention.</p>
+    <Panel className={styles.panel} aria-labelledby="queue-title">
+      <div className={styles.head}>
+        <h2 id="queue-title">
+          {fa.queue.title} <span className={styles.chip}>{toPersianDigits(attention.rows.length)}</span>
+        </h2>
+        <small>{fa.queue.order}</small>
+      </div>
+      <TimeUnknownBlock entries={attention.timeUnknown} />
+      {attention.rows.length === 0 ? (
+        <div className={styles.empty}>
+          <span className={styles.emptyRing} aria-hidden="true" />
+          <b>{fa.queue.emptyTitle}</b>
+          <p>{fa.queue.empty}</p>
+        </div>
       ) : (
-        <ul className="attention-list">
-          {ids.map((id) => {
-            const m = byId.get(id);
-            if (!m) return null;
-            const left = minutesLeft(m.received_at);
-            return (
-              <li
-                key={id}
-                data-testid="attention-row"
-                data-message-id={id}
-                data-business-minutes-left={left}
-              >
-                <code>{id}</code> <span dir="auto">{m.subject}</span>
-                <div className="attention-meta">
-                  Received {new Date(m.received_at).toLocaleString()} - {describe(left)}
-                </div>
-                <button
-                  type="button"
-                  data-testid="draft-button"
-                  disabled={busy === id}
-                  onClick={() => onDraft(m)}
-                >
-                  {busy === id ? 'Drafting...' : 'Draft reply'}
-                </button>
-                {drafts[id] !== undefined && (
-                  <div className="draft-box" dir="auto" data-testid="draft-text">
-                    {drafts[id]}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        <div>
+          {attention.rows.map((entry) => (
+            <AttentionRow
+              key={entry.row}
+              entry={entry}
+              slaMinutes={slaMinutes}
+              selected={entry.row === selectedRow}
+              draft={drafts[entry.row]}
+              onSelect={() => onSelect(entry)}
+              onDraft={() => onDraft(entry)}
+            />
+          ))}
+        </div>
       )}
-    </section>
+    </Panel>
   );
 }

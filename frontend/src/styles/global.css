@@ -1,10 +1,13 @@
-/* Page-wide base. Logical properties only (RTL page, LTR customer text inside it).
-   The classes below the base are the starter components' and go away as each component gets
-   its own CSS Module (spec 07, step 9). */
+/* Page-wide base. Logical properties only (RTL page, LTR customer text inside it). Components
+   have their own CSS Modules (spec 07, architecture). */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
 }
 
 body {
@@ -14,6 +17,7 @@ body {
   line-height: var(--line-height-body);
   background: var(--color-bg);
   color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -23,13 +27,32 @@ h3 {
   font-weight: var(--font-weight-bold);
 }
 
-/* Visible keyboard focus everywhere (spec 07, decision 28g). */
+button {
+  font: inherit;
+}
+
+/* Visible keyboard focus everywhere (spec 07, decision 28g); the navy bar overrides the colour. */
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
 
-/* No decorative motion; the spinner is the only animation and stops here too. */
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+bdi {
+  unicode-bidi: isolate;
+}
+
+mark {
+  background: var(--color-mark);
+  color: inherit;
+  padding-inline: 3px;
+  border-radius: 3px;
+}
+
+/* The ring fill and the spinner are the only motion; both stop here too (28f). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -40,33 +63,3 @@ h3 {
     scroll-behavior: auto !important;
   }
 }
-
-/* --- starter component classes (until step 9) --- */
-.container { max-width: var(--content-max-width); margin-inline: auto; padding: var(--space-5) var(--space-4); }
-.muted { color: var(--color-text-muted); }
-.error { color: var(--color-overdue); }
-.card { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); margin-block: var(--space-4); }
-.upload { display: flex; gap: var(--space-4); align-items: flex-end; flex-wrap: wrap; }
-.upload label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--font-size-sm); }
-button { font: inherit; background: var(--color-action); color: var(--color-on-action); border: 0; border-radius: var(--radius-sm); padding: var(--space-2) var(--space-4); cursor: pointer; }
-button:disabled { opacity: .5; cursor: default; }
-.tiles { display: flex; gap: var(--space-4); }
-.tiles .tile { flex: 1; }
-.tile-label { font-size: var(--font-size-sm); color: var(--color-text-muted); }
-.tile-value { font-size: var(--font-size-display); font-weight: var(--font-weight-bold); }
-.tile.urgent .tile-value { color: var(--color-overdue); }
-.breakdown { list-style: none; margin: 0; padding: 0; }
-.breakdown li { display: grid; grid-template-columns: 140px 1fr 60px 60px; gap: var(--space-3); align-items: center; padding-block: var(--space-1); }
-.bar { background: var(--color-divider); height: 10px; border-radius: var(--radius-pill); overflow: hidden; }
-.bar-fill { display: block; height: 100%; background: var(--color-accent); }
-.cat-count, .cat-pct { text-align: end; font-variant-numeric: tabular-nums; }
-.urgent-list { padding-inline-start: 18px; }
-.table-wrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: var(--font-size-sm); }
-th, td { text-align: start; padding: var(--space-2); border-block-end: var(--border-width) solid var(--color-divider); vertical-align: top; }
-.body-cell { max-width: 360px; }
-.order-ref { background: var(--color-mark); padding-inline: 2px; }
-.attention-list { list-style: none; margin: 0; padding: 0; }
-.attention-list li { padding-block: var(--space-2); border-block-end: var(--border-width) solid var(--color-divider); }
-.attention-meta { font-size: var(--font-size-sm); color: var(--color-text-muted); margin-block: 2px 6px; }
-.draft-box { margin-block-start: 6px; padding: var(--space-2); background: var(--color-bg); border-radius: var(--radius-sm); white-space: pre-wrap; }

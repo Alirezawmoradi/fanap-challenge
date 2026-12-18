@@ -1,0 +1,15 @@
+.panel { margin-block-start: var(--space-7); overflow: hidden; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.head h2 { margin: 0; font-size: var(--font-size-lg); color: var(--color-brand); }
+/* The only horizontal scroll on the page (28k). */
+.scroll { overflow-x: auto; }
+.table { inline-size: 100%; border-collapse: collapse; font-size: var(--font-size-sm); min-inline-size: 760px; }
+.table th { text-align: start; font-weight: var(--font-weight-medium); color: var(--color-text-muted); padding: var(--space-2) var(--space-4); background: var(--color-bg); white-space: nowrap; }
+.table td { padding: var(--space-2) var(--space-4); border-block-start: var(--border-width) solid var(--color-border); vertical-align: top; }
+.num, .nowrap { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.muted { color: var(--color-text-muted); }
+.subject { max-inline-size: 14rem; overflow-wrap: anywhere; }
+.text { max-inline-size: 26rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-text-secondary); }
+/* Severity dot: navy for جدی, grey for عادی, never maroon (maroon means only overdue), always with the word. */
+.dot { display: inline-block; inline-size: 8px; block-size: 8px; border-radius: 50%; margin-inline-end: var(--space-2); background: var(--color-text-muted); }
+.high { background: var(--color-brand); }

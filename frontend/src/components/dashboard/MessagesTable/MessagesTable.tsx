@@ -1,44 +1,74 @@
+import Panel from '../../ui/Panel';
+import { fa } from '../../../constants/fa';
 import type { Message } from '../../../types/api';
-import { formatCategory, formatDate } from '../../../utils/format';
+import { cx } from '../../../utils/cx';
+import { formatTehranDateTime } from '../../../utils/date';
+import { toPersianDigits } from '../../../utils/digits';
+import { categoryLabel, channelLabel, sourceLabel } from '../../../utils/labels';
+import OrderText from '../OrderText';
+import styles from './MessagesTable.module.css';
 
 const MAX_ROWS = 200;
 
-function highlightOrders(text: string): string {
-  return text.replace(/BZ-[0-9]+/g, (id) => `<mark class="order-ref">${id}</mark>`);
-}
-
-export default function MessagesTable({ messages }: { messages: Message[] }) {
+/** Every row of the export (decision 25). Customer text is React text only (audit 14). */
+export default function MessagesTable({ messages }: { messages: readonly Message[] }) {
   const rows = messages.slice(0, MAX_ROWS);
+  const c = fa.table.columns;
   return (
-    <section className="card">
-      <h2>Messages</h2>
-      {messages.length > MAX_ROWS && (
-        <p className="muted">Showing first {MAX_ROWS} of {messages.length.toLocaleString()}.</p>
-      )}
-      <div className="table-wrap">
-        <table>
+    <Panel className={styles.panel} aria-labelledby="table-title">
+      <div className={styles.head}>
+        <h2 id="table-title">{fa.table.title}</h2>
+        {messages.length > MAX_ROWS && (
+          <span>{fa.table.showing(toPersianDigits(MAX_ROWS), toPersianDigits(messages.length))}</span>
+        )}
+      </div>
+      <div className={styles.scroll}>
+        <table className={styles.table}>
           <thead>
             <tr>
-              <th>ID</th><th>Category</th><th>Urgent</th><th>Order</th>
-              <th>Channel</th><th>Received</th><th>Subject</th><th>Body</th>
+              <th>{c.id}</th>
+              <th>{c.received}</th>
+              <th>{c.channel}</th>
+              <th>{c.category}</th>
+              <th>{c.severity}</th>
+              <th>{c.subject}</th>
+              <th>{c.body}</th>
             </tr>
           </thead>
           <tbody>
-            {rows.map((m) => (
-              <tr key={m.message_id}>
-                <td>{m.message_id}</td>
-                <td>{formatCategory(m.category)}</td>
-                <td>{m.is_urgent ? 'Yes' : ''}</td>
-                <td>{m.order_ref ?? '-'}</td>
-                <td>{m.channel}</td>
-                <td>{formatDate(m.received_at)}</td>
-                <td dir="auto">{m.subject}</td>
-                <td dir="auto" className="body-cell" dangerouslySetInnerHTML={{ __html: highlightOrders(m.body) }} />
+            {rows.map((m, i) => (
+              // By position: an export can repeat a message_id (duplicate_message_id warning).
+              <tr key={i}>
+                <td>
+                  <bdi>{m.message_id}</bdi>
+                </td>
+                <td className={styles.num}>{formatTehranDateTime(m.received_at)}</td>
+                <td>{channelLabel(m.channel)}</td>
+                <td title={m.category_source}>
+                  {categoryLabel(m.category)} <span className={styles.muted}>· {sourceLabel(m.category_source)}</span>
+                </td>
+                <td className={styles.nowrap}>
+                  <i className={cx(styles.dot, m.high_severity && styles.high)} aria-hidden="true" />
+                  {m.high_severity ? fa.table.severity.high : fa.table.severity.normal}
+                </td>
+                <td dir="auto" className={styles.subject}>
+                  {m.subject}
+                </td>
+                {m.duplicate_of ? (
+                  <td className={styles.muted}>
+                    {fa.table.duplicateOf}
+                    <bdi>{m.duplicate_of}</bdi>
+                  </td>
+                ) : (
+                  <td dir="auto" className={styles.text}>
+                    <OrderText text={m.body} />
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-    </section>
+    </Panel>
   );
 }

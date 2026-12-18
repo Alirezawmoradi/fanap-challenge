@@ -1,0 +1,5 @@
+.strip { display: flex; flex-direction: column; gap: var(--space-2); inline-size: min(30rem, 100%); justify-self: center; }
+.line { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--font-size-xs); color: var(--color-on-brand-muted); }
+.line b { color: var(--color-on-brand); font-weight: var(--font-weight-medium); }
+.num { font-variant-numeric: tabular-nums; }
+.rule { font-size: var(--font-size-xs); color: var(--color-on-brand-muted); }

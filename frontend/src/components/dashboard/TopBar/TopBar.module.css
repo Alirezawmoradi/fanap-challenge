@@ -1,0 +1,27 @@
+.bar { background: var(--color-brand); color: var(--color-on-brand); }
+.bar :focus-visible { outline: var(--focus-ring-on-brand); }
+.inner {
+  max-inline-size: var(--content-max-width);
+  margin-inline: auto;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-6);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-5);
+  align-items: center;
+}
+.brand { display: flex; align-items: center; gap: var(--space-3); }
+/* The brand dot is cyan: maroon means only overdue (28d). */
+.disc { inline-size: 34px; block-size: 34px; border-radius: 50%; background: var(--color-bg); display: grid; place-items: center; }
+.disc i { inline-size: 14px; block-size: 14px; border-radius: 50%; background: var(--color-accent); display: block; }
+.name { display: block; font-size: 1.2rem; line-height: 1.2; }
+.tagline { display: block; font-size: var(--font-size-xs); color: var(--color-on-brand-muted); white-space: nowrap; }
+@media (max-width: 1100px) {
+  .inner { grid-template-columns: auto 1fr; }
+  .inner > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; inline-size: 100%; }
+  .inner > :nth-child(3) { justify-self: end; }
+}
+@media (max-width: 640px) {
+  .inner { padding-inline: var(--space-4); grid-template-columns: 1fr; }
+  .inner > :nth-child(3) { justify-self: stretch; justify-content: flex-start; }
+}
