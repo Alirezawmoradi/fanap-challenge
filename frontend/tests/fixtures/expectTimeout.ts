@@ -1,12 +1,12 @@
-// Shared by the service tests: a service call is still pending at timeoutMs - 1 and rejects
+// Shared by the services test: an endpoint call is still pending at timeoutMs - 1 and rejects
 // with TimeoutError at timeoutMs (spec 07, decision 27).
-import { HttpClient, TimeoutError } from '../../src/services/http';
+import { Api, TimeoutError } from '../../src/services/api';
 import { hangingFetch } from './fakeFetch';
 
 /** Pending at timeoutMs - 1, TimeoutError at timeoutMs. */
-export async function expectTimeout(start: (client: HttpClient) => Promise<unknown>, timeoutMs: number) {
+export async function expectTimeout(start: (api: Api) => Promise<unknown>, timeoutMs: number) {
   vi.useFakeTimers();
-  const result = start(new HttpClient({ fetch: hangingFetch().fetch })).then(
+  const result = start(new Api('/api', hangingFetch().fetch)).then(
     () => 'resolved',
     (e: unknown) => e,
   );
