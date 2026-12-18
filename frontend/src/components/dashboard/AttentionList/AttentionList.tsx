@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Message } from '../../../types/api';
-import { draftService } from '../../../services/draftService';
+import api from '../../../services/api';
 
 interface Props {
   ids: string[];
@@ -28,7 +28,7 @@ export default function AttentionList({ ids, messages }: Props) {
   async function onDraft(m: Message) {
     setBusy(m.message_id);
     try {
-      const d = await draftService.request({
+      const d = await api.draft({
         message_id: m.message_id,
         customer_id: m.customer_id,
         subject: m.subject,
