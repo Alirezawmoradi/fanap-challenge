@@ -48,7 +48,7 @@ h3 {
 .card { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); margin-block: var(--space-4); }
 .upload { display: flex; gap: var(--space-4); align-items: flex-end; flex-wrap: wrap; }
 .upload label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--font-size-sm); }
-button { font: inherit; background: var(--color-accent); color: var(--color-on-accent); border: 0; border-radius: var(--radius-sm); padding: var(--space-2) var(--space-4); cursor: pointer; }
+button { font: inherit; background: var(--color-action); color: var(--color-on-action); border: 0; border-radius: var(--radius-sm); padding: var(--space-2) var(--space-4); cursor: pointer; }
 button:disabled { opacity: .5; cursor: default; }
 .tiles { display: flex; gap: var(--space-4); }
 .tiles .tile { flex: 1; }

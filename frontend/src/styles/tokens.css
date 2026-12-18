@@ -1,20 +1,62 @@
-/* Design tokens (spec 07, section F4). Colour carries meaning only: overdue, near breach,
-   neutral. Contrast of every text pair was checked against WCAG AA (>= 4.5:1, measured 6.0-14.8);
-   the focus ring is 5.2:1 against the surface (non-text needs 3:1). */
+/* Design tokens (spec 07, F4 [v3]): the Fanap Campus visual language. Colour carries meaning only:
+   maroon = overdue, amber = near breach, navy/slate = everything else; cyan is the accent, never text
+   and never a button fill. WCAG contrast of every pair below was computed from these values
+   (text >= 4.5:1, focus ring and state graphics >= 3:1); tests/styles/tokens.test.ts recomputes
+   each line, so a changed value with a stale line fails.
+   --color-text on --color-bg: 15.99 (text)
+   --color-text on --color-surface: 17.44 (text)
+   --color-text on --color-surface-selected: 16.64 (text)
+   --color-text on --color-mark: 14.63 (text)
+   --color-text-secondary on --color-bg: 9.33 (text)
+   --color-text-secondary on --color-surface: 10.18 (text)
+   --color-text-muted on --color-bg: 5.75 (text)
+   --color-text-muted on --color-surface: 6.27 (text)
+   --color-text-muted on --color-surface-selected: 5.98 (text)
+   --color-brand on --color-bg: 12.82 (text)
+   --color-brand on --color-surface: 13.98 (text)
+   --color-on-brand on --color-brand: 14.22 (text)
+   --color-on-brand-muted on --color-brand: 8.47 (text)
+   --color-on-action on --color-action: 14.22 (text)
+   --color-accent-ink on --color-bg: 5.05 (text)
+   --color-accent-ink on --color-surface: 5.51 (text)
+   --color-overdue on --color-surface: 8.70 (text)
+   --color-overdue on --color-surface-selected: 8.30 (text)
+   --color-overdue on --color-overdue-tint: 7.24 (text)
+   --color-on-overdue on --color-overdue: 8.85 (text)
+   --color-near on --color-surface: 6.06 (text)
+   --color-near on --color-surface-selected: 5.78 (text)
+   --color-near on --color-near-tint: 5.46 (text)
+   --color-on-near on --color-near: 6.17 (text)
+   --color-success on --color-surface: 5.26 (text)
+   --color-badge-text on --color-badge-bg: 12.14 (text)
+   --color-focus on --color-bg: 5.05 (graphic)
+   --color-focus on --color-surface: 5.51 (graphic)
+   --color-focus on --color-surface-selected: 5.26 (graphic)
+   --color-focus-on-brand on --color-brand: 4.53 (graphic)
+   --color-overdue on --color-overdue-track: 6.36 (graphic)
+   --color-near-fill on --color-bg: 3.10 (graphic)
+   --color-near-fill on --color-surface: 3.38 (graphic)
+   --color-near-fill on --color-surface-selected: 3.23 (graphic)
+   --color-near-fill on --color-near-track: 3.03 (graphic)
+   --color-within on --color-bg: 4.06 (graphic)
+   --color-within on --color-surface: 4.43 (graphic)
+   --color-within on --color-surface-selected: 4.22 (graphic)
+   --color-within on --color-within-track: 3.68 (graphic)
+   The amber ring's track is #FAF0D9, not the mockup's #F6E6C3 (2.79:1 against the fill). */
 :root {
   /* Type */
   --font-family: 'Vazirmatn', Tahoma, 'Segoe UI', system-ui, sans-serif;
   --font-size-xs: 0.75rem;   /* 12px: codes, fine print */
   --font-size-sm: 0.875rem;  /* 14px: meta, table */
   --font-size-md: 1rem;      /* 16px: body */
-  --font-size-lg: 1.25rem;   /* 20px: section titles */
-  --font-size-xl: 1.5rem;    /* 24px: page title */
-  --font-size-display: 2.5rem; /* 40px: urgent-count */
+  --font-size-lg: 1.125rem;  /* 18px: panel titles */
+  --font-size-xl: 1.625rem;  /* 26px: headline */
+  --font-size-display: 3.25rem; /* 52px: urgent-count in the donut */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 700;
-  --line-height-tight: 1.3;
-  --line-height-body: 1.7;   /* Persian script needs more room than Latin */
+  --line-height-tight: 1.4;
+  --line-height-body: 1.75;  /* Persian script needs more room than Latin */
 
   /* Spacing (4px scale) */
   --space-1: 0.25rem;
@@ -25,37 +67,61 @@
   --space-6: 2rem;
   --space-7: 3rem;
 
-  /* Shape */
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  /* Shape: 14px panels, pills for controls, square table rows (28e) */
+  --radius-sm: 8px;
+  --radius-md: 14px;
   --radius-pill: 999px;
   --border-width: 1px;
-  --content-max-width: 72rem;
+  --content-max-width: 87.5rem; /* 1400px */
+  --tap-target-min: 44px;       /* 28k */
+  --shadow-raised: 0 22px 44px -28px rgba(0, 45, 75, 0.35);
 
-  /* Neutral surfaces and text */
-  --color-bg: #f6f7f9;
-  --color-surface: #ffffff;
-  --color-border: #d9dee4;
-  --color-divider: #eceef2;
-  --color-text: #1f2933;
-  --color-text-muted: #52606d;
+  /* Surfaces and text */
+  --color-bg: #FCF3D6;          /* cream canvas */
+  --color-bg-strong: #F6E9C2;   /* tracks, table head */
+  --color-surface: #FFFDF7;     /* panels */
+  --color-surface-selected: #FFF7E6;
+  --color-border: #ECE2C6;
+  --color-border-strong: #DCCFAA;
+  --color-divider: #ECE2C6;
+  --color-text: #111827;
+  --color-text-secondary: #334155;
+  --color-text-muted: #56606E;
 
-  /* Action (buttons, links, focus) */
-  --color-accent: #1e4fa8;
-  --color-accent-hover: #183f86;
-  --color-on-accent: #ffffff;
-  --color-focus: #2563eb;
+  /* Brand (navy top bar, headings) and actions (primary buttons are navy) */
+  --color-brand: #002D4B;
+  --color-brand-raised: #0B3D60;
+  --color-on-brand: #FFFFFF;
+  --color-on-brand-muted: #B9CAD8;
+  --color-action: #002D4B;
+  --color-action-hover: #0B3D60;
+  --color-on-action: #FFFFFF;
+
+  /* Accent and focus: cyan-ink on cream and panels, plain cyan only on the navy bar */
+  --color-accent: #009EC4;
+  --color-accent-ink: #00718D;
+  --color-focus: #00718D;
+  --color-focus-on-brand: #009EC4;
   --focus-ring: 3px solid var(--color-focus);
+  --focus-ring-on-brand: 3px solid var(--color-focus-on-brand);
   --focus-offset: 2px;
 
   /* Meaning */
-  --color-overdue: #b42318;
-  --color-overdue-tint: #fef3f2;
-  --color-near: #8a4b00;
-  --color-near-tint: #fffaeb;
-  --color-badge-text: #475467;   /* model signals: muted, not alarming */
-  --color-badge-bg: #f2f4f7;
-  --color-mark: #fff3c4;         /* order-ID highlight */
+  --color-overdue: #9A0000;       /* maroon: overdue only */
+  --color-overdue-tint: #F9E4DF;
+  --color-overdue-track: #F3D4CD;
+  --color-on-overdue: #FFFFFF;
+  --color-near: #8F5300;          /* amber text: near breach only */
+  --color-near-fill: #BD7D12;     /* amber ring and donut segment */
+  --color-near-tint: #FDF0D3;
+  --color-near-track: #FAF0D9;
+  --color-on-near: #FFFFFF;
+  --color-within: #5B7A95;        /* slate: within-deadline ring and segment */
+  --color-within-track: #E3E9EF;
+  --color-success: #1F7A45;       /* only «کپی شد» */
+  --color-badge-text: #002D4B;    /* model signals: muted, not alarming */
+  --color-badge-bg: #E7EEF4;
+  --color-mark: #FFE8A3;          /* order-ID highlight */
 
   /* Near-breach threshold in business minutes. CSS can't compare numbers, so the code uses
      NEAR_BREACH_MINUTES in constants/, and a test checks the two agree (spec 07, decision 28d). */
