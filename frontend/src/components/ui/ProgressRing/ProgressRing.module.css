@@ -1,0 +1,28 @@
+.ring { position: relative; display: inline-block; flex: none; }
+/* Start at the top and run counter-clockwise, the reading direction of an RTL page. */
+.svg { display: block; transform: rotate(-90deg) scaleY(-1); }
+.centre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.track { stroke: var(--color-bg-strong); }
+.arc { stroke: var(--color-text-muted); }
+.overdue .track { stroke: var(--color-overdue-track); }
+.overdue .arc { stroke: var(--color-overdue); }
+.overdue .centre { color: var(--color-overdue); }
+.near .track { stroke: var(--color-near-track); }
+.near .arc { stroke: var(--color-near-fill); }
+.near .centre { color: var(--color-near); }
+.within .track { stroke: var(--color-within-track); }
+.within .arc { stroke: var(--color-within); }
+.within .centre { color: var(--color-brand); }
+/* The only motion besides the spinner: a one-time fill when the ring first appears (28f). */
+@media (prefers-reduced-motion: no-preference) {
+  .arc { animation: fill 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes fill { from { stroke-dasharray: 0 999; } }

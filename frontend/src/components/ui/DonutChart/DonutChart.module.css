@@ -1,0 +1,11 @@
+.donut { position: relative; flex: none; }
+.svg { display: block; transform: rotate(-90deg) scaleY(-1); }
+.centre { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.track { stroke: var(--color-bg-strong); }
+.overdue { stroke: var(--color-overdue); }
+.near { stroke: var(--color-near-fill); }
+.within { stroke: var(--color-within); }
+@media (prefers-reduced-motion: no-preference) {
+  .arc { animation: fill 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes fill { from { stroke-dasharray: 0 999; } }
