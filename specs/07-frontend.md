@@ -93,14 +93,33 @@ Each one is confirmed with a failing test first.
 28b. **Each `draft-button` has an accessible name that includes the message id**, e.g. `aria-label` «نوشتن پیش‌نویس پاسخ برای پیام M1a2b3c4d» (the template lives in `constants/fa.ts`).
 28c. **The countdown is not a live region:** no `aria-live`, `role="timer"`, `role="status"` or `role="alert"` on the countdown, the attention rows or the list (57 rows would be announced every minute).
 
+### F3. Services design *[spec change, 2026-12-18]*
+27a. **One `HttpClient` class** in `services/http.ts`, exported as a single instance: `export const httpClient = new HttpClient()`. Its constructor takes `baseUrl` and a `fetch` implementation (defaults: `''` and the global `fetch`), so tests inject a fake fetch instead of mocking the global. It owns everything shared:
+   - a per-request timeout through an `AbortController`, whose timer is **always cleared in `finally`**;
+   - an optional external `signal` (a new upload, unmount) combined with the timeout: whichever fires first aborts the request;
+   - `!res.ok` → a typed `ApiError` with `status` and the backend's `detail` (FastAPI `{"detail": ...}`, else the response text);
+   - invalid JSON in a 2xx reply → `ApiError`;
+   - a distinct `TimeoutError` for the timeout, and an external abort reported as an abort, never as a timeout;
+   - no `try/catch` that only rethrows.
+27b. **Each service is a small object that uses `httpClient`**, a few lines each, with its own timeout from decision 27: `analyzeService.analyze(file, now, signal)`, `attentionService.times(now, items, signal)`, `draftService.request(message, signal)`. There is no class that holds every endpoint. The code is written fresh, not copied from anywhere.
+27c. **Tests:** `HttpClient` gets an injected fake fetch (timeout with fake timers, timer cleared on success and on error, external abort, combined signal, `ApiError` status and detail, invalid JSON). The service tests use an `HttpClient` built with a fake fetch and check URL, method, body and timeout. Hook and component tests replace the service objects' methods (`vi.spyOn`) and never touch `fetch`.
+
+### F4. Visual design *[spec change, 2026-12-18]*
+A calm working dashboard that Sara uses all day, not a landing page.
+28d. **Colour carries meaning only.** Red for overdue (minutes `<= 0`), amber for near breach (`0 <` minutes `<= 30`), neutral for everything else. The threshold is a token: `--near-breach-minutes: 30` in `tokens.css`, mirrored by `NEAR_BREACH_MINUTES = 30` in `constants/`, which the code uses (CSS can't compare numbers), with a test that the two agree. Badges for model signals (`severity_disagreement`, `category_source`, `llm_fallback`) are muted (neutral or soft tint), not alarming.
+28e. **The numbers that matter are read at a glance:** `urgent-count` large at the top, next to the attention and unique totals; each row's countdown prominent, at the same inline-start position in every row, with tabular figures (`font-variant-numeric: tabular-nums`) so the digits line up.
+28f. **Type and spacing:** Vazirmatn (decision 23), a type scale and a spacing scale as tokens (`--font-size-*`, `--space-*`), plus colour, radius and focus-ring tokens. No gradients and no decorative animation; the only motion is the spinner, and it stops under `prefers-reduced-motion: reduce`.
+28g. **Accessibility of the look:** visible keyboard focus on every interactive element (`:focus-visible` ring token); text and badge colours meet WCAG AA contrast (4.5:1 for text), checked with the token values; **state is never shown by colour alone**: the countdown text says overdue (decision 9), and the near-breach state also has a text marker («نزدیک مهلت»).
+28h. **Checked by eye:** you review the look in the browser after the components step; I tell you when it's ready. Unit tests cover only the checkable parts: the state class/marker per threshold (30 → near, 31 → neutral, 0 → overdue), the token/constant agreement, and the reduced-motion rule present in the CSS.
+
 ### G. Quota
-28. **0 LLM requests in this spec** *(Q26)*. Frontend tests mock `fetch` (fixtures, no backend, no LLM); the backend endpoint tests run with the LLM unset (`conftest.py`). The real-browser check uses the `llm_not_configured` path, which costs nothing. **At the very end I ask you before one real draft click.**
+28. **0 LLM requests in this spec** *(Q26)*. Frontend tests use fixtures (an injected fake fetch for services, replaced service methods for hooks and components; no backend, no LLM); the backend endpoint tests run with the LLM unset (`conftest.py`). The real-browser check uses the `llm_not_configured` path, which costs nothing. **At the very end I ask you before one real draft click.**
 
 ## Architecture
 ```
 src/
   main.tsx, App.tsx          (layout and wiring only)
-  services/  http.ts (shared fetch: errors, timeout, abort), analyzeService.ts, attentionService.ts, draftService.ts
+  services/  http.ts (HttpClient class + httpClient instance: errors, timeout, abort), analyzeService.ts, attentionService.ts, draftService.ts (small objects using httpClient)
   hooks/     useAnalysis.ts, useLiveAttention.ts, useDraft.ts, useClipboard.ts
   components/ui/         generic, reusable: Button, Badge, Card, Banner, Collapsible, StatTile, Spinner
   components/dashboard/  UploadForm, SummaryTiles, CategoryBreakdown, AttentionList (+ AttentionRow, Countdown),
@@ -128,13 +147,13 @@ Rules:
 2. **Pure move/refactor, no behaviour change**: files move into the structure above (`format.ts` → `utils/format.ts`, `styles.css` → `styles/global.css`, components → `components/dashboard/<Name>/`, tests → `tests/`); `tsconfig.json` and the vitest config include `tests/`. The existing 5 tests (2 files) are green before and after (command and output shown).
 3. Backend: `attention_candidates` + `POST /api/attention-times`: red tests, then code.
 4. Fonts + tokens + page RTL (`index.html`) + NOTES.md font line.
-5. `utils` (red → green), 6. `services`, 7. `hooks`, 8. `components/ui`, 9. dashboard components, including the XSS fix and audit 15–17 (red → green each, test and implementation commits separate).
+5. `utils` (red → green), 6. `services`, 7. `hooks`, 8. `components/ui`, 9. dashboard components, including the XSS fix and audit 15–17 (red → green each, test and implementation commits separate). After step 9 I tell you the look is ready for your review in the browser (decision 28h).
 10. Real-browser check (`docker compose up --build`, both exports, frozen-clock check of `urgent-count` vs rows, draft via `llm_not_configured`), then your XSS screenshot and NOTES.md.
 
 ## Tests (traced to the decisions)
 - **Backend** (pytest): candidate selection (originals only, high only, answered ones included, `first_answered_at` = the group's earliest, including an answer on a resend); endpoint results for not overdue, exactly 0, overdue, unknown time, answered before `now`, answered after `now`, a Thursday/holiday `now` (it reuses `sla`); all the 422 cases in decision 1; 5,000 items OK and 5,001 rejected; rows with a duplicate `message_id` kept apart by `row`; the no-classifier import test and the raising-LLM test; the real-export consistency test.
 - **utils**: Persian digits (including negatives); duration text for 0, 1, 59, 60, 61, 120, -1, -60, -2370; Jalali/Tehran date; order ID segments (Latin, Persian and Arabic-Indic digits, `XBZ-1` not highlighted, HTML payload kept as text); sort order with ties.
-- **services**: the analyze query includes `now`; timeout → typed error; abort; non-200 → error carrying `detail`; the draft body has exactly the four fields.
+- **services**: `HttpClient` with an injected fake fetch (decision 27c); the analyze query includes `now`; each service uses its own timeout; the draft body has exactly the four fields.
 - **hooks** (fake timers + mocked `Date.now()`): first paint at the browser's now (addition A, every render recorded); one refresh right after the upload, then every 60 s, plus on `visibilitychange`; a failure keeps the values and sets the stale state; stale replies discarded; a new upload aborts and resets; `useDraft` never fetches without a click, handles blocked/error/retry rules; `useClipboard` success and fallback.
 - **components**: every QA `data-testid` present on the right element (`upload-input`, `analyze-button`, `urgent-count`, `attention-row` + both attributes, `draft-button` inside a row, `draft-text` is a `<textarea>`, `draft-approve`, `draft-warning`); `urgent-count` = rows with minutes `<= 0`, and its `data-count` is the same Latin integer; the roles and names of 28a–28c (alerts present, draft button names contain the message id, no live region on the countdown, rows or list); time-unknown rows outside `attention-row`; all 16 draft codes show their sentence; no textarea when blocked; approve copies the edited text; English text in `dir="auto"`; page `dir="rtl"` (index.html test); the XSS tests; audit 17's missing category and total 0; the source-rule tests.
 - **By eye, not unit tests**: the look (font, spacing, RTL layout with mixed text) in a real browser; the XSS screenshot (yours).
