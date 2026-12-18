@@ -1,0 +1,31 @@
+.form { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; justify-content: flex-end; }
+.choose {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: var(--space-5);
+  border: 1.5px solid var(--color-on-brand-muted);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-brand);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.choose:hover { border-color: var(--color-on-brand); }
+.choose:focus-within { outline: var(--focus-ring-on-brand); outline-offset: var(--focus-offset); }
+/* Visually hidden, still focusable and usable by QA (setInputFiles) and screen readers. */
+.input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; overflow: hidden; }
+.fileName {
+  max-inline-size: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-on-brand-muted);
+  font-size: var(--font-size-sm);
+}
+@media (max-width: 640px) {
+  .choose { min-height: var(--tap-target-min); }
+  .fileName { max-inline-size: 9rem; }
+}

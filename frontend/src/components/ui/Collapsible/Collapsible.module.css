@@ -1,0 +1,3 @@
+.details { color: var(--color-text-secondary); }
+.summary { cursor: pointer; font-weight: var(--font-weight-medium); }
+.body { margin-block-start: var(--space-2); }

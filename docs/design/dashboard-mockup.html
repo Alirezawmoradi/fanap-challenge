@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازارچه · صف پشتیبانی (طرح v3، spec 07)</title>
+<!--
+  Static design mockup v3 for spec 07, step 9. Not app code: layout, hierarchy, states, responsive.
+  Visual language borrowed from Fanap Campus (fanapcampus.ir, read 2026-12-18): cream canvas #FCF3D6,
+  deep navy #002D4B, maroon #9A0000, cyan #009EC4, pill buttons, the circle motif.
+  Counts in the status band follow the real eval export (305 unique, 28 attention, 15 overdue); the split of
+  the 13 others, category counts, texts and ids are samples. Purple .note labels mark QA hooks only.
+
+  Why each choice (one line each):
+  - Circle motif = the SLA ring: Fanap's circles become the 2-hour promise per message, so the decoration carries data.
+  - Maroon = overdue: Fanap's own red is the only alarm colour; amber only for near breach; navy for everything else.
+  - Navy top bar, cream canvas, white work surfaces: three levels, so the eye lands on the queue and the draft.
+  - Master/detail: Sara scans the queue and works one message at a time, like an inbox.
+  - Workday strip: business time pauses at night, Thu/Fri and holidays; it explains a countdown that isn't moving.
+  - Pill buttons only for actions; radius 14px on surfaces, 999px on controls, 0 on table rows (varied, as on the source site).
+  - Responsive: below 1100px the detail pane stacks under the queue; below 640px rows reflow to one column.
+-->
+<style>
+@font-face { font-family: 'Vazirmatn'; font-weight: 400; font-display: swap; src: url('../../frontend/src/assets/fonts/vazirmatn/Vazirmatn-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Vazirmatn'; font-weight: 500; font-display: swap; src: url('../../frontend/src/assets/fonts/vazirmatn/Vazirmatn-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Vazirmatn'; font-weight: 700; font-display: swap; src: url('../../frontend/src/assets/fonts/vazirmatn/Vazirmatn-Bold.woff2') format('woff2'); }
+
+:root {
+  --font: 'Vazirmatn', Tahoma, 'Segoe UI', system-ui, sans-serif;
+  --cream: #fcf3d6;
+  --cream-2: #f6e9c2;
+  --sheet: #fffdf7;
+  --navy: #002d4b;
+  --navy-2: #0b3d60;
+  --ink: #111827;
+  --ink-2: #334155;
+  --ink-3: #56606e;
+  --line: #ece2c6;
+  --line-2: #dccfaa;
+  --maroon: #9a0000;
+  --maroon-wash: #f9e4df;
+  --amber: #8f5300;
+  --amber-fill: #e2a033;
+  --amber-wash: #fdf0d3;
+  --ok: #5b7a95;
+  --cyan: #009ec4;
+  --cyan-ink: #00718d;
+  --mark: #ffe8a3;
+  --r-s: 8px; --r-m: 14px; --r-pill: 999px;
+}
+* { box-sizing: border-box; }
+html { background: var(--cream); }
+body { margin: 0; font-family: var(--font); color: var(--ink); font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+bdi { unicode-bidi: isolate; }
+.num { font-variant-numeric: tabular-nums; }
+.note { font: 11px/1.4 ui-monospace, Menlo, monospace; color: #6b21a8; background: #f6f0ff; border: 1px dashed #c4b5fd; border-radius: 3px; padding: 0 5px; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+/* ───── Top bar (navy) ───── */
+.bar { background: var(--navy); color: #fff; }
+.bar-in { max-width: 1400px; margin-inline: auto; padding: 14px 32px; display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .disc { width: 34px; height: 34px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; }
+.brand .disc i { width: 14px; height: 14px; border-radius: 50%; background: var(--maroon); display: block; }
+.brand b { font-size: 19px; font-weight: 700; display: block; line-height: 1.2; }
+.brand span { white-space: nowrap; font-size: 12px; color: #b9cad8; }
+.day { justify-self: center; width: min(480px, 100%); display: flex; flex-direction: column; gap: 6px; }
+.day .lab { display: flex; justify-content: space-between; font-size: 12px; color: #b9cad8; }
+.day .lab b { color: #fff; font-weight: 500; }
+.day .track { position: relative; height: 8px; border-radius: var(--r-pill); background: rgba(255,255,255,.14); }
+.day .used { position: absolute; inset-block: 0; inset-inline-start: 0; width: 21%; border-radius: var(--r-pill); background: var(--cyan); }
+.day .now { position: absolute; inset-inline-start: calc(21% - 7px); inset-block-start: -3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--navy); }
+.upl { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #d6e2ec; }
+.pill { border-radius: var(--r-pill); border: 1.5px solid transparent; padding: 7px 18px; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; line-height: 1.4; }
+.pill svg { width: 16px; height: 16px; }
+.pill.cream { background: var(--cream); color: var(--navy); }
+.pill.navy { background: var(--navy); color: #fff; }
+.pill.line { background: transparent; color: var(--navy); border-color: var(--navy); }
+.pill.ghost { background: transparent; color: var(--ink-3); padding-inline: 10px; }
+.pill:disabled { opacity: .55; cursor: progress; }
+
+.wrap { max-width: 1400px; margin-inline: auto; padding: 0 32px 72px; }
+
+/* ───── Overview ───── */
+.over { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(260px, 360px); gap: 40px; align-items: center; padding: 34px 0 28px; }
+.donut { position: relative; width: 168px; height: 168px; }
+.donut svg { width: 100%; height: 100%; transform: rotate(-90deg) scaleY(-1); }
+.donut .c { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.donut .c b { display: block; font-size: 52px; line-height: 1; color: var(--maroon); font-weight: 700; }
+.donut .c span { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.headline h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.5; color: var(--navy); font-weight: 700; }
+.headline p { margin: 0; font-size: 16px; color: var(--ink-2); max-width: 36em; }
+.keys { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 16px; }
+.key { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 12px; border-radius: var(--r-pill); background: var(--sheet); border: 1px solid var(--line); font-size: 13px; }
+.key i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.key b { font-weight: 700; }
+.cats { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-m); padding: 16px 20px; }
+.cats h2 { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--navy); display: flex; justify-content: space-between; }
+.cats h2 span { font-weight: 400; color: var(--ink-3); font-size: 12px; }
+.cat { display: grid; grid-template-columns: 6.4em minmax(0, 1fr) 2.4em; gap: 10px; align-items: center; font-size: 13px; line-height: 2; }
+.cat .t { height: 6px; border-radius: var(--r-pill); background: var(--cream-2); display: flex; }
+.cat .t b { border-radius: var(--r-pill); background: var(--navy); }
+.cat .v { text-align: end; color: var(--ink-3); }
+
+/* notices */
+.notes { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; padding: 10px 16px; border-radius: var(--r-m); background: var(--amber-wash); border: 1px solid #f1dba7; font-size: 13px; color: var(--amber); margin-block-end: 22px; }
+.notes b { font-weight: 700; }
+.notes details { color: var(--ink-2); }
+.notes summary { cursor: pointer; font-weight: 500; }
+.notes .live { margin-inline-start: auto; color: var(--ink-3); display: flex; align-items: center; gap: 8px; }
+.notes .live i { width: 8px; height: 8px; border-radius: 50%; background: #2f8f57; display: block; }
+
+/* ───── Work area ───── */
+.work { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.panel { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-m); }
+.qhead { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 12px; border-block-end: 1px solid var(--line); }
+.qhead h2 { margin: 0; font-size: 18px; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+.count { display: inline-grid; place-items: center; min-width: 30px; height: 26px; padding-inline: 8px; border-radius: var(--r-pill); background: var(--navy); color: #fff; font-size: 13px; }
+.qhead small { color: var(--ink-3); font-size: 12px; }
+
+.unknown { display: flex; gap: 12px; align-items: center; margin: 12px 16px 4px; padding: 10px 14px; border-radius: var(--r-s); background: var(--cream); border: 1px dashed var(--line-2); font-size: 13px; color: var(--ink-2); }
+.unknown .q { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed var(--ink-3); display: grid; place-items: center; font-weight: 700; color: var(--ink-3); }
+
+.row { display: grid; grid-template-columns: 52px 7.2rem minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 20px; border-block-end: 1px solid var(--line); position: relative; }
+.row:last-child { border-block-end: 0; }
+.row:hover { background: #fffaf0; }
+.row.sel { background: #fff7e6; }
+.row.sel::before { content: ''; position: absolute; inset-block: 10px; inset-inline-start: 0; width: 4px; border-radius: 0 4px 4px 0; background: var(--navy); }
+.ring { width: 52px; height: 52px; position: relative; }
+.ring svg { width: 52px; height: 52px; transform: rotate(-90deg) scaleY(-1); }
+.ring .ic { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.time b { display: block; font-size: 15px; line-height: 1.4; font-weight: 700; white-space: nowrap; }
+.time span { font-size: 12px; color: var(--ink-3); line-height: 1.3; display: block; }
+.row.od .time b, .row.od .ic { color: var(--maroon); }
+.row.nr .time b, .row.nr .ic { color: var(--amber); }
+.row.ok .time b, .row.ok .ic { color: var(--navy); }
+.msg { min-width: 0; }
+.msg .s { font-weight: 700; font-size: 15px; line-height: 1.55; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.msg .p { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg .m { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-3); margin-block-start: 3px; }
+.msg .m .cat-l { color: var(--navy); font-weight: 500; }
+.msg .m .src { color: var(--ink-3); font-weight: 400; }
+.flag { font-size: 11px; font-weight: 500; color: var(--navy); background: #e7eef4; border-radius: var(--r-pill); padding: 1px 10px; }
+.go { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.go .st { font-size: 12px; color: var(--cyan-ink); font-weight: 500; display: flex; gap: 6px; align-items: center; }
+mark { background: var(--mark); color: inherit; padding-inline: 3px; border-radius: 3px; }
+
+/* ───── Detail pane ───── */
+.detail { position: sticky; top: 16px; overflow: hidden; box-shadow: 0 22px 44px -28px rgba(0,45,75,.35); }
+.dtop { background: var(--navy); color: #fff; padding: 18px 22px 16px; position: relative; overflow: hidden; }
+.dtop::after { content: ''; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,.06); inset-block-start: -70px; inset-inline-end: -50px; }
+.dtop .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--maroon); color: #fff; border-radius: var(--r-pill); padding: 3px 12px; font-size: 13px; font-weight: 700; }
+.dtop h3 { margin: 10px 0 10px; font-size: 21px; line-height: 1.5; position: relative; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 12px; color: #b9cad8; position: relative; }
+.facts b { color: #fff; font-weight: 500; margin-inline-start: 4px; }
+.dclose { position: absolute; inset-block-start: 14px; inset-inline-end: 14px; z-index: 1; background: rgba(255,255,255,.1); color: #fff; border: 0; width: 32px; height: 32px; border-radius: 50%; }
+.dbody { padding: 18px 22px; font-size: 15px; line-height: 2.05; border-block-end: 1px solid var(--line); }
+.draft { padding: 18px 22px 22px; }
+.draft .h { display: flex; justify-content: space-between; align-items: center; margin-block-end: 10px; }
+.draft .h b { font-size: 15px; color: var(--navy); }
+.lang { font-size: 12px; color: var(--ink-3); }
+.draft textarea { width: 100%; min-height: 10rem; font: inherit; font-size: 15px; line-height: 2; padding: 14px 16px; color: var(--ink); background: #fff; border: 1.5px solid var(--line-2); border-radius: var(--r-s); resize: vertical; }
+.draft textarea:focus { border-color: var(--cyan); outline: none; box-shadow: 0 0 0 3px rgba(0,158,196,.18); }
+.draft .f { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-block-start: 12px; flex-wrap: wrap; }
+.safe { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: var(--ink-3); max-width: 25em; line-height: 1.65; }
+.safe svg { flex: none; width: 16px; height: 16px; color: var(--cyan-ink); margin-block-start: 2px; }
+.done { font-size: 13px; font-weight: 500; color: #1f7a45; display: inline-flex; gap: 6px; align-items: center; }
+
+/* ───── States ───── */
+.states { margin-block-start: 40px; }
+.states h2 { font-size: 14px; color: var(--ink-3); font-weight: 500; margin: 0 0 12px; }
+.sgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.warnbox { border-radius: var(--r-m); background: var(--sheet); border: 1px solid #efc9c1; overflow: hidden; }
+.warnbox .wh { background: var(--maroon-wash); color: var(--maroon); font-weight: 700; padding: 10px 16px; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.warnbox .wb { padding: 12px 16px; font-size: 13.5px; }
+.warnbox code { display: block; font: 11px ui-monospace, monospace; color: var(--ink-3); direction: ltr; unicode-bidi: isolate; margin: 4px 0 10px; }
+.empty { text-align: center; padding: 22px 16px; }
+.empty .o { width: 56px; height: 56px; margin: 0 auto 8px; border-radius: 50%; border: 6px solid #d7e6d9; }
+
+/* ───── All messages ───── */
+.all { margin-block-start: 40px; }
+.all .head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; }
+.all h2 { margin: 0; font-size: 18px; color: var(--navy); }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+th { text-align: start; font-weight: 500; color: var(--ink-3); padding: 10px 16px; background: var(--cream); }
+td { padding: 10px 16px; border-block-start: 1px solid var(--line); vertical-align: top; }
+td.x { max-width: 380px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
+.sev { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-inline-end: 6px; }
+.credit { margin-block-start: 40px; font-size: 12px; color: var(--ink-3); text-align: center; }
+
+/* ───── Responsive ───── */
+@media (max-width: 1100px) {
+  .over { grid-template-columns: auto minmax(0, 1fr); }
+  .cats { grid-column: 1 / -1; }
+  .work { grid-template-columns: 1fr; }
+  .detail { position: static; }
+  .bar-in { grid-template-columns: 1fr auto; }
+  .day { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; width: 100%; }
+}
+@media (max-width: 640px) {
+  .bar-in, .wrap { padding-inline: 16px; }
+  .upl .fn { display: none; }
+  .day .lab:last-child { display: none; }
+  .over { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; padding-block: 24px; }
+  .headline p { margin-inline: auto; }
+  .keys { justify-content: center; }
+  .cats { justify-self: stretch; text-align: start; }
+  .row { grid-template-columns: 44px minmax(0, 1fr) auto; padding: 12px 14px; gap: 10px; }
+  .ring, .ring svg { width: 44px; height: 44px; }
+  .time { grid-column: 2; grid-row: 1; }
+  .go { grid-column: 3; grid-row: 1; }
+  .msg { grid-column: 1 / -1; }
+  .go .note, .row .note { display: none; }
+  .sgrid { grid-template-columns: 1fr; }
+  .notes .live { margin-inline-start: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ring .p, .donut .p { animation: fill .9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes fill { from { stroke-dasharray: 0 999; } }
+  .row { transition: background-color .15s; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand">
+      <span class="disc" aria-hidden="true"><i></i></span>
+      <div><b>بازارچه</b><span>صف پشتیبانی</span></div>
+    </div>
+    <div class="day" aria-label="ساعت کاری امروز">
+      <div class="lab"><span><b>شنبه ۲۶ فروردین</b> · ساعت کاری ۹ تا ۱۷</span><span>اکنون <b class="num">۱۰:۴۲</b></span></div>
+      <div class="track"><span class="used"></span><span class="now"></span></div>
+      <div class="lab"><span>مهلت‌ها فقط در ساعت کاری جلو می‌روند</span><span>شب، پنجشنبه، جمعه و تعطیلات حساب نمی‌شود</span></div>
+    </div>
+    <div class="upl">
+      <span class="fn"><bdi>eval_messages.csv</bdi> · <span class="num">۳۳۲</span> ردیف</span>
+      <button class="pill cream"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 11V3M4.5 6.5 8 3l3.5 3.5M3 13h10"/></svg>بارگذاری فایل</button>
+      <span class="note">upload-input</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="over" aria-label="وضعیت امروز">
+    <div class="donut" aria-hidden="true">
+      <!-- circumference 2πr with r=70 → 439.8; split 15/5/8 of 28 -->
+      <svg viewBox="0 0 168 168">
+        <circle cx="84" cy="84" r="70" fill="none" stroke="#efe3c0" stroke-width="16"/>
+        <circle class="p" cx="84" cy="84" r="70" fill="none" stroke="#9a0000" stroke-width="16" stroke-dasharray="231.6 439.8" stroke-dashoffset="0"/>
+        <circle class="p" cx="84" cy="84" r="70" fill="none" stroke="#e2a033" stroke-width="16" stroke-dasharray="76.5 439.8" stroke-dashoffset="-235.6"/>
+        <circle class="p" cx="84" cy="84" r="70" fill="none" stroke="#5b7a95" stroke-width="16" stroke-dasharray="121.7 439.8" stroke-dashoffset="-316.1"/>
+      </svg>
+      <div class="c"><div><b class="num">۱۵</b><span>از مهلت گذشته</span></div></div>
+    </div>
+    <div class="headline">
+      <h1>۱۵ پیام از قول دو ساعته گذشته‌اند</h1>
+      <p>از <b class="num">۲۸</b> پیام جدیِ بی‌پاسخ، <b class="num">۵</b> پیام کمتر از نیم ساعت کاری وقت دارند. صف به‌ترتیب فوریت چیده شده است.</p>
+      <div class="keys">
+        <span class="key"><i style="background:var(--maroon)"></i>دیرشده <b class="num">۱۵</b></span>
+        <span class="key"><i style="background:var(--amber-fill)"></i>کمتر از ۳۰ دقیقه <b class="num">۵</b></span>
+        <span class="key"><i style="background:var(--ok)"></i>در مهلت <b class="num">۸</b></span>
+        <span class="note">urgent-count · data-count="15"</span>
+      </div>
+    </div>
+    <div class="cats">
+      <h2>مشتری‌ها درباره‌ی چه می‌نویسند <span>۳۰۵ پیام یکتا</span></h2>
+      <div class="cat"><span>ارسال</span><span class="t"><b style="width:100%"></b></span><span class="v num">۱۰۴</span></div>
+      <div class="cat"><span>پرداخت</span><span class="t"><b style="width:65%"></b></span><span class="v num">۶۷</span></div>
+      <div class="cat"><span>بازگشت وجه</span><span class="t"><b style="width:43%"></b></span><span class="v num">۴۵</span></div>
+      <div class="cat"><span>کیفیت کالا</span><span class="t"><b style="width:39%"></b></span><span class="v num">۴۱</span></div>
+      <div class="cat"><span>حساب کاربری</span><span class="t"><b style="width:27%"></b></span><span class="v num">۲۸</span></div>
+      <div class="cat"><span>سایر</span><span class="t"><b style="width:19%"></b></span><span class="v num">۲۰</span></div>
+    </div>
+  </section>
+
+  <div class="notes" role="status">
+    <span><b>۶ پیام</b> با قواعد کلیدواژه دسته‌بندی شد، چون سهمیه‌ی مدل پر بود.</span>
+    <details><summary>هشدارهای فایل (۳)</summary>۲ ردیف خالی · پاسخ <bdi>M7c1e09aa</bdi> قبل از دریافت ثبت شده · شناسه‌ی <bdi>M3d2f8b10</bdi> تکراری است</details>
+    <span class="live"><i></i>به‌روزرسانی خودکار هر دقیقه · آخرین <span class="num">۱۰:۴۲</span></span>
+  </div>
+
+  <div class="work">
+    <section class="panel" aria-label="نیاز به رسیدگی">
+      <div class="qhead"><h2>نیاز به رسیدگی <span class="count num">۲۸</span></h2><small>دیرترین بالا</small></div>
+
+      <div class="unknown"><span class="q">?</span><span><b>زمان نامشخص:</b> «کارت هدیه کار نمی‌کند» (تلگرام). زمان دریافت خوانده نشد؛ دستی بررسی شود. <span class="note">time-unknown-row</span></span></div>
+
+      <article class="row od sel">
+        <div class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="#f3d4cd" stroke-width="5"/><circle class="p" cx="26" cy="26" r="21" fill="none" stroke="#9a0000" stroke-width="5" stroke-dasharray="132 132"/></svg><span class="ic">!</span></div>
+        <div class="time"><b class="num">۳:۰۵ دیر</b><span>از مهلت گذشته</span></div>
+        <div class="msg">
+          <div class="s" dir="auto">پول دو بار از کارتم کم شد</div>
+          <div class="p" dir="auto">سلام، دیروز سفارش <mark>BZ-847092</mark> رو ثبت کردم و مبلغش دو بار از حسابم کسر شد...</div>
+          <div class="m"><span class="cat-l">پرداخت <span class="src">· مدل</span></span><span>اپلیکیشن</span><span class="num">۲۵ فروردین ۰۹:۳۰</span></div>
+        </div>
+        <div class="go"><span class="st">● پیش‌نویس آماده</span><span class="note">attention-row -185</span></div>
+      </article>
+
+      <article class="row od">
+        <div class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="#f3d4cd" stroke-width="5"/><circle class="p" cx="26" cy="26" r="21" fill="none" stroke="#9a0000" stroke-width="5" stroke-dasharray="132 132"/></svg><span class="ic">!</span></div>
+        <div class="time"><b class="num">۰:۴۰ دیر</b><span>از مهلت گذشته</span></div>
+        <div class="msg">
+          <div class="s" dir="auto"><span>Someone logged into my account</span><span class="flag">قواعد: فوری · مدل: غیرفوری</span></div>
+          <div class="p" dir="auto">Hi, I got an email that my password was changed but it wasn't me. I can't log in anymore...</div>
+          <div class="m"><span class="cat-l">حساب کاربری <span class="src">· قواعد کلیدواژه</span></span><span>ایمیل</span><span class="num">۲۵ فروردین ۱۰:۱۵</span></div>
+        </div>
+        <div class="go"><button class="pill line">پیش‌نویس</button><span class="note">draft-button</span></div>
+      </article>
+
+      <article class="row od">
+        <div class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="#f3d4cd" stroke-width="5"/><circle class="p" cx="26" cy="26" r="21" fill="none" stroke="#9a0000" stroke-width="5" stroke-dasharray="132 132"/></svg><span class="ic num">۰</span></div>
+        <div class="time"><b>همین حالا</b><span>مهلت تمام شد</span></div>
+        <div class="msg">
+          <div class="s" dir="auto">بسته تحویل شده زده ولی به دستم نرسیده</div>
+          <div class="p" dir="auto">salam, sefaresh BZ-552310 ro zade tahvil dade shode vali man hichi daryaft nakardam...</div>
+          <div class="m"><span class="cat-l">ارسال <span class="src">· مدل</span></span><span>اینستاگرام</span><span class="num">۲۵ فروردین ۰۸:۵۵</span></div>
+        </div>
+        <div class="go"><button class="pill line">پیش‌نویس</button></div>
+      </article>
+
+      <article class="row nr">
+        <div class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="#f6e6c3" stroke-width="5"/><circle class="p" cx="26" cy="26" r="21" fill="none" stroke="#e2a033" stroke-width="5" stroke-linecap="round" stroke-dasharray="104 132"/></svg><span class="ic num">۲۵</span></div>
+        <div class="time"><b class="num">۰:۲۵ مانده</b><span>نزدیک مهلت</span></div>
+        <div class="msg">
+          <div class="s" dir="auto">باتری پاوربانک داغ می‌کنه و بو میده</div>
+          <div class="p" dir="auto">پاوربانکی که هفته‌ی پیش خریدم موقع شارژ خیلی داغ میشه و بوی سوختگی میده...</div>
+          <div class="m"><span class="cat-l">کیفیت کالا <span class="src">· مدل</span></span><span>فرم سایت</span><span class="num">۲۶ فروردین ۰۹:۱۰</span></div>
+        </div>
+        <div class="go"><button class="pill line" disabled>در حال نوشتن…</button></div>
+      </article>
+
+      <article class="row ok">
+        <div class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="#e3e9ef" stroke-width="5"/><circle class="p" cx="26" cy="26" r="21" fill="none" stroke="#5b7a95" stroke-width="5" stroke-linecap="round" stroke-dasharray="44 132"/></svg><span class="ic num">۸۰</span></div>
+        <div class="time"><b class="num">۱:۲۰ مانده</b><span>در مهلت</span></div>
+        <div class="msg">
+          <div class="s" dir="auto">کالای ارسالی شکسته بود</div>
+          <div class="p" dir="auto">جعبه سالم بود ولی لیوان‌ها داخلش شکسته بودن. عکسشون رو هم دارم...</div>
+          <div class="m"><span class="cat-l">کیفیت کالا <span class="src">· مدل</span></span><span>تلگرام</span><span class="num">۲۶ فروردین ۰۹:۵۰</span></div>
+        </div>
+        <div class="go"><button class="pill line">پیش‌نویس</button></div>
+      </article>
+    </section>
+
+    <aside class="panel detail" aria-label="پیام انتخاب‌شده">
+      <div class="dtop">
+        <button class="dclose" aria-label="بستن">✕</button>
+        <span class="badge num">۳ ساعت و ۵ دقیقه‌ی کاری دیر</span>
+        <h3 dir="auto">پول دو بار از کارتم کم شد</h3>
+        <div class="facts"><span>سفارش<b><bdi>BZ-847092</bdi></b></span><span>کانال<b>اپلیکیشن</b></span><span>دسته<b>پرداخت · مدل</b></span><span>دریافت<b class="num">۱۴۰۵/۰۱/۲۵ ۰۹:۳۰</b></span></div>
+      </div>
+      <div class="dbody" dir="auto">سلام، دیروز سفارش <mark><bdi>BZ-847092</bdi></mark> رو ثبت کردم و مبلغش دو بار از حسابم کسر شد. پیامک بانک رو هم دارم. لطفاً سریع پیگیری کنید، این پول برای من خیلی مهمه و تا آخر هفته لازمش دارم.</div>
+      <div class="draft">
+        <div class="h"><b>پیش‌نویس پاسخ</b><span class="lang">فارسی · قابل ویرایش <span class="note">draft-text</span></span></div>
+        <textarea dir="rtl" aria-label="پیش‌نویس پاسخ">سلام، وقت بخیر. از اینکه موضوع را با ما در میان گذاشتید ممنونیم و بابت مشکل پیش‌آمده متأسفیم. همکاران ما در حال بررسی تراکنش سفارش شما هستند و نتیجه را در اولین فرصت به شما اطلاع می‌دهیم.</textarea>
+        <div class="f">
+          <span class="safe"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1.5 2.5 4v4c0 3.2 2.4 5.6 5.5 6.5 3.1-.9 5.5-3.3 5.5-6.5V4z"/><path d="m5.6 8 1.7 1.7L10.6 6.4" stroke-linecap="round" stroke-linejoin="round"/></svg>چک امنیتی رد شد: بدون قول پول، مبلغ، تاریخ یا لینک. چیزی خودکار فرستاده نمی‌شود.</span>
+          <span style="display:flex;gap:12px;align-items:center"><span class="done">✓ کپی شد</span><button class="pill navy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M3 10.5V4a1.5 1.5 0 0 1 1.5-1.5H10"/></svg>تأیید و کپی</button><span class="note">draft-approve</span></span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="states" aria-label="حالت‌های دیگر">
+    <h2>حالت‌های دیگر پنل پیش‌نویس و صف (مرجع طراحی)</h2>
+    <div class="sgrid">
+      <div class="warnbox" role="alert">
+        <div class="wh">پیش‌نویس امن ساخته نشد <span class="note">draft-warning</span></div>
+        <div class="wb">پیش‌نویس وعده بازگشت پول یا پرداخت می‌داد و نمایش داده نشد. لطفاً پاسخ را خودتان بنویسید.<code>contains_money_promise</code><button class="pill line">دوباره تلاش کن · یک درخواست از سهمیه</button></div>
+      </div>
+      <div class="warnbox" role="alert">
+        <div class="wh">پیش‌نویس ساخته نشد</div>
+        <div class="wb">سرویس هوش مصنوعی تنظیم نشده است. لطفاً پاسخ را خودتان بنویسید.<code>llm_not_configured</code></div>
+      </div>
+      <div class="panel empty">
+        <div class="o"></div>
+        <b style="color:var(--navy)">صف خالی است</b>
+        <div style="font-size:13px;color:var(--ink-3)">پیامی در انتظار پاسخ نیست.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel all">
+    <div class="head"><h2>همه‌ی پیام‌ها</h2><span style="font-size:13px;color:var(--ink-3)">نمایش <span class="num">۲۰۰</span> از <span class="num">۳۳۲</span></span></div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>شناسه</th><th>دریافت</th><th>کانال</th><th>دسته</th><th>شدت</th><th>متن</th></tr></thead>
+        <tbody>
+          <tr><td><bdi>M2206834a</bdi></td><td class="num">۱۴۰۵/۰۱/۲۵ ۰۹:۳۰</td><td>اپلیکیشن</td><td>پرداخت <span style="color:var(--ink-3)">· مدل</span></td><td><i class="sev" style="background:var(--maroon)"></i>جدی</td><td class="x" dir="auto">سلام، دیروز سفارش <mark>BZ-847092</mark> رو ثبت کردم و مبلغش دو بار...</td></tr>
+          <tr><td><bdi>M9a01c3f2</bdi></td><td class="num">۱۴۰۵/۰۱/۲۵ ۰۹:۴۱</td><td>اپلیکیشن</td><td>پرداخت <span style="color:var(--ink-3)">· مدل</span></td><td><i class="sev" style="background:var(--maroon)"></i>جدی</td><td class="x" style="color:var(--ink-3)">تکراری از <bdi>M2206834a</bdi></td></tr>
+          <tr><td><bdi>M3f70405c</bdi></td><td class="num">۱۴۰۵/۰۱/۲۵ ۱۱:۰۲</td><td>فرم سایت</td><td>سایر <span style="color:var(--ink-3)">· مدل</span></td><td><i class="sev" style="background:var(--ok)"></i>کم</td><td class="x" dir="auto">&lt;img src=x onerror="window.__xss=1"&gt; hello</td></tr>
+          <tr><td><bdi>M51be7720</bdi></td><td>نامشخص</td><td>تلگرام</td><td>ارسال <span style="color:var(--ink-3)">· قواعد</span></td><td><i class="sev" style="background:var(--amber-fill)"></i>متوسط</td><td class="x" dir="auto">کی می‌رسه؟ دو هفته‌ست منتظرم</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="credit">تسک استخدامی برای فناپ‌کمپس · داده‌ها و پیام‌ها نمونه‌اند</p>
+</div>
+</body>
+</html>

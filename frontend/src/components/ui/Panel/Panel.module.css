@@ -1,0 +1,7 @@
+.panel {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+.raised { box-shadow: var(--shadow-raised); overflow: hidden; }

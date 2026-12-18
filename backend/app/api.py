@@ -11,6 +11,7 @@ from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from .analysis import analyze_with_warnings, parse_now
+from .attention import router as attention_router
 from .config import get_settings
 from .draft_safety import detect_language
 from .drafts import blocked_result, generate
@@ -24,6 +25,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="Bazarcheh Support Triage", version="0.3.0", lifespan=lifespan)
+app.include_router(attention_router)  # POST /api/attention-times (spec 07): no LLM, by construction
 
 app.add_middleware(
     CORSMiddleware,

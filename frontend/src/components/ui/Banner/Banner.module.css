@@ -1,0 +1,10 @@
+.banner {
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid transparent;
+  font-size: var(--font-size-sm);
+}
+.info { background: var(--color-surface); border-color: var(--color-border); color: var(--color-text-secondary); }
+.warning { background: var(--color-near-tint); border-color: #f1dba7; color: var(--color-near); }
+.error { background: var(--color-overdue-tint); border-color: #efc9c1; color: var(--color-overdue); }

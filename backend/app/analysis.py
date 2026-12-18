@@ -31,21 +31,29 @@ def _iso(value: Any) -> str | None:
     return pd.Timestamp(value).tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _group_answered_at(df: pd.DataFrame, original_pos: list[int | None], now: datetime) -> list[Any]:
-    """Per row: when its resend group (original + resends) was first answered, as of ``now``.
+def _group_first_answered_at(df: pd.DataFrame, original_pos: list[int | None]) -> list[Any]:
+    """Per row: the earliest ``answered_at`` of its resend group (original + resends), else NaT.
 
-    The earliest ``answered_at`` <= ``now`` of any member, else NaT (spec 04, decision 12). So a
-    customer answered on a resend isn't shown as waiting on the original, and an answer stamped
-    after ``now`` doesn't count yet.
+    Independent of ``now``, so the live refresh can be given it once (spec 07, decision 1).
     """
     first: dict[int, Any] = {}
     for i, (p, answered) in enumerate(zip(original_pos, df["answered_at"])):
-        if pd.isna(answered) or answered > now:
+        if pd.isna(answered):
             continue
         g = i if p is None else p
         if g not in first or answered < first[g]:
             first[g] = answered
     return [first.get(i if p is None else p, pd.NaT) for i, p in enumerate(original_pos)]
+
+
+def _group_answered_at(first_answered: list[Any], now: datetime) -> list[Any]:
+    """Per row: when its resend group was first answered, as of ``now`` (spec 04, decision 12).
+
+    The earliest answer of any member if it is <= ``now``, else NaT. So a customer answered on a
+    resend isn't shown as waiting on the original, and an answer stamped after ``now`` doesn't
+    count yet. (Some member answered by ``now`` ⇔ the earliest answer is <= ``now``.)
+    """
+    return [a if not pd.isna(a) and a <= now else pd.NaT for a in first_answered]
 
 
 def enrich(
@@ -81,7 +89,8 @@ def enrich(
     df["severity_disagreement"] = [rules_high[g] and by_pos[g].severity in ("low", "medium") for g in source]
 
     sla = settings.urgent_sla_minutes
-    answered = _group_answered_at(df, original_pos, now)
+    df["first_answered_at"] = _group_first_answered_at(df, original_pos)
+    answered = _group_answered_at(df["first_answered_at"].tolist(), now)
     # Only originals can be urgent or in the attention list (resends count once, via the original).
     df["needs_attention"] = [
         bool(c and h and not is_answered(a, now))
@@ -119,7 +128,9 @@ def answered_before_received(df: pd.DataFrame) -> list[IngestWarning]:
     }]
 
 
-def build_report(df: pd.DataFrame, include_details: bool = False) -> dict[str, Any]:
+def build_report(
+    df: pd.DataFrame, include_details: bool = False, sla_business_minutes: int | None = None
+) -> dict[str, Any]:
     unique = df[df["duplicate_of"].isna()]
     counts = unique["category"].value_counts()
 
@@ -155,12 +166,38 @@ def build_report(df: pd.DataFrame, include_details: bool = False) -> dict[str, A
             )
         messages.append(item)
 
-    return {
+    report: dict[str, Any] = {
         "total_unique_messages": int(len(unique)),
         "category_counts": {str(k): int(v) for k, v in counts.items()},
         "urgent_message_ids": sorted(unique.loc[unique["is_urgent"], "message_id"].tolist()),
         "messages": messages,
     }
+    if include_details:
+        report["attention_candidates"] = attention_candidates(df)
+        # The SLA the countdowns were computed with, so the dashboard's rings can't use another one
+        # (spec 07, decision 5a). API only: the CLI contract has exactly the four keys above.
+        if sla_business_minutes is not None:
+            report["sla_business_minutes"] = int(sla_business_minutes)
+    return report
+
+
+def attention_candidates(df: pd.DataFrame) -> list[dict[str, Any]]:
+    """Every high-severity original, answered or not, for the live refresh (spec 07, decision 1).
+
+    ``row`` is the index in ``messages[]`` (one entry per row, in order), so rows sharing a
+    ``message_id`` stay apart. Answered ones are included: an answer stamped after the browser's
+    ``now`` still counts as unanswered then.
+    """
+    return [
+        {
+            "row": i,
+            "message_id": row.message_id,
+            "received_at": _iso(row.received_at),
+            "first_answered_at": _iso(row.first_answered_at),
+        }
+        for i, row in enumerate(df.itertuples(index=False))
+        if pd.isna(row.duplicate_of) and row.high_severity
+    ]
 
 
 def analyze(
@@ -190,5 +227,5 @@ def analyze_with_warnings(
     df, warnings = read_export(source)
     df, classify_warnings = enrich(df, now, settings, llm_budget_seconds)
     warnings = warnings + answered_before_received(df) + classify_warnings
-    report = build_report(df, include_details=include_details)
+    report = build_report(df, include_details=include_details, sla_business_minutes=settings.urgent_sla_minutes)
     return report, warnings

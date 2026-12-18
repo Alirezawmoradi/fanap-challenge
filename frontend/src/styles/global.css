@@ -1,0 +1,65 @@
+/* Page-wide base. Logical properties only (RTL page, LTR customer text inside it). Components
+   have their own CSS Modules (spec 07, architecture). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-bold);
+}
+
+button {
+  font: inherit;
+}
+
+/* Visible keyboard focus everywhere (spec 07, decision 28g); the navy bar overrides the colour. */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+bdi {
+  unicode-bidi: isolate;
+}
+
+mark {
+  background: var(--color-mark);
+  color: inherit;
+  padding-inline: 3px;
+  border-radius: 3px;
+}
+
+/* The ring fill and the spinner are the only motion; both stop here too (28f). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

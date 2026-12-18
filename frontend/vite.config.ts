@@ -13,6 +13,9 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: ['./src/setupTests.ts'],
+    setupFiles: ['./tests/setup.ts'],
+    include: ['tests/**/*.test.{ts,tsx}'],
+    // Vitest blanks CSS by default (even ?raw); the token/reduced-motion tests read src/styles.
+    css: { include: [/src\/styles\/.*\.css/] },
   },
 });

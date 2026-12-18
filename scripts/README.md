@@ -1,5 +1,13 @@
 # scripts/
 
+## test_backend.sh: run the whole backend suite
+
+```bash
+sh scripts/test_backend.sh              # from the repo root; extra args go to pytest
+```
+
+Runs `pytest` in the backend image with `LLM_API_KEY` / `LLM_BASE_URL` blanked and the current `backend/` code mounted, plus every path some tests read: `specs/` (draft-safety corpus), `scripts/`, `docker-compose.yml`, `.gitignore`, and the repo at `/repo`. **A partial mount does not fail, it skips:** with only `backend/` mounted, 170 fewer tests passed (677 instead of 847, 2026-12-18), yet pytest showed only 6 skips, because a skip at module or corpus level is reported as one line. The only expected skip is "git not installed (the backend image has none)"; any other `SKIPPED` line means a missing mount.
+
 ## check_holidays.py: verify the holiday list (dev tool, not used at runtime)
 
 Cross-checks the 26 hard-coded 1405 holidays in `backend/app/sla.py` against [holidayapi.ir](https://holidayapi.ir) (data from time.ir):
