@@ -1,0 +1,12 @@
+{
+  "message_id": "M2206834a",
+  "why": "attention fa",
+  "language": "fa",
+  "latency_seconds": 3.95,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "prompt_version": 1,
+  "failure": null,
+  "failure_detail": "",
+  "reply": "سلام، ممنون از تماس شما. مشکل شما بازگشت وجه سفارش است و تیم پشتیبانی در حال بررسی آن است و به شما پیگیری می‌کند. لطفاً شماره سفارش را ارسال فرمایید تا بررسی سریع‌تر انجام شود.",
+  "codes": []
+}

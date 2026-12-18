@@ -1,0 +1,12 @@
+{
+  "message_id": "M84c99768",
+  "why": "attention Finglish",
+  "language": "fa",
+  "latency_seconds": 2.1,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "prompt_version": 1,
+  "failure": null,
+  "failure_detail": "",
+  "reply": "سلام، تشکر از تماس شما. مشکل عدم تحویل سفارش با شماره BZ-371259 با وضعیت تحویل شده بررسی می‌شود و تیم پشتیبانی پیگیری می‌کند. لطفاً شماره سفارش را در صورت نیاز ارسال فرمایید.",
+  "codes": []
+}

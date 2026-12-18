@@ -90,3 +90,19 @@ def test_body_with_two_ids_takes_the_first() -> None:
 
 def test_field_wins_over_body() -> None:
     assert extract_order_ref("BZ-111", "my order BZ-222") == "BZ-111"
+
+
+# --- Spec 06, decision 1: every order ID in a text (the IDs a draft may repeat) ---
+
+def test_find_order_refs_returns_every_id_normalized_in_order_without_repeats() -> None:
+    from app.orders import find_order_refs
+
+    text = "سفارش BZ-۸۴۷۰۹۲ و BZ-12، و دوباره BZ-847092"
+    assert find_order_refs(text) == ["BZ-847092", "BZ-12"]
+
+
+@pytest.mark.parametrize("text", [None, "", "no order here", "XBZ-1", "BZ 123"])
+def test_find_order_refs_empty(text) -> None:
+    from app.orders import find_order_refs
+
+    assert find_order_refs(text) == []

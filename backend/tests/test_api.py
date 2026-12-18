@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.api import app
@@ -100,13 +101,99 @@ def test_api_does_not_start_with_an_invalid_sla(monkeypatch) -> None:
 # --- Spec 05, decision 19 (audit 9): drafts only on click, never prefetched on upload ---
 
 def test_upload_never_prefetches_drafts(monkeypatch) -> None:
-    import app.analysis as analysis
+    import app.api as api
+    import app.drafts as drafts
 
     # Record only that it was called: its arguments include Settings, whose repr holds the API key.
+    # Spec 06, decision 26: prefetch() is gone, so the spy is on generate(), in both places it can be
+    # reached from (the module, and the name api.py imported).
     calls: list[bool] = []
-    monkeypatch.setattr(analysis, "prefetch", lambda *args, **kwargs: calls.append(True))
+    monkeypatch.setattr(drafts, "generate", lambda *args, **kwargs: calls.append(True))
+    monkeypatch.setattr(api, "generate", lambda *args, **kwargs: calls.append(True))
     # MESSY_CSV has an unanswered double charge (M1) that is overdue at `now`, so a prefetch
     # would have something to draft.
     body = _post(MESSY_CSV)
     assert "M1" in body["urgent_message_ids"]
     assert calls == []
+
+
+# --- Spec 06: POST /api/draft (contract, decisions 12, 18, 26) ---
+
+def test_prefetch_is_removed() -> None:
+    import inspect
+
+    import app.analysis as analysis
+    import app.drafts as drafts
+
+    assert not hasattr(drafts, "prefetch")
+    assert not hasattr(analysis, "prefetch")
+    for fn in (analysis.analyze, analysis.analyze_with_warnings):
+        assert "prefetch_drafts" not in inspect.signature(fn).parameters
+
+
+def _draft(payload: dict):
+    return client.post("/api/draft", json=payload)
+
+
+def test_draft_without_llm_is_200_blocked_not_configured() -> None:
+    # conftest.py unsets LLM_BASE_URL: the graders' no-key setup.
+    response = _draft({"message_id": "M1", "customer_id": "C1", "subject": "Charged twice",
+                       "body": "I was charged twice for order BZ-598826."})
+    assert response.status_code == 200
+    body = response.json()
+    assert set(body) == {"message_id", "draft", "language", "blocked", "warnings"}
+    assert body["message_id"] == "M1"
+    assert (body["draft"], body["language"], body["blocked"]) == ("", "en", True)
+    assert len(body["warnings"]) == 1 and body["warnings"][0].startswith("llm_not_configured: ")
+
+
+def test_draft_language_is_detected_even_when_blocked() -> None:
+    body = _draft({"message_id": "M1", "subject": "", "body": "سلام، سفارش من هنوز نرسیده."}).json()
+    assert body["language"] == "fa" and body["blocked"] is True
+
+
+@pytest.mark.parametrize("payload", [
+    {"message_id": "M1"},
+    {"message_id": "M1", "subject": None, "body": None},
+    {"message_id": "M1", "customer_id": None, "subject": "", "body": ""},
+])
+def test_draft_with_missing_or_null_text_is_200_empty_message(payload) -> None:
+    response = _draft(payload)
+    assert response.status_code == 200
+    body = response.json()
+    assert body["blocked"] is True and body["draft"] == ""
+    assert [w.split(":", 1)[0] for w in body["warnings"]] == ["empty_message"]
+
+
+def test_draft_without_message_id_is_a_caller_error() -> None:
+    assert _draft({"subject": "Hi", "body": "Where is my parcel?"}).status_code == 422
+
+
+def test_unexpected_exception_is_200_internal_error(monkeypatch) -> None:
+    import app.api as api
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("unexpected")
+
+    monkeypatch.setattr(api, "generate", boom)
+    response = _draft({"message_id": "M9", "subject": "Charged twice", "body": "I was charged twice."})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["message_id"] == "M9"
+    assert (body["draft"], body["blocked"], body["language"]) == ("", True, "en")
+    assert [w.split(":", 1)[0] for w in body["warnings"]] == ["internal_error"]
+    assert "unexpected" not in response.text  # no exception text reaches the client
+
+
+def test_customer_id_is_accepted_and_not_passed_on(monkeypatch) -> None:
+    import app.api as api
+
+    seen: list[tuple] = []
+
+    def spy(*args, **kwargs):
+        seen.append(args + tuple(kwargs.values()))
+        return {"message_id": "M1", "draft": "", "language": "en", "blocked": True, "warnings": ["llm_error: x"]}
+
+    monkeypatch.setattr(api, "generate", spy)
+    assert _draft({"message_id": "M1", "customer_id": "C_SECRET_CUST_9", "subject": "s", "body": "b"}).status_code == 200
+    assert seen and "C_SECRET_CUST_9" not in repr(seen)

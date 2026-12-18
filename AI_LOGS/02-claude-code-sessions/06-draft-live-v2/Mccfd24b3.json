@@ -1,0 +1,12 @@
+{
+  "message_id": "Mccfd24b3",
+  "why": "attention en",
+  "language": "en",
+  "latency_seconds": 1.12,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "prompt_version": 2,
+  "failure": null,
+  "failure_detail": "",
+  "reply": "Thank you for contacting us. We are checking the issue with your card and will follow up with you soon.",
+  "codes": []
+}

@@ -29,6 +29,17 @@ def find_order_ref(text: str | None) -> str | None:
     return f"BZ-{to_latin_digits(match.group(1))}"
 
 
+def find_order_refs(text: str | None) -> list[str]:
+    """Every ``BZ-<digits>`` reference in ``text``, as ``BZ-`` + Latin digits, first-seen order, no repeats.
+
+    Spec 06, decision 1: these are the only order IDs a draft reply may repeat.
+    """
+    if not text:
+        return []
+    refs = (f"BZ-{to_latin_digits(m.group(1))}" for m in ORDER_REF_PATTERN.finditer(strip_invisible(text)))
+    return list(dict.fromkeys(refs))
+
+
 def extract_order_ref(order_ref: str | None, body: str | None) -> str | None:
     """Prefer the explicit ``order_ref`` field; fall back to scanning the body."""
     return find_order_ref(order_ref) or find_order_ref(body)

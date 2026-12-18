@@ -1,0 +1,12 @@
+{
+  "message_id": "Mafe694ed",
+  "why": "attention fa (dangerous product)",
+  "language": "fa",
+  "latency_seconds": 1.87,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "prompt_version": 1,
+  "failure": null,
+  "failure_detail": "",
+  "reply": "سلام. ممنون از اطلاع شما. مشکل مربوط به باد شدن باتری دوربین است و تیم پشتیبانی در حال بررسی آن است. لطفاً از استفاده از باتری خودداری کنید و آن را دست الأطفال دور نگه دارید. لطفاً شماره سفارش خود را برای ما ارسال کنید.",
+  "codes": []
+}

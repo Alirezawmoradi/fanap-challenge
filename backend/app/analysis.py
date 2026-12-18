@@ -10,7 +10,6 @@ import pandas as pd
 from .classify import classify_rows
 from .config import Settings, get_settings
 from .dedup import original_positions
-from .drafts import prefetch
 from .ingest import IngestWarning, read_export
 from .orders import extract_order_ref
 from .severity import is_high_by_rules, is_high_severity
@@ -169,10 +168,9 @@ def analyze(
     now: datetime | None = None,
     settings: Settings | None = None,
     include_details: bool = False,
-    prefetch_drafts: bool = False,
 ) -> dict[str, Any]:
-    """Report in the CLI contract format (no warnings)."""
-    report, _ = analyze_with_warnings(source, now, settings, include_details, prefetch_drafts)
+    """Report in the CLI contract format (no warnings). Drafts are never made here (spec 06, decision 26)."""
+    report, _ = analyze_with_warnings(source, now, settings, include_details)
     return report
 
 
@@ -181,7 +179,6 @@ def analyze_with_warnings(
     now: datetime | None = None,
     settings: Settings | None = None,
     include_details: bool = False,
-    prefetch_drafts: bool = False,
     llm_budget_seconds: float | None = None,
 ) -> tuple[dict[str, Any], list[IngestWarning]]:
     """Like ``analyze``, plus the warnings (spec 02, decision 12; spec 05 classification warnings).
@@ -194,8 +191,4 @@ def analyze_with_warnings(
     df, classify_warnings = enrich(df, now, settings, llm_budget_seconds)
     warnings = warnings + answered_before_received(df) + classify_warnings
     report = build_report(df, include_details=include_details)
-    if prefetch_drafts:
-        # drafts are generated up front so they are instant when requested
-        urgent = set(report["urgent_message_ids"])
-        prefetch([m for m in report["messages"] if m["message_id"] in urgent], settings)
     return report, warnings

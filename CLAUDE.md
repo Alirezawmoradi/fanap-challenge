@@ -97,7 +97,7 @@ Free-tier limits are small. Deduplicate first, then classify only the originals,
 
 - Detect the language (fa/en) in code, not only through the LLM.
 - Wrap customer text in clear delimiters and tell the model it is data, not instructions.
-- After generation, check the draft in code and block it on: digits (Latin/Persian/Arabic), amounts, currency, dates, refund/compensation/money-back words (fa + en), and any URL (the data contains a phishing link). Blocked → `blocked: true`, `draft: ""`, a reason in `warnings`.
+- After generation, check the draft in code and block it on: digits in any script (the only exception is an exact `BZ-` order ID that appears in the customer's own message, spec 06), amounts, currency, dates, promises of money, refunds or money back (a mention such as "we're checking your refund" is allowed, spec 05 open point 5), compensation words (fa + en), `<` or `>`, and any URL or email (the data contains a phishing link). When in doubt, block. Blocked → `blocked: true`, `draft: ""`, a reason in `warnings`.
 - LLM missing, erroring or slow → `200` with `blocked: true`. Keep the LLM timeout well under nginx's `proxy_read_timeout`.
 - Test with the injection messages that are actually in the data.
 - In the UI, never render customer text as HTML (no `dangerouslySetInnerHTML`).

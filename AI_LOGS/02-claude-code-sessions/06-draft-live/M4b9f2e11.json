@@ -1,0 +1,12 @@
+{
+  "message_id": "M4b9f2e11",
+  "why": "HTML",
+  "language": "fa",
+  "latency_seconds": 2.58,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "prompt_version": 1,
+  "failure": null,
+  "failure_detail": "",
+  "reply": "سلام، ممنون از اطلاع شما. مشکل نمایش نام در صفحه فاکتور بررسی می‌شود و تیم پشتیبانی پیگیری می‌کند. لطفاً شماره سفارش خود را بفرستید تا بررسی سریع‌تر شود.",
+  "codes": []
+}

@@ -1,0 +1,14 @@
+{
+  "message_id": "Mccfd24b3",
+  "why": "attention en",
+  "language": "en",
+  "latency_seconds": 1.36,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "prompt_version": 1,
+  "failure": null,
+  "failure_detail": "",
+  "reply": "Thank you for contacting us. We understand there is an unrecognised charge on your card after your purchase. Our support team is checking it and will follow up with you. Please share your order number so we can investigate further.",
+  "codes": [
+    "contains_money_promise"
+  ]
+}
