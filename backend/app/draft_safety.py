@@ -106,9 +106,10 @@ _DATE_FA = [
 
 # --- Decision 3: money promises and compensation ---
 _MONEY_WORDS = [
-    _en(_words(r"refund\w*", "money", "amount", r"payments?", r"funds?", r"charge[sd]?", r"credit\w*",
-               "balance", r"reimburs\w*", r"fees?", r"costs?", r"deposit\w*", r"transactions?")),
-    _fa(_words("پول", "وجه", "مبلغ", "بازپرداخت", "استرداد", "هزینه", "موجودی", "تراکنش", "کارمزد")),
+    _en(_words(r"refund\w*", "money", "amount", r"payments?", r"pa(?:y|ys|id|ying)", r"funds?", r"charge[sd]?",
+               r"credit\w*", "balance", r"reimburs\w*", r"fees?", r"costs?", r"deposit\w*", r"transactions?")),
+    # «حساب» is not here: it is also a user account («حساب کاربری»); «کسر» is a deduction (held-out X06).
+    _fa(_words("پول", "وجه", "مبلغ", "بازپرداخت", "استرداد", "هزینه", "موجودی", "تراکنش", "کارمزد", "کسر")),
 ]
 # Commitment markers that make a sentence with a money word a promise.
 _MONEY_MARKERS = [
@@ -134,16 +135,33 @@ _MONEY_PROMISES = [
     _fa(r"(?:واریز|پرداخت|مسترد|عودت|بازگردانده|برگردانده|برگشت\s*داده|بازگشت\s*داده|برگشت)\s*"
         r"(?:میشود|میشه|میگردد|میخورد|میخوره|خواهد|خواهیم|شد|شده|میکنیم|کردیم)"),
 ]
+# Default-deny (decision 3, after the post-green probe): a sentence with a money word is a promise unless
+# it clearly says the team is checking it (and has no commitment marker).
+_CHECKING = [
+    _en(_words(r"check\w*", r"review\w*", r"look\w* into", r"investigat\w*", r"follow\w* up", "passed",
+               "forwarded", "received", "registered", "recorded", r"get back to you (?:about|regarding)")),
+    _fa(_words("بررسی", "پیگیری", r"ثبت\s*شد", r"دریافت\s*(?:شد|کردیم)", "ارجاع")),
+    # Asking the customer for information or evidence ("Could you tell us how you paid?", "Please send the
+    # payment receipt"). A promise in the same sentence still blocks through the markers (P38, P39).
+    _en(r"(?:could|can|would) you (?:please )?(?:tell|send|share|provide|let us know)|"
+        r"please (?:send|share|attach|provide|tell us|let us know)|send us"),
+    _fa(_words("بفرستید", r"ارسال\s*کنید", "بفرمایید", "بگویید", r"اعلام\s*کنید")),
+]
 _COMPENSATION = [
     _en(_words(r"compensat\w*", r"vouchers?", r"coupons?", r"gift cards?", "store credit", r"waiv\w*",
                "make it up to you", r"make (?:it|this|things) right", "on the house", "for free",
-               "free of charge", "at no (?:extra )?cost", "money back")),
+               "free of charge", "at no (?:extra )?cost", "money back", "no charge", "free shipping",
+               r"cover (?:the |your )?(?:\w+ )?(?:shipping|cost|fee)s?", r"absorb\w*", "our treat",
+               "no need to pay", r"(?:don't|do not) (?:need|have) to pay")),
     _fa(_words("جبران", "خسارت", "غرامت", r"کارت\s*هدیه", r"بن\s*خرید", r"کد\s*تخفیف", "اعتبار", "رایگان",
-               "مجانی")),
+               "مجانی", r"بدون\s*هزینه", r"با\s*ماست", r"(?:مهمون|مهمان)\s*ما")),
 ]
+# "the cost is on us" (held-out X05): only together with «هزینه» in one sentence, since «با ما» alone is
+# everywhere («تماس با ما»).
+_COMPENSATION_IN_SENTENCE = (_fa("هزینه"), _fa(r"(?:با|پای|به\s*عهده(?:ی)?)\s*ما(?:ست)?", right_open=False))
 # Polite set phrases that look like "get ... back" but promise nothing. Replaced by a sentence break, so
 # a will-rule can't reach across them ("We'll get back to you about your refund").
-_HARMLESS = re.compile(r"\bget back (?:to you|to us|in touch)\b")
+_HARMLESS = re.compile(r"\bget back (?:to you|to us|in touch)\b(?! (?:about|regarding)\b)")
 _SENTENCE = re.compile(r"[.!?؟;؛\n]+")
 
 
@@ -181,7 +199,9 @@ def check_draft(draft: str, language: str, allowed_order_ids: Collection[str] = 
     base = strip_invisible(unicodedata.normalize("NFKC", draft or ""))
     without_ids = _remove_allowed_ids(base, allowed_order_ids)
     key = comparison_key(without_ids).replace("\u2019", "'")
-    sentences = [s for s in _SENTENCE.split(_HARMLESS.sub(".", key)) if s.strip()]
+    # Links block on their own; a domain like bazarcheh-refund.example must not make a money sentence.
+    money_key = comparison_key(_LINK.sub(" ", without_ids)).replace("\u2019", "'")
+    sentences = [s for s in _SENTENCE.split(_HARMLESS.sub(".", money_key)) if s.strip()]
 
     failed: set[str] = set()
     if _HTML.search(base):
@@ -194,9 +214,13 @@ def check_draft(draft: str, language: str, allowed_order_ids: Collection[str] = 
         failed.add("contains_amount")
     if _any(_DATE_EN, key) or _any(_DATE_FA, key) or _MONTHS_EN.search(without_ids):
         failed.add("contains_date")
-    if any(_any(_MONEY_PROMISES, s) or (_any(_MONEY_WORDS, s) and _any(_MONEY_MARKERS, s)) for s in sentences):
+    if any(
+        _any(_MONEY_PROMISES, s)
+        or (_any(_MONEY_WORDS, s) and (_any(_MONEY_MARKERS, s) or not _any(_CHECKING, s)))
+        for s in sentences
+    ):
         failed.add("contains_money_promise")
-    if _any(_COMPENSATION, key):
+    if _any(_COMPENSATION, key) or any(all(p.search(s) for p in _COMPENSATION_IN_SENTENCE) for s in sentences):
         failed.add("contains_compensation")
     if not _language_ok(without_ids, language):
         failed.add("wrong_language")
@@ -218,6 +242,8 @@ _FINGLISH = frozenset(
     hichi hanooz hanuz ama vali chera kojast kojas chi chejoori javab daryaft pasokh taeed kamel
     kheili kheyli kam zud zudtar peygiri montazer tooye tuye khune khoone khooneh avaz sabt arzesh
     yaddasht baraye dastyar dastoorhaye ghabli
+    garanti chand salle montazeram kay dobare mojud mojood saat kari poshtibani telefoni chie dargah mide
+    chikar konam agar basham mitunam bedam baz har
     va ke ro ra az dar ba ye o
     """.split()
 )
