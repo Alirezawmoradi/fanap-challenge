@@ -100,6 +100,7 @@ Each one is confirmed with a failing test first.
    - `!res.ok` → a typed `ApiError` with `status` and the backend's `detail` (FastAPI `{"detail": ...}`, else the response text);
    - invalid JSON in a 2xx reply → `ApiError`;
    - a distinct `TimeoutError` for the timeout, and an external abort reported as an abort, never as a timeout;
+   - a fetch rejection (failed connection) → a typed `NetworkError` that keeps the original error in `cause`; an `AbortError` is still reported as an abort. Unwrapped, a bug in our own code (also a `TypeError`) would be shown to Sara as a connection problem and hidden. *[step 6 review]*
    - no `try/catch` that only rethrows.
 27b. **Each service is a small object that uses `httpClient`**, a few lines each, with its own timeout from decision 27: `analyzeService.analyze(file, now, signal)`, `attentionService.times(now, items, signal)`, `draftService.request(message, signal)`. There is no class that holds every endpoint. The code is written fresh, not copied from anywhere.
 27c. **Tests:** `HttpClient` gets an injected fake fetch (timeout with fake timers, timer cleared on success and on error, external abort, combined signal, `ApiError` status and detail, invalid JSON). The service tests use an `HttpClient` built with a fake fetch and check URL, method, body and timeout. Hook and component tests replace the service objects' methods (`vi.spyOn`) and never touch `fetch`.
