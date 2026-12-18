@@ -148,6 +148,7 @@ Rules:
 3. Backend: `attention_candidates` + `POST /api/attention-times`: red tests, then code.
 4. Fonts + tokens + page RTL (`index.html`) + NOTES.md font line.
 5. `utils` (red → green), 6. `services`, 7. `hooks`, 8. `components/ui`, 9. dashboard components, including the XSS fix and audit 15–17 (red → green each, test and implementation commits separate). After step 9 I tell you the look is ready for your review in the browser (decision 28h).
+   - **Step 9 checklist** *[added at step 5 review]*: give `Message.received_at` its honest type `string | null` and `AnalyzeResult.category_counts` its honest type `Partial<Record<Category, number>>` (both kept narrow in `types/api.ts` since step 5 so the starter components still type-check), together with the failing tests for audit 15 (time unknown) and audit 17 (missing category, total 0). Step 9 isn't done while either narrow type remains.
 10. Real-browser check (`docker compose up --build`, both exports, frozen-clock check of `urgent-count` vs rows, draft via `llm_not_configured`), then your XSS screenshot and NOTES.md.
 
 ## Tests (traced to the decisions)
