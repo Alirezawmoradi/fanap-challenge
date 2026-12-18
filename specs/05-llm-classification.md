@@ -80,7 +80,7 @@ Classify each original message's category (and an LLM severity opinion) with an 
    - **A corrupt or unreadable cache file** is treated as empty, with a warning. It never crashes the analysis.
 10. **Seed cache for graders without a key** *(your addition to Q9)*:
     - A committed, read-only file (`backend/app/llm_seed.json`, same format, category and severity only, no text) covers every original of both exports.
-    - It's built by the CLI (decision 12) once the prompt is frozen.
+    - It's built once the prompt is frozen. *(Planned: by the CLI, decision 12.)* **Built with `scripts/full_run.py` instead** (modes `run` per export, then `seed`). Why: the CLI keeps going after an `error` or `invalid_output` batch (decision 14), but the full runs had to stop at the first failed request, since failed requests count against the 50/day quota. The script uses the same `LLMClient` and cache as the app. Its `seed` mode writes one entry per distinct original text of both exports and refuses if any is missing from the cache. Built 2026-12-18: 827 entries.
     - Lookup order: runtime cache → seed → LLM (if configured) → keyword fallback. With no `LLM_BASE_URL`, the dashboard and the CLI still show LLM results for the two exports.
     - The README gets a section saying what the file is, how it was made (model, prompt version, date) and how to rebuild or disable it.
 11. **Dashboard upload budget: 90 s of LLM time per upload** *(Q8: a + b)*:
