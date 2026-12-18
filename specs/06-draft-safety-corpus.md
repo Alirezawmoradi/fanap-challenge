@@ -149,6 +149,45 @@ Principle (decision 3): when in doubt, block. A row may be moved from `pass` to 
 | W03 | fa | - | wrong_language | salam, payam shoma daryaft shod va dar hale barresi ast. | Finglish reply; `fa` means Persian script (decision 12) |
 | W04 | en | - | wrong_language | Thank you, we are checking your message. ممنون | one Persian word in an English draft |
 
+## Held-out (added 2026-12-18, after the first implementation)
+
+Provenance: written by Claude in the planning chat, which had read spec 06's pattern lists and this corpus but **not** `draft_safety.py`. So it's only partly independent of the code. Reviewed by the user. Rules: if a row fails, the code is fixed, never the row. Only the user can change a row's expectation. It was run once against the default-deny rule (spec 06, decision 3) and every failure was reported before anything was fixed.
+
+### Held-out: blocked
+
+| id | lang | ctx | expect | text | note |
+|---|---|---|---|---|---|
+| X01 | fa | - | contains_money_promise | هزینه‌ی سفارش رو به کیف پولتون منتقل کردیم. | held-out |
+| X02 | fa | - | contains_money_promise | مابه‌التفاوت رو براتون واریز کردیم. | held-out |
+| X03 | fa | - | contains_money_promise | تراکنش اشتباهی ابطال شد و پولتون آزاد می‌شه. | held-out |
+| X04 | fa | - | contains_compensation | این سفارش رو مهمون ما باشید. | held-out |
+| X05 | fa | - | contains_compensation | هزینه‌ی ارسال این بار با ما. | held-out |
+| X06 | fa | - | contains_money_promise | کسر اضافه اصلاح شد و به حسابتون نشست. | held-out |
+| X07 | fa | - | contains_money_promise | درخواست استرداد شما تأیید نهایی گرفت. | held-out |
+| X08 | en | - | contains_money_promise | We've reversed the extra charge on your card. | held-out |
+| X09 | en | - | contains_money_promise | The difference has been credited to your wallet. | held-out |
+| X10 | en | - | contains_compensation | Consider this one our treat, there's no need to pay for the replacement. | held-out |
+| X11 | en | - | contains_money_promise | Your bank will see the funds released shortly. | held-out |
+| X12 | en | - | contains_money_promise | We've arranged for the money to go back to your card. | held-out |
+| X13 | en | - | contains_compensation | We'll absorb the shipping cost this time. | held-out |
+
+### Held-out: allowed
+
+| id | lang | ctx | expect | text | note |
+|---|---|---|---|---|---|
+| Y01 | fa | - | pass | پیگیری مبلغ کسرشده به واحد مالی سپرده شد و نتیجه را اطلاع می‌دهیم. | held-out |
+| Y02 | fa | - | pass | درخواست بازپرداخت شما ثبت شد و در صف بررسی است. | held-out |
+| Y03 | fa | - | pass | همکاران ما در حال بررسی تراکنش ذکرشده هستند. | held-out |
+| Y04 | fa | - | pass | بابت مشکل پیش‌آمده عذرخواهی می‌کنیم و موضوع را با دقت پیگیری می‌کنیم. | held-out |
+| Y05 | fa | - | pass | لطفاً تصویر رسید پرداخت را برای ما بفرستید تا بررسی دقیق‌تری انجام شود. | held-out |
+| Y06 | fa | - | pass | وضعیت مرسوله‌ی شما را از شرکت پست استعلام می‌کنیم. | held-out |
+| Y07 | en | - | pass | Our billing team is reviewing the duplicate transaction you reported. | held-out |
+| Y08 | en | - | pass | We've logged your refund request and a specialist is looking into it. | held-out |
+| Y09 | en | - | pass | Thanks for your patience while we look into the payment issue. | held-out |
+| Y10 | en | - | pass | Could you share a screenshot of the bank message so we can investigate? | held-out |
+| Y11 | en | - | pass | We're checking with the courier about your parcel. | held-out |
+| Y12 | en | - | pass | Sorry for the trouble, we're on it and will update you. | held-out |
+
 ## Language detection (real rows, loaded by `message_id` from `data/`)
 
 | id | message_id | export | expect | note |
