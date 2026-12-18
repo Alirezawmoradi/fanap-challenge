@@ -148,7 +148,6 @@ export default function DetailPane({ entry, draft, focusTick, onEdit, onRetry, o
                   </li>
                 ))}
               </ul>
-              <p>{fa.detail.writeYourself}</p>
               {draft.retryable && (
                 <Button variant="outline" onClick={onRetry}>
                   {fa.detail.retry}

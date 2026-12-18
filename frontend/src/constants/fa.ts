@@ -40,7 +40,7 @@ export const fa = {
     centre: 'از مهلت گذشته',
     headline: (count: string, sla: string) => `${count} پیام از مهلت پاسخ (${sla} کاری) گذشته‌اند`,
     summary: (total: string, near: string, threshold: string) =>
-      `از ${total} پیام جدیِ بی‌پاسخ، ${near} پیام ${threshold} کاری یا کمتر وقت دارند. صف به‌ترتیب فوریت چیده شده است.`,
+      `از ${total} پیام جدی و بی‌پاسخ، ${near} پیام ${threshold} کاری یا کمتر وقت دارند. صف به‌ترتیب فوریت چیده شده است.`,
     keys: { overdue: 'دیرشده', near: 'نزدیک مهلت', within: 'در مهلت' },
   },
   categories: {

@@ -55,7 +55,11 @@
   .row { grid-template-columns: 44px minmax(0, 1fr) auto; padding-inline: var(--space-4); gap: var(--space-2) var(--space-3); }
   .row > :first-child { inline-size: 44px !important; block-size: 44px !important; }
   .row > :first-child svg { inline-size: 44px; block-size: 44px; }
-  .msg { grid-column: 1 / -1; }
+  /* Explicit places: ring, countdown and button on the first line, the text under them (28k). */
+  .row > :first-child { grid-column: 1; grid-row: 1; }
+  .time { grid-column: 2; grid-row: 1; }
+  .go { grid-column: 3; grid-row: 1; }
+  .msg { grid-column: 1 / -1; grid-row: 2; }
   .subjectButton { min-block-size: var(--tap-target-min); }
   .preview { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }
