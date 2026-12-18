@@ -1,10 +1,10 @@
-"""Spec 05, decisions 7 and 10: full classification run of the SAMPLE export, then measurement. Not part of the app.
+"""Spec 05, decisions 7 and 10: full classification runs of the exports, then measurement. Not part of the app.
 
 Run inside the backend container with the current code mounted (settings from the environment,
 never from reading .env). The cache is the app's own (LLM_CACHE_PATH, the llm-cache volume):
 
     docker compose run --rm --no-deps -e PYTHONPATH=/app -v "$PWD/backend:/app" -v "$PWD:/repo" backend \
-        python /repo/scripts/full_run.py plan|run|measure /repo/AI_LOGS/02-claude-code-sessions/05-full-run
+        python /repo/scripts/full_run.py plan|run|measure|heldout [--export sample|eval] <outdir>
 
 plan     counts the uncached sample originals and the requests a run would send. Sends nothing.
 run      classifies them through app.llm.LLMClient in batches of LLM_BATCH_SIZE, saving the cache
@@ -13,8 +13,13 @@ run      classifies them through app.llm.LLMClient in batches of LLM_BATCH_SIZE,
 measure  offline: reads the cache only (no client is built), and scores the 313-message measurement
          set (one sample original per template) against specs/05-category-labels.md and
          specs/04-severity-labels.md, for the LLM and for the keyword baseline.
+heldout  offline, run ONCE after the prompt is frozen (decision 7): the same scores on the templates
+         that occur only in the eval export (never in the 313-message set). No prompt change follows.
 
-Never touches the eval export. Neither the API key nor any request header is printed or written;
+seed     offline: writes backend/app/llm_seed.json (decision 10) from the runtime cache: one entry per
+         distinct original text of BOTH exports, same format, no text. Refuses if any is missing.
+
+plan/run take --export (default sample); measure always uses the sample. Neither the API key nor any request header is printed or written;
 the run log holds no message text.
 """
 from __future__ import annotations
@@ -36,11 +41,11 @@ from app.llm_cache import LLMCache, cache_key
 from app.severity import is_high_by_rules
 
 REPO = Path(__file__).resolve().parent.parent
-SAMPLE = REPO / "data/messages_sample.csv"
+EXPORTS = {"sample": REPO / "data/messages_sample.csv", "eval": REPO / "data/eval_messages.csv"}
 
 
-def sample_originals():
-    df, _ = read_export(SAMPLE)
+def sample_originals(export: str = "sample"):
+    df, _ = read_export(EXPORTS[export])
     rows = [
         (df.at[i, "message_id"], "" if df.at[i, "subject"] is None else str(df.at[i, "subject"] or ""),
          "" if df.at[i, "body"] is None else str(df.at[i, "body"] or ""))
@@ -59,14 +64,14 @@ def pending_groups(cache: LLMCache, rows) -> list[tuple[str, list[int]]]:
 
 
 def cmd_plan_or_run(a, settings, send: bool) -> None:
-    _, rows = sample_originals()
+    _, rows = sample_originals(a.export)
     cache = LLMCache(settings.llm_cache_path, settings.llm_seed_path)
     groups = pending_groups(cache, rows)
     size = settings.llm_batch_size
     need = math.ceil(len(groups) / size)
     print(f"model={settings.llm_model} batch={size} timeout={settings.llm_timeout_seconds} "
           f"reasoning={settings.llm_reasoning} cache={settings.llm_cache_path}")
-    print(f"sample originals={len(rows)} distinct uncached texts={len(groups)} requests needed={need}")
+    print(f"{a.export} originals={len(rows)} distinct uncached texts={len(groups)} requests needed={need}")
     print("cache warnings:", [w["code"] for w in cache.warnings])
     if not send:
         return
@@ -99,7 +104,7 @@ def cmd_plan_or_run(a, settings, send: bool) -> None:
         cache.save()
     log["cache_warnings"] = cache.warnings
     a.outdir.mkdir(parents=True, exist_ok=True)
-    (a.outdir / "run-log.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
+    (a.outdir / f"run-log-{a.export}.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
     print("stopped:", log["stopped"], "| requests sent:", len(log["requests"]))
 
 
@@ -122,10 +127,14 @@ def measurement_set(df, rows):
     return out
 
 
-def cmd_measure(a, settings) -> None:
+def cmd_measure(a, settings, heldout: bool = False) -> None:
     df, rows = sample_originals()
-    cache = LLMCache(settings.llm_cache_path, None)  # runtime cache only, never the seed
     items = measurement_set(df, rows)
+    if heldout:
+        in_sample = {m["template"] for m in items}
+        edf, erows = sample_originals("eval")
+        items = [m for m in measurement_set(edf, erows) if m["template"] not in in_sample]
+    cache = LLMCache(settings.llm_cache_path, None)  # runtime cache only, never the seed
     res = []
     for m in items:
         hit = cache.get(cache_key(m["subject"], m["body"]))
@@ -168,13 +177,13 @@ def cmd_measure(a, settings) -> None:
         "rows": res,
     }
     a.outdir.mkdir(parents=True, exist_ok=True)
-    (a.outdir / "measurement.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    (a.outdir / ("heldout.json" if heldout else "measurement.json")).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"measurement set: {n} messages; missing from cache: {len(missing)}")
+    print(f"{'held-out (eval-only templates)' if heldout else 'measurement'} set: {n} messages; missing from cache: {len(missing)}")
     print(f"category accuracy  LLM {llm_ok}/{n} = {llm_ok / n:.1%}   keywords {kw_ok}/{n} = {kw_ok / n:.1%}")
     for c in CATEGORIES:
         (lo, t), (ko, _) = llm_per[c], kw_per[c]
-        print(f"  {c:<16} n={t:<3} LLM {lo}/{t} = {lo / t:.0%}   keywords {ko}/{t} = {ko / t:.0%}")
+        print(f"  {c:<16} n={t:<3} LLM {lo}/{t} = {lo / max(t, 1):.0%}   keywords {ko}/{t} = {ko / max(t, 1):.0%}")
     for col in ("llm", "keywords"):
         conf = report["category"][col]["confusion"]
         heads = list(next(iter(conf.values())))
@@ -194,15 +203,42 @@ def cmd_measure(a, settings) -> None:
         print(f"severity {k}: false high {report['severity'][k]['false_high_templates']} missed {report['severity'][k]['missed_templates']}")
 
 
+def cmd_seed(a, settings) -> None:
+    cache = LLMCache(settings.llm_cache_path, None)
+    keys: dict[str, None] = {}
+    for export in EXPORTS:
+        for _, subject, body in sample_originals(export)[1]:
+            keys[cache_key(subject, body)] = None
+    entries, missing = {}, 0
+    for k in sorted(keys):
+        hit = cache.get(k)
+        if hit is None:
+            missing += 1
+            continue
+        entries[k] = cache._entries[k]
+    if missing:
+        raise SystemExit(f"refusing: {missing} of {len(keys)} originals are not in the cache")
+    out = REPO / "backend/app/llm_seed.json"
+    out.write_text(json.dumps({"format": 1, "entries": entries}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {out.relative_to(REPO)}: {len(entries)} entries;",
+          "models", dict(Counter(e["model"] for e in entries.values())),
+          "prompt versions", dict(Counter(e["prompt_version"] for e in entries.values())))
+    print("categories", dict(Counter(e["category"] for e in entries.values())),
+          "severities", dict(Counter(str(e["severity"]) for e in entries.values())))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=("plan", "run", "measure"))
+    ap.add_argument("mode", choices=("plan", "run", "measure", "heldout", "seed"))
+    ap.add_argument("--export", choices=tuple(EXPORTS), default="sample")
     ap.add_argument("outdir", type=Path)
     ap.add_argument("--max-requests", type=int, default=22)
     a = ap.parse_args()
     settings = get_settings()
-    if a.mode == "measure":
-        cmd_measure(a, settings)
+    if a.mode == "seed":
+        cmd_seed(a, settings)
+    elif a.mode in ("measure", "heldout"):
+        cmd_measure(a, settings, heldout=a.mode == "heldout")
     else:
         cmd_plan_or_run(a, settings, send=a.mode == "run")
 
