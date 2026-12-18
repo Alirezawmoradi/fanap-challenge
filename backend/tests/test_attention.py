@@ -278,16 +278,30 @@ def test_attention_module_does_not_import_the_classifier_or_any_llm_code() -> No
 
 
 def test_endpoint_works_while_every_llm_path_raises(monkeypatch: pytest.MonkeyPatch) -> None:
+    import dataclasses
+
     import httpx
 
     from app import classify, llm
+    from app.config import get_settings
+
+    # Built before the patches, with no injected transport: the real network path. The URL is
+    # unroutable and only this object sees it; the endpoint's own settings still have no LLM.
+    real_client = llm.LLMClient(dataclasses.replace(get_settings(), llm_base_url="http://llm.invalid/v1"))
 
     def boom(*_args, **_kwargs):
         raise AssertionError("attention-times must not reach the LLM")
 
-    monkeypatch.setattr(httpx.Client, "send", boom)
+    # The network transport, not httpx.Client.send: Starlette's TestClient is an httpx.Client
+    # with its own (non-HTTPTransport) transport, so patching Client.send broke the test itself.
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", boom)
     monkeypatch.setattr(llm.LLMClient, "__init__", boom)
     monkeypatch.setattr(classify, "classify_rows", boom)
+
+    # Sanity: the patches really cover the LLM's HTTP path, so this test fails if they ever stop.
+    with pytest.raises(AssertionError, match="must not reach the LLM"):
+        real_client.draft("system", "user", timeout=1.0, max_tokens=5)
+
     assert _one("2026-10-26T07:00:00Z", _item()) == (True, 60)
 
 
