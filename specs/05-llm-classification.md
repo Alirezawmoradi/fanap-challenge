@@ -151,6 +151,10 @@ Classify each original message's category (and an LLM severity opinion) with an 
 19. **No draft prefetch on upload** (audit 9). `api.py` passes `prefetch_drafts=True`, so with an LLM configured every upload drafts a reply for every urgent message: it breaks "drafts only on click" and would spend the dry run's quota. Removed now, with a failing test first, before the dry run. The rest of the drafts work stays in the drafts spec. *(Open point 2: yes.)*
 20. **`category_source`** in the API details: `"llm"` (answered in this run), `"cache"` (runtime cache), `"seed"` (committed seed) or `"rules"` (keyword fallback). CLI unchanged. *(Open point 6: yes.)*
 
+## After the sample run (2026-12-18)
+21. **Prompt frozen at `PROMPT_VERSION = 1`.** Sample run: 19 requests, no failures, no invalid rows. Measurement on the 313 labelled messages: LLM **98.7 %** (309/313) vs keywords 68.4 %, which clears decision 8. Two of the four misses are model errors the prompt already covers (#137 "Can I swap it?" → refund; #271 «فقط بگید بسته کی می‌رسه» → payment). The other two are borderline (#245, #259). **Not fixed:** changing the prompt for them would be tuning on the measurement set, and re-running the sample would cost about 19 requests. *(Your decision after the numbers.)* Raw results: `AI_LOGS/02-claude-code-sessions/05-full-run/`.
+22. **Severity stays rules OR LLM** (decision 3), **not changed after seeing the results.** The LLM adds 4 false highs on the 313 messages and misses 1 high, which the rules catch. Both are recorded in NOTES.md, with the caveat that the rules' 63/0 is in-sample.
+
 ## Quota plan (OpenRouter free: 50 requests/day, 20/min; failed requests count)
 | step | requests |
 |---|---|
