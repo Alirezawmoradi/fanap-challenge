@@ -1,5 +1,7 @@
 # Bazarcheh support dashboard
 
+> **Reviewers, start here:** [`SUBMISSION.md`](SUBMISSION.md) (what was done, how to run it, where to read), [`WRITEUP.md`](WRITEUP.md) (the one-page writeup), [`NOTES.md`](NOTES.md) (the full engineering log) and [`AI_LOGS/`](AI_LOGS). Run with `docker compose up --build`, then open http://localhost:5173. The original brief follows unchanged; the candidate's notes are at the end, under "Implementation notes".
+
 Hi, and thanks for taking this on.
 
 Some context first. Sara, who leads support at Bazarcheh, is drowning in messages. They come in from the app, the website form, email, Telegram and Instagram, mostly in Persian, some in English, and a fair amount in that Finglish mix everyone types on their phone. A previous developer started a dashboard to help her understand what customers struggle with and to catch urgent issues fast, but left mid-way. It's partly working and we don't fully trust its numbers.
