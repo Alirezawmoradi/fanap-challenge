@@ -1,8 +1,8 @@
 // Spec 07, decisions 2, 27, 27b.
-import { HttpClient } from '../../src/services/http';
+import { AbortedError, HttpClient } from '../../src/services/http';
 import { analyzeService, createAnalyzeService } from '../../src/services/analyzeService';
 import { expectTimeout } from '../fixtures/expectTimeout';
-import { fakeFetch, jsonResponse } from '../fixtures/fakeFetch';
+import { fakeFetch, hangingFetch, jsonResponse } from '../fixtures/fakeFetch';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -26,16 +26,18 @@ describe('analyzeService', () => {
     await expectTimeout((c) => createAnalyzeService(c).analyze(file, '2026-10-26T07:00:00.000Z'), 125_000);
   });
 
-  it('passes an external signal through', async () => {
-    const fake = fakeFetch(() => jsonResponse({}));
+  it('passes an external signal through to the pending request', async () => {
+    // Aborted while the request is still pending: after it has finished there is nothing to cancel.
+    const fake = hangingFetch();
     const controller = new AbortController();
-    await createAnalyzeService(new HttpClient({ fetch: fake.fetch })).analyze(
-      new File(['x'], 'e.csv'),
-      '2026-10-26T07:00:00.000Z',
-      controller.signal,
-    );
+    const result = createAnalyzeService(new HttpClient({ fetch: fake.fetch }))
+      .analyze(new File(['x'], 'e.csv'), '2026-10-26T07:00:00.000Z', controller.signal)
+      .catch((e: unknown) => e);
+    await Promise.resolve(); // let the request start
+    expect(fake.calls).toHaveLength(1);
     controller.abort();
     expect(fake.calls[0].init.signal?.aborted).toBe(true); // combined with the timeout signal
+    expect(await result).toBeInstanceOf(AbortedError);
   });
 });
 
