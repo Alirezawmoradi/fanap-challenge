@@ -59,13 +59,13 @@ def test_the_same_keys_in_another_file_are_flagged(cs, tmp_path) -> None:
 def test_a_hex_value_in_the_seed_is_still_flagged(cs) -> None:
     module, seed = cs
     seed.write_text(SEED_TEXT.replace('"model": "m"', f'"model": "{KEY_B}"', 1), encoding="utf-8")
-    assert _rules(module.scan([seed])) == [("llm_seed.json", 8, "hex_run")]
+    assert _rules(module.scan([seed])) == [("llm_seed.json", 7, "hex_run")]
 
 
 def test_other_rules_still_apply_to_the_seed(cs) -> None:
     module, seed = cs
     seed.write_text(SEED_TEXT.replace('"model": "m"', '"model": "' + FAKE_OR_KEY + '"', 1), encoding="utf-8")
-    assert _rules(module.scan([seed])) == [("llm_seed.json", 8, "sk-or")]
+    assert _rules(module.scan([seed])) == [("llm_seed.json", 7, "sk-or")]
 
 
 def test_a_key_of_another_length_in_the_seed_is_flagged(cs) -> None:
