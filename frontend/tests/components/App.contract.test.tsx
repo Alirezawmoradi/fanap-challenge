@@ -5,8 +5,9 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import App from '../../src/App';
 import { Api } from '../../src/services/api';
 import { NetworkError } from '../../src/services/apiErrors';
+import type { MockInstance } from 'vitest';
 import type { AnalyzeResult, Draft } from '../../src/types/api';
-import { buildAttention } from '../../src/utils/sortAttention';
+import { buildAttention, splitRows } from '../../src/utils/sortAttention';
 import { message, timesReply, T0 } from '../fixtures/analyzeResult';
 
 const XSS = '<img src=x onerror="window.__xss=1">';
@@ -44,7 +45,7 @@ function draftReply(overrides: Partial<Draft>): Draft {
   return { message_id: 'M1', draft: '', language: 'en', blocked: false, warnings: [], ...overrides };
 }
 
-let draftSpy: ReturnType<typeof vi.spyOn>;
+let draftSpy: MockInstance<Api['draft']>;
 
 beforeEach(() => {
   delete (window as unknown as { __xss?: number }).__xss;
@@ -121,7 +122,7 @@ describe('urgent-count, the donut and the list share one source (buildAttention)
   it('the donut keys equal buildAttention over the same values, and match the rows', async () => {
     await upload();
     const r = result();
-    const expected = buildAttention(r.messages, timesReply(T0, UPLOAD_TIMES).items).split;
+    const expected = splitRows(buildAttention(r.messages, timesReply(T0, UPLOAD_TIMES).items).rows);
     expect(expected).toEqual({ overdue: 2, near: 1, within: 1 });
     const keys = Object.fromEntries(
       screen.getAllByTestId('overview-key').map((k) => [k.getAttribute('data-state'), Number(k.getAttribute('data-count'))]),

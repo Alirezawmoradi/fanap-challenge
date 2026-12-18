@@ -1,6 +1,6 @@
 // Spec 07, decisions 6-8: the attention rows, the time-unknown block and urgent-count all come
 // from one pure function over the messages and the latest attention-times items.
-import { buildAttention, type AttentionTime } from '../../src/utils/sortAttention';
+import { buildAttention, splitRows, type AttentionTime } from '../../src/utils/sortAttention';
 import type { Message } from '../../src/types/api';
 
 function msg(row: number, received_at: string | null, message_id = `M${row}`): Message {
@@ -108,8 +108,9 @@ describe('buildAttention split', () => {
       { row: 4, needs_attention: true, business_minutes_left: -5 },
       { row: 5, needs_attention: true, business_minutes_left: null }, // time unknown: in none of the three
     ]);
-    expect(result.split).toEqual({ overdue: 2, near: 2, within: 1 });
-    expect(result.split.overdue).toBe(result.overdueCount);
-    expect(result.split.overdue + result.split.near + result.split.within).toBe(result.rows.length);
+    const split = splitRows(result.rows);
+    expect(split).toEqual({ overdue: 2, near: 2, within: 1 });
+    expect(split.overdue).toBe(result.overdueCount);
+    expect(split.overdue + split.near + split.within).toBe(result.rows.length);
   });
 });
