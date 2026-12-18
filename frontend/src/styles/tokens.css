@@ -1,0 +1,63 @@
+/* Design tokens (spec 07, section F4). Colour carries meaning only: overdue, near breach,
+   neutral. Contrast of every text pair was checked against WCAG AA (>= 4.5:1, measured 6.0-14.8);
+   the focus ring is 5.2:1 against the surface (non-text needs 3:1). */
+:root {
+  /* Type */
+  --font-family: 'Vazirmatn', Tahoma, 'Segoe UI', system-ui, sans-serif;
+  --font-size-xs: 0.75rem;   /* 12px: codes, fine print */
+  --font-size-sm: 0.875rem;  /* 14px: meta, table */
+  --font-size-md: 1rem;      /* 16px: body */
+  --font-size-lg: 1.25rem;   /* 20px: section titles */
+  --font-size-xl: 1.5rem;    /* 24px: page title */
+  --font-size-display: 2.5rem; /* 40px: urgent-count */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.3;
+  --line-height-body: 1.7;   /* Persian script needs more room than Latin */
+
+  /* Spacing (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --content-max-width: 72rem;
+
+  /* Neutral surfaces and text */
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-border: #d9dee4;
+  --color-divider: #eceef2;
+  --color-text: #1f2933;
+  --color-text-muted: #52606d;
+
+  /* Action (buttons, links, focus) */
+  --color-accent: #1e4fa8;
+  --color-accent-hover: #183f86;
+  --color-on-accent: #ffffff;
+  --color-focus: #2563eb;
+  --focus-ring: 3px solid var(--color-focus);
+  --focus-offset: 2px;
+
+  /* Meaning */
+  --color-overdue: #b42318;
+  --color-overdue-tint: #fef3f2;
+  --color-near: #8a4b00;
+  --color-near-tint: #fffaeb;
+  --color-badge-text: #475467;   /* model signals: muted, not alarming */
+  --color-badge-bg: #f2f4f7;
+  --color-mark: #fff3c4;         /* order-ID highlight */
+
+  /* Near-breach threshold in business minutes. CSS can't compare numbers, so the code uses
+     NEAR_BREACH_MINUTES in constants/, and a test checks the two agree (spec 07, decision 28d). */
+  --near-breach-minutes: 30;
+}
