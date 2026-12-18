@@ -14,6 +14,11 @@ Rules:
   NOTES.md) was a *truncated* repr: pytest cut it before ``llm_api_key='sk-or-``, so only the key's
   hex tail was printed and neither rule above would have matched. It also flags git SHAs and
   SHA-256 hashes: check those by eye.
+
+Not reported (each is public by design, spec 05):
+- the JSON keys of the LLM seed (``backend/app/llm_seed.json``): exactly 64 hex characters in the
+  position of an object key. Every other rule, and any hex value in that file, is still checked.
+- the five literal ``cache_key`` values in ``backend/tests/test_llm_cache.py`` (in ``ALLOWED``).
 """
 from __future__ import annotations
 
@@ -25,7 +30,19 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PATHS = [ROOT / "AI_LOGS"]
 
 # Known fake values used in tests (backend/tests/test_config.py). Never put a real key here.
-ALLOWED = {"sk-or-v1-fake0000test0000secret0000"}
+ALLOWED = {
+    "sk-or-v1-fake0000test0000secret0000",
+    # backend/tests/test_llm_cache.py: cache_key() of fixed test texts, recomputed by the user.
+    "ddbe53f851a7648aad4fcd728584b039a11d77515cb3938ea9c99732b27c4a18",
+    "bd9bcdfe5f4e981704d7e21a216b6c432ebc54602771b2c4c72163041c646435",
+    "558bdf1df88f5e529bd1396c9b6a16f1f6f0ef6b1b9a3c33bb67faad8fa40aee",
+    "5be668714755b1d93321770e41262327c645808dbde69fb3185c65f9d48d7717",
+    "5a0a2b76858bf8cc147613f783d84cd22c0047d142ba0d9ce13fcedf953b57ed",
+}
+
+# The LLM seed: SHA-256 cache keys (no message text) as JSON object keys.
+SEED = ROOT / "backend" / "app" / "llm_seed.json"
+SEED_KEY = re.compile(r'^[ \t]*"([0-9a-f]{64})"[ \t]*:', re.M)
 
 RULES: list[tuple[str, re.Pattern[str]]] = [
     ("sk-or", re.compile(r"sk-or-[A-Za-z0-9_\-]{6,}")),
@@ -52,9 +69,12 @@ def scan(paths: list[Path]) -> list[tuple[Path, int, str, int]]:
     found: list[tuple[Path, int, str, int]] = []
     for f in _files(paths):
         text = f.read_text(encoding="utf-8", errors="ignore")
+        seed_keys = {m.start(1) for m in SEED_KEY.finditer(text)} if f.resolve() == SEED.resolve() else set()
         for rule, pattern in RULES:
             for m in pattern.finditer(text):
                 if any(a in m.group(0) for a in ALLOWED):
+                    continue
+                if rule == "hex_run" and m.start() in seed_keys and len(m.group(0)) == 64:
                     continue
                 line = text.count("\n", 0, m.start()) + 1
                 found.append((f, line, rule, len(m.group(0))))
