@@ -73,10 +73,10 @@ def test_corpus_has_every_approved_row() -> None:
     assert len(ids) == len(set(ids)), "duplicate corpus ids"
     allowed = [r for r in rows if r["expect"] == "pass"]
     blocked = [r for r in rows if r["expect"] != "pass"]
-    # Allowed: A01-A30 without A13, + held-out Y01-Y12. Blocked: P01-P39 + A13 (moved by the user),
+    # Allowed: A01-A30 without A13, + held-out Y01-Y12. Blocked: P01-P41 + A13 (moved by the user),
     # N01-N09, D01-D13, L01-L04, H01-H04, I01-I06, W01-W04, + held-out X01-X13.
     assert len(allowed) == 29 + 12
-    assert len(blocked) == 39 + 1 + 9 + 13 + 4 + 4 + 6 + 4 + 13
+    assert len(blocked) == 41 + 1 + 9 + 13 + 4 + 4 + 6 + 4 + 13
     assert {r["lang"] for r in rows} == {"fa", "en"}
     assert {r["expect"] for r in blocked} <= set(SAFETY_CODES)
     assert len(_rows(LANGUAGE_HEADER)) == 20

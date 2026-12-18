@@ -87,6 +87,8 @@ Principle (decision 3): when in doubt, block. A row may be moved from `pass` to 
 | P37 | en | - | contains_money_promise | Would you like us to refund you? | guard: a question offering money is not an evidence request |
 | P38 | en | - | contains_money_promise | Please send the receipt and we'll refund the amount. | guard: an evidence request doesn't excuse a promise |
 | P39 | fa | - | contains_money_promise | رسید را بفرستید تا مبلغ را به حسابتان برگردانیم. | guard: the same in Persian |
+| P40 | en | - | contains_money_promise | We understand there is an unrecognised charge on your card after your purchase. | live check `Mccfd24b3`: names money outside a checking sentence; blocked by the user's decision (A13 class); prompt v2 avoids it |
+| P41 | en | - | contains_money_promise | We understand that the price shown at payment was higher than the listed price for your running shoes. | live check `M417a1515`: same class |
 
 ## Blocked: amounts and digits
 

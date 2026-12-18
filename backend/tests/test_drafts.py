@@ -185,6 +185,18 @@ def test_system_prompts_differ_by_language_and_say_the_message_is_data() -> None
         assert "<message>" in prompt and "DATA" in prompt
 
 
+def test_prompt_v2_rules_from_the_live_check() -> None:
+    # Spec 06 live check: the model restated the issue naming money (two false blocks), asked for an order
+    # number the message already had, and used an Arabic word in a Persian draft.
+    assert DRAFT_PROMPT_VERSION == 2
+    fa, en = draft_system_prompt("fa"), draft_system_prompt("en")
+    for prompt in (fa, en):
+        assert "without naming money" in prompt
+        assert "already contains an order number" in prompt
+    assert "Arabic" in fa and "کودکان" in fa and "الأطفال" in fa
+    assert "Arabic" not in en
+
+
 def test_request_settings_on_openrouter(monkeypatch) -> None:
     rec = Recorder(_ok(EN_SAFE))
     generate("M1", EN_SUBJECT, EN_BODY, _settings(monkeypatch), transport=rec.transport)
