@@ -72,6 +72,26 @@
 - **4 LLM false highs, which become false alarms in the app under rules OR LLM:** #82 a refund 14 days late (the label is "routine late refund"); #130 "payment failed twice, money may have been held"; #195 the parcel was given to a neighbour and not yet seen; #316 the parcel was dropped at a different address. The last three are close to real high cases. **Accepted, not tuned:** the combination was decided before the results (spec 05 decisions 3 and 22), and a missed urgent message costs more than a false alarm.
 - **"Exchange → refund" is a consistent model weakness: the first fix for a prompt v2.** The LLM labels a size-exchange request as `refund` twice: sample #137 "runs a bit small… Can I swap it?", and the only miss of the held-out check (eval-only template: «سایز لباس… با جدول سایز سایت یه کم فرق داره. میشه تعویض کرد؟»). The rule and the v1 prompt both say an exchange is `product_quality`. One error in the measurement set and the same one in unseen data means it isn't noise. Not fixed in v1 (frozen, spec 05 decision 21); a v2 would bump `PROMPT_VERSION`, re-run both exports (about 28 requests) and rebuild the seed.
 
+## Spec 05: quota used and urgent counts with the seed (2026-12-18)
+- **OpenRouter free-tier requests (50/day, failed ones count):**
+
+  | date | step | requests | failed |
+  |---|---|---|---|
+  | 2026-12-17 | model comparison | 7 | 2 (Gemma, upstream 429) |
+  | 2026-12-18 | dry run (reasoning on + off) | 2 | 0 |
+  | 2026-12-18 | full sample run | 19 | 0 |
+  | 2026-12-18 | full eval run | 9 | 0 |
+
+  That's 37 in total, 30 of them on 2026-12-18. The quota plan estimated about 34 after the comparison; it took 30.
+- **Urgent counts, with and without the seed** (CLI, each export at its own export time):
+
+  | export (now) | keywords only (seed off, spec 04 numbers) | with the seed (rules OR LLM severity) |
+  |---|---|---|
+  | sample (2026-08-24T07:00:00Z) | 29 | 31 |
+  | eval (2026-04-15T07:00:00Z) | 15 | 15, the same 15 ids |
+
+  On eval the LLM adds 2 high-severity originals (both "dropped at a different address"), but both are answered, so none becomes urgent. `predictions.csv` uses the seed.
+
 ## LLM provider behaviour (input for spec 05)
 - **The free model can be unavailable for reasons we don't control.** In the model comparison (2026-12-17), both calls to `google/gemma-4-31b-it:free` returned HTTP 429 in under 2 s: "temporarily rate-limited upstream", `limit_source: upstream_provider_shared_pool` (Google AI Studio). Our own limits (20/min, 50/day) were nowhere near: every free user shares that pool. The two Nemotron models answered all 4 requests. Raw responses: `AI_LOGS/02-claude-code-sessions/05-model-comparison/`. Two consequences for spec 05:
   1. **Any LLM error falls back to the keyword rules** (429, 5xx, timeout, invalid or incomplete JSON), per batch, without failing the analysis. The fallback is the normal path on a bad day, not an edge case.
