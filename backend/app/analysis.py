@@ -13,7 +13,7 @@ from .dedup import original_positions
 from .drafts import prefetch
 from .ingest import IngestWarning, read_export
 from .orders import extract_order_ref
-from .severity import is_high_severity
+from .severity import is_high_by_rules, is_high_severity
 from .urgency import business_minutes_left, is_answered, is_urgent
 
 
@@ -49,8 +49,13 @@ def _group_answered_at(df: pd.DataFrame, original_pos: list[int | None], now: da
     return [first.get(i if p is None else p, pd.NaT) for i, p in enumerate(original_pos)]
 
 
-def enrich(df: pd.DataFrame, now: datetime, settings: Settings) -> pd.DataFrame:
-    """Add order_ref, duplicate_of, category, severity, urgency and attention columns."""
+def enrich(
+    df: pd.DataFrame, now: datetime, settings: Settings, llm_budget_seconds: float | None = None
+) -> tuple[pd.DataFrame, list[dict[str, Any]]]:
+    """Add order_ref, duplicate_of, category, severity, urgency and attention columns.
+
+    Also returns the classification warnings (spec 05: cache trouble, ``llm_fallback``).
+    """
     df = df.copy()
     df["order_ref"] = [extract_order_ref(o, b) for o, b in zip(df["order_ref"], df["body"])]
     original_pos = original_positions(df)
@@ -62,15 +67,19 @@ def enrich(df: pd.DataFrame, now: datetime, settings: Settings) -> pd.DataFrame:
     canonical = df["duplicate_of"].isna()
     canonical_pos = [i for i, c in enumerate(canonical) if c]
     originals = df.iloc[canonical_pos]
-    results = classify_rows(originals, settings)
-    high = {
-        pos: is_high_severity(subject, body, result.severity)
-        for pos, subject, body, result in zip(canonical_pos, originals["subject"], originals["body"], results)
+    results, classify_warnings = classify_rows(originals, settings, budget_seconds=llm_budget_seconds)
+    rules_high = {
+        pos: is_high_by_rules(subject, body)
+        for pos, subject, body in zip(canonical_pos, originals["subject"], originals["body"])
     }
-    category = {pos: result.category for pos, result in zip(canonical_pos, results)}
+    by_pos = dict(zip(canonical_pos, results))
     source = [i if p is None else p for i, p in enumerate(original_pos)]
-    df["category"] = [category[g] for g in source]
-    df["high_severity"] = [high[g] for g in source]
+    df["category"] = [by_pos[g].category for g in source]
+    df["category_source"] = [by_pos[g].source for g in source]
+    df["severity_llm"] = pd.Series([by_pos[g].severity for g in source], index=df.index, dtype=object)
+    # Rules OR LLM (spec 04, decision 6); flag rules-high that the model calls low/medium (spec 05, decision 3).
+    df["high_severity"] = [rules_high[g] or by_pos[g].severity == "high" for g in source]
+    df["severity_disagreement"] = [rules_high[g] and by_pos[g].severity in ("low", "medium") for g in source]
 
     sla = settings.urgent_sla_minutes
     answered = _group_answered_at(df, original_pos, now)
@@ -88,7 +97,7 @@ def enrich(df: pd.DataFrame, now: datetime, settings: Settings) -> pd.DataFrame:
         index=df.index,
         dtype=object,
     )
-    return df
+    return df, classify_warnings
 
 
 def answered_before_received(df: pd.DataFrame) -> list[IngestWarning]:
@@ -135,6 +144,9 @@ def build_report(df: pd.DataFrame, include_details: bool = False) -> dict[str, A
                     "body": row.body,
                     "severity": "high" if row.high_severity else "normal",
                     "high_severity": bool(row.high_severity),
+                    "severity_llm": row.severity_llm,
+                    "severity_disagreement": bool(row.severity_disagreement),
+                    "category_source": row.category_source,
                     "severity_hint": row.severity_hint,  # display only, never used to decide
                     "needs_attention": bool(row.needs_attention),
                     "business_minutes_left": (
@@ -170,13 +182,17 @@ def analyze_with_warnings(
     settings: Settings | None = None,
     include_details: bool = False,
     prefetch_drafts: bool = False,
+    llm_budget_seconds: float | None = None,
 ) -> tuple[dict[str, Any], list[IngestWarning]]:
-    """Like ``analyze``, plus the ingest warnings (spec 02, decision 12)."""
+    """Like ``analyze``, plus the warnings (spec 02, decision 12; spec 05 classification warnings).
+
+    ``llm_budget_seconds``: the dashboard's LLM time budget; None (the CLI) means no budget.
+    """
     settings = settings or get_settings()
     now = now or datetime.now(timezone.utc)
     df, warnings = read_export(source)
-    df = enrich(df, now, settings)
-    warnings = warnings + answered_before_received(df)
+    df, classify_warnings = enrich(df, now, settings, llm_budget_seconds)
+    warnings = warnings + answered_before_received(df) + classify_warnings
     report = build_report(df, include_details=include_details)
     if prefetch_drafts:
         # drafts are generated up front so they are instant when requested

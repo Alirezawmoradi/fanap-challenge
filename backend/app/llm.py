@@ -56,13 +56,6 @@ Exactly one entry per message, using the message's i number."""
 
 
 @dataclass(frozen=True)
-class MessageToClassify:
-    message_id: str
-    subject: str
-    body: str
-
-
-@dataclass(frozen=True)
 class Classification:
     category: str
     severity: str | None
@@ -224,22 +217,6 @@ class LLMClient:
             return BatchOutcome(parse_results(content, finish_reason, n))
         except InvalidOutput as exc:
             return failed("invalid_output", str(exc))
-
-    def classify(self, messages: list[MessageToClassify]) -> dict[str, Classification]:
-        """Transitional: batched, but still keyed by message_id for classify_rows.
-
-        Replaced by row-position orchestration in classify.py (spec 05, next step).
-        """
-        results: dict[str, Classification] = {}
-        for start in range(0, len(messages), self._batch_size):
-            chunk = messages[start:start + self._batch_size]
-            outcome = self.classify_batch([(m.subject, m.body) for m in chunk])
-            for m, r in zip(chunk, outcome.results):
-                if r is not None:
-                    results[m.message_id] = r
-            if outcome.failure in ("rate_limited", "auth"):
-                break
-        return results
 
     def complete_text(self, prompt: str) -> str:
         """Free text (drafts). Unchanged behaviour; the drafts spec reworks it."""

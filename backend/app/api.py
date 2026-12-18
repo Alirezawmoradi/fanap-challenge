@@ -37,6 +37,10 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+# Spec 05, decision 11: LLM time per upload, kept under nginx's proxy_read_timeout (120 s).
+DASHBOARD_LLM_BUDGET_SECONDS = 90.0
+
+
 @app.post("/api/analyze")
 async def analyze_upload(
     file: UploadFile = File(...),
@@ -51,7 +55,9 @@ async def analyze_upload(
         raise HTTPException(status_code=400, detail=f"invalid 'now': {exc}") from exc
     try:
         # No draft prefetch: drafts are made only when Sara clicks (brief; spec 05, decision 19).
-        report, warnings = analyze_with_warnings(io.BytesIO(content), now=reference_time, include_details=True)
+        report, warnings = analyze_with_warnings(
+            io.BytesIO(content), now=reference_time, include_details=True, llm_budget_seconds=DASHBOARD_LLM_BUDGET_SECONDS
+        )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     report["warnings"] = warnings  # always present, possibly empty (spec 02)
