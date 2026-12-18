@@ -133,7 +133,13 @@ export const fa = {
   },
   table: {
     title: 'همه‌ی پیام‌ها',
-    showing: (n: string, total: string) => `نمایش ${n} از ${total}`,
+    pages: {
+      label: 'صفحه‌های جدول پیام‌ها',
+      previous: 'قبلی',
+      next: 'بعدی',
+      page: (page: string, count: string) => `صفحه‌ی ${page} از ${count}`,
+      range: (first: string, last: string, total: string) => `نمایش ${first} تا ${last} از ${total}`,
+    },
     columns: {
       id: 'شناسه',
       received: 'دریافت',

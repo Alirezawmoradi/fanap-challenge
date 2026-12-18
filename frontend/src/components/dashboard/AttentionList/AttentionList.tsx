@@ -16,7 +16,9 @@ interface Props {
   onDraft: (entry: AttentionRowEntry) => void;
 }
 
-/** The queue (spec 07, decisions 6-11, 15): most overdue first, then closest to breach. */
+/** The queue (spec 07, decisions 6-11, 15): most overdue first, then closest to breach.
+ *  Every row stays in the DOM, no paging or virtualization: QA counts them against urgent-count
+ *  (decision 10). From 1100px up the rows scroll in their own box under the heading (28k). */
 export default function AttentionList({ attention, slaMinutes, selectedRow, drafts, onSelect, onDraft }: Props) {
   return (
     <Panel className={styles.panel} aria-labelledby="queue-title">
@@ -26,28 +28,30 @@ export default function AttentionList({ attention, slaMinutes, selectedRow, draf
         </h2>
         <small>{fa.queue.order}</small>
       </div>
-      <TimeUnknownBlock entries={attention.timeUnknown} />
-      {attention.rows.length === 0 ? (
-        <div className={styles.empty}>
-          <span className={styles.emptyRing} aria-hidden="true" />
-          <b>{fa.queue.emptyTitle}</b>
-          <p>{fa.queue.empty}</p>
-        </div>
-      ) : (
-        <div>
-          {attention.rows.map((entry) => (
-            <AttentionRow
-              key={entry.row}
-              entry={entry}
-              slaMinutes={slaMinutes}
-              selected={entry.row === selectedRow}
-              draft={drafts[entry.row]}
-              onSelect={() => onSelect(entry)}
-              onDraft={() => onDraft(entry)}
-            />
-          ))}
-        </div>
-      )}
+      <div className={styles.scroll}>
+        <TimeUnknownBlock entries={attention.timeUnknown} />
+        {attention.rows.length === 0 ? (
+          <div className={styles.empty}>
+            <span className={styles.emptyRing} aria-hidden="true" />
+            <b>{fa.queue.emptyTitle}</b>
+            <p>{fa.queue.empty}</p>
+          </div>
+        ) : (
+          <div>
+            {attention.rows.map((entry) => (
+              <AttentionRow
+                key={entry.row}
+                entry={entry}
+                slaMinutes={slaMinutes}
+                selected={entry.row === selectedRow}
+                draft={drafts[entry.row]}
+                onSelect={() => onSelect(entry)}
+                onDraft={() => onDraft(entry)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </Panel>
   );
 }
