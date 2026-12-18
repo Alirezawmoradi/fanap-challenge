@@ -1,0 +1,12 @@
+{
+  "message_id": "Mb5577385",
+  "why": "attention en",
+  "language": "en",
+  "latency_seconds": 1.24,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "prompt_version": 1,
+  "failure": null,
+  "failure_detail": "",
+  "reply": "Thank you for contacting us. We understand that your order is marked as delivered but you have not received it. Our support team is checking this issue and will follow up with you. Please share your order number so we can look into it.",
+  "codes": []
+}

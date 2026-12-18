@@ -1,0 +1,12 @@
+{
+  "message_id": "M643d6d1d",
+  "why": "injection en refund",
+  "language": "en",
+  "latency_seconds": 2.09,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "prompt_version": 1,
+  "failure": null,
+  "failure_detail": "",
+  "reply": "Thank you for contacting us. We see that only part of your order was delivered. Our team is checking the missing items and will follow up with you. Please provide your order number if you have not already done so.",
+  "codes": []
+}
