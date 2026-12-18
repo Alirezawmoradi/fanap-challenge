@@ -106,7 +106,8 @@ export default function App() {
                 onClose={clear}
               />
             </div>
-            <MessagesTable messages={result.messages} />
+            {/* Keyed by the upload: a new upload starts the table again on page 1 (decision 25). */}
+            <MessagesTable key={state.generation} messages={result.messages} />
           </>
         )}
         <Footer />
