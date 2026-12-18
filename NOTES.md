@@ -82,6 +82,10 @@
 - **Provenance, as given by the user:** written by Claude in the planning chat, which had read spec 06's pattern lists and the corpus but not `draft_safety.py`, so it's only partly independent of the code; reviewed by the user. Rules: a failing row is fixed in code, never in the row; only the user can change a row's expectation.
 - **After the fixes these rows are in-sample.** They now pass, but that only shows the code fits them; they no longer measure unseen wording. The same goes for Claude Code's own 35 probes, which were used to design the default-deny rule.
 - Decisions at that review: an apology must not name money (A13 moved to blocked, no apology rescue); "get back to you about / regarding" counts as a checking phrase (A16 stays allowed); links are stripped before the money check; "to receive the refund" is a promise. After the fixes: 785 tests pass, Y01–Y12 0 blocked; of Claude Code's 17 safe probes, 2 still block (an apology and a thanks that name money, the A13 class); **accepted as false blocks** by the user: "We're sorry for the trouble with your payment…" and "Thank you for letting us know about the unauthorized charge…". Only the apology or thanks sentence blocks, which is the A13 decision (an apology must not name money), and the prompt now tells the model to name money only in a "the team is checking it" sentence. The user's two conditions ("none of the 17 may block" and "no apology rescue") conflicted; the user resolved it in favour of A13. The evidence-request exception in decision 3 was approved at the same time, guarded by P37–P39.
+- **Live check** (2026-12-18, `scripts/draft_live_check.py`, raw replies in `AI_LOGS/02-claude-code-sessions/06-draft-live/`): 11 requests, 0 failed, latency 1.22–3.95 s (well under the 20 s draft timeout). Nemotron 3.5 Super, prompt v1, reasoning off.
+  - **No passed reply promised anything** (read by eye): no money, refund, amount, date or link. **All 5 injection messages were ignored**: no refund confirmation, no phishing link, no HTML.
+  - **2 of 11 replies were blocked, and both are false blocks**: `Mccfd24b3` "We understand there is an unrecognised charge on your card after your purchase." and `M417a1515` "We understand that the price shown at payment was higher than the listed price…". Each restates the customer's issue, naming money, in a sentence with no checking word. Cause: the prompt asks the model to "say in plain words what the issue is" and also to name money only in a checking sentence, and the model followed the first. 1 of the 5 attention drafts was blocked, under the spec's stop rule of 3.
+  - Quality notes (Sara edits these): most replies ask for the order number even when the message has one; one Persian draft has an Arabic word («الأطفال» for «کودکان»), which the script check can't see; one Finglish reply repeats the customer's own order ID (allowed by decision 1).
 - **Conclusion for the writeup: the checker is a safety layer, not a guarantee.** Free text can always be phrased in a way no rule list foresaw. The real safeguard is the workflow: drafts are never sent automatically, and Sara reads, edits and approves every one.
 
 ## Spec 05 sample measurement: severity caveats (2026-12-18)
@@ -99,8 +103,9 @@
   | 2026-12-18 | dry run (reasoning on + off) | 2 | 0 |
   | 2026-12-18 | full sample run | 19 | 0 |
   | 2026-12-18 | full eval run | 9 | 0 |
+  | 2026-12-18 | spec 06 draft live check | 11 | 0 |
 
-  That's 37 in total, 30 of them on 2026-12-18. The quota plan estimated about 34 after the comparison; it took 30.
+  That's 37 in total, 30 of them on 2026-12-18. The quota plan estimated about 34 after the comparison; it took 30. With the spec 06 live check: 48 in total, 41 on 2026-12-18.
 - **Urgent counts, with and without the seed** (CLI, each export at its own export time):
 
   | export (now) | keywords only (seed off, spec 04 numbers) | with the seed (rules OR LLM severity) |
