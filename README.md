@@ -144,9 +144,30 @@ All are read from the environment (`.env`, passed through by Compose). Defaults 
 | `LLM_MODEL` | (see `.env.example`) | measured with `nvidia/nemotron-3.5-super-vl:free` on OpenRouter. |
 | `LLM_BATCH_SIZE` | `30` | messages per classification request (the free tier counts requests, not messages). |
 | `LLM_TIMEOUT_SECONDS` | `60` | per request; the dry run measured 6.7 s for 30 messages. Never longer than the dashboard's 90 s budget. |
+| `LLM_DRAFT_TIMEOUT_SECONDS` | `20` | per draft-reply request (spec 06). Must be under `110`, so a draft always ends before nginx's 120 s `proxy_read_timeout`; the live check measured 1.1–4.0 s. |
 | `LLM_REASONING` | `off` | `off` asks **OpenRouter** to skip the model's reasoning step (`"reasoning": {"enabled": false}`): about 13× faster with the same categories in the dry run. **`on` does not turn reasoning on: it sends nothing, so the provider's own default applies.** Other providers never get the field (they may reject unknown fields), whatever the value. |
 
 Invalid values stop the app at startup with an error naming the variable.
+
+### Draft replies (`POST /api/draft`, spec 06)
+- **Only on click, never in advance.** Uploading a file never makes a draft. One click is at most one LLM request; the same text again is answered from the draft cache.
+- **Always `200`, never a hang.** If the LLM is not configured, rate-limited, slow (over `LLM_DRAFT_TIMEOUT_SECONDS`), returns an error or an empty/truncated reply, or anything unexpected happens, the answer is `blocked: true`, `draft: ""` and one warning. Each warning is `"<code>: <Persian sentence for Sara>"`, e.g. `llm_not_configured: …`. Without a key every draft is `llm_not_configured`: there is no template fallback (the brief says to block).
+- **Language** is detected in code from the body (the subject if the body is empty): Persian script or Finglish → `fa` (the draft is in Persian script), English → `en`; when it can't be told, `fa`.
+- **Customer text is untrusted.** Only the subject and body go to the LLM, inside `<message>` tags with `<` and `>` escaped, and the prompt says they are data. `message_id` and `customer_id` are never sent.
+- **Every draft is checked in code before it is shown** (`backend/app/draft_safety.py`), including cached ones, every time. It is blocked if it contains:
+  - HTML (`<`, `>`, `&lt;`, `&gt;`), a link or an email address;
+  - any digit in any script, except the exact `BZ-` order ID from the customer's own message;
+  - an amount or currency word, or a date, weekday, month or deadline;
+  - a money promise. **Default-deny:** a sentence that names money passes only if it says the team is checking it, or asks the customer for information or evidence ("Could you tell us how you paid?"). An apology that names money is blocked too;
+  - compensation (voucher, credit, "free of charge", «جبران», «رایگان»…);
+  - the wrong language.
+- **How well it works, honestly:** on a held-out set written outside the code, it missed 3 of 13 promises (compensation idioms, since fixed) and blocked 0 of 12 safe sentences; in the live check (15 real drafts, 5 of them for injection messages) no shown draft promised anything and every injection was ignored. The test corpus is `specs/06-draft-safety-corpus.md`. **The checker is a safety layer, not a guarantee:** the real safeguard is that nothing is sent automatically. Sara reads, edits and approves every draft, and approving only copies the text.
+- **Cache:** only drafts that passed the check are kept, keyed by a hash of the prompt version, the language and the normalised text (no message ID). In Docker: `/cache/draft_cache.json` on the `llm-cache` volume (`LLM_DRAFT_CACHE_PATH`); locally `backend/.cache/draft_cache.json` (git-ignored). Blocked and failed results are never cached, so another click tries again (and spends a request).
+- **Re-run the live check** (needs a key; one request per message, stops at the first failure): `scripts/draft_live_check.py plan|run OUTDIR [--only ID,ID] [--stop-on-block]`, from the repo root:
+  ```bash
+  docker compose run --rm --no-deps -e PYTHONPATH=/app -v ./backend:/app -v .:/repo backend \
+    python /repo/scripts/draft_live_check.py plan /repo/AI_LOGS/02-claude-code-sessions/06-draft-live
+  ```
 
 ### LLM cache
 - Every validated classification is cached by content (a hash of the prompt version and the normalised subject and body; no message text is stored). Nothing is classified twice, and a resend reuses its original's answer. In Docker the cache is in the named volume `llm-cache` (`/cache/llm_cache.json`); locally in `backend/.cache/` (git-ignored).
