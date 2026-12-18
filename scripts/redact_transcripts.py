@@ -27,6 +27,8 @@ PATTERNS = [
     re.compile(r"(\\?\"llm_api_key\\?\"\s*:\s*\\?\")[^\"\\]*(\\?\")", re.IGNORECASE),
     # Environment-style assignments: LLM_API_KEY=value (up to whitespace or a quote).
     re.compile(r"(LLM_API_KEY=)(?![\s'\"]|$|\[REDACTED\])[^\s'\"\\]+"),
+    # A repr truncated by pytest ("Se...<tail>', llm_model=..."): the key's tail without its prefix.
+    re.compile(r"(\.\.\.)[0-9A-Za-z]{12,}(?=\\?['\"],\s*llm_model=)"),
     # Authorization headers.
     re.compile(r"(Bearer\s+)[A-Za-z0-9._-]{16,}"),
 ]

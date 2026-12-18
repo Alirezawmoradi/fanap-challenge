@@ -8,7 +8,7 @@ How AI tools were used on this task, in order.
 - `working-rules-draft.md`: first draft of the rules for Claude Code (contracts, domain rules, edge cases, draft safety). It was merged with the output of `/init` into the repo's `CLAUDE.md`.
 
 ## 02-claude-code-sessions/ — Claude Code, implementation
-- Exported session transcripts.
+- `transcripts/`: the raw Claude Code sessions for this repo (JSONL, one file per session), copied unchanged except for redaction. `scripts/redact_transcripts.py` replaced every key-shaped value with `[REDACTED]`, including the tail of the old OpenRouter key that a pytest diff once printed (see NOTES.md; that key was rotated before publishing). `scripts/check_secrets.py` on this folder still lists two kinds of hits, both reviewed: the redaction placeholder itself (a key field whose value is `[REDACTED]`) and 64-character hex runs, which are SHA-256 hashes (LLM cache keys, file hashes), not keys. No `sk-or-` value and no key fragment remains.
 
 ## How the work was done: SDD + TDD
 - **Spec first (SDD).** Before any code, the brief was turned into a written spec: contracts, domain rules, edge cases and draft-safety rules (`CLAUDE.md`). Then, per feature, Claude Code asks questions grounded in the code until the behavior is clear, writes a short spec (in scope, out of scope, decisions, open points), and waits for approval before tests and code. Approved specs are kept in `specs/`. Every test and every change traces back to a line of a spec.
