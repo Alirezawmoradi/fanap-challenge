@@ -1,9 +1,14 @@
 """Scan files for leaked API keys before committing transcripts.
 
-    python scripts/check_secrets.py              # scans AI_LOGS/
-    python scripts/check_secrets.py PATH [PATH]  # scans AI_LOGS/ plus the given files/folders
+    python scripts/check_secrets.py              # scans what git would publish
+    python scripts/check_secrets.py PATH [PATH]  # scans only the given files/folders
 
-Exits 1 if anything is found, 0 if clean. It prints the file, line, rule and match length, never
+Default: the files of ``git ls-files --cached --others --exclude-standard``: tracked files plus
+untracked ones that aren't git-ignored. So ``.env`` and anything else git-ignored is never read,
+without hard-coding names. Explicit paths are scanned whatever git thinks of them, e.g. a Claude
+Code transcript before it is copied into AI_LOGS.
+
+Exits 1 if anything is found, 0 if clean, 2 if git can't list the files (never "clean" then). It prints the file, line, rule and match length, never
 the matched text itself, so running it can't leak the key a second time.
 
 Rules:
@@ -23,11 +28,12 @@ Not reported (each is public by design, spec 05):
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_PATHS = [ROOT / "AI_LOGS"]
+GIT_CMD = ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"]
 
 # Known fake values used in tests (backend/tests/test_config.py). Never put a real key here.
 ALLOWED = {
@@ -81,8 +87,23 @@ def scan(paths: list[Path]) -> list[tuple[Path, int, str, int]]:
     return sorted(set(found))
 
 
+def published_files() -> list[Path]:
+    """What git would publish, relative to ROOT. Listed files missing from disk are skipped."""
+    result = subprocess.run(GIT_CMD, cwd=ROOT, capture_output=True, check=True)
+    names = [n for n in result.stdout.decode("utf-8").split("\0") if n]
+    return [ROOT / n for n in names if (ROOT / n).is_file()]
+
+
 def main(argv: list[str]) -> int:
-    paths = DEFAULT_PATHS + [Path(a).resolve() for a in argv]
+    if argv:
+        paths = [Path(a).resolve() for a in argv]
+    else:
+        try:
+            paths = published_files()
+        except (OSError, subprocess.CalledProcessError) as exc:
+            print(f"error: `{' '.join(GIT_CMD[:-1])}` failed ({type(exc).__name__}); nothing was scanned. "
+                  "Pass the paths to scan explicitly.", file=sys.stderr)
+            return 2
     found = scan(paths)
     for f, line, rule, length in found:
         try:
