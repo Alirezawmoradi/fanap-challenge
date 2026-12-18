@@ -94,7 +94,7 @@ Each one is confirmed with a failing test first.
 28c. **The countdown is not a live region:** no `aria-live`, `role="timer"`, `role="status"` or `role="alert"` on the countdown, the attention rows or the list (57 rows would be announced every minute).
 
 ### F3. Services design *[spec change, 2026-12-18; replaced at the step 7 review by the developer's decision]*
-27a. **One `Api` class in one file, `services/api.ts`, used as a frozen singleton.** It holds every endpoint as a method, `analyze(file, now, signal)`, `attentionTimes(now, items, signal)` and `draft(message, signal)`, each with its own timeout from decision 27, plus one private `request<T>()` with all the shared logic. The constructor takes `baseUrl` (default `'/api'`) and a `fetch` implementation (default: the global `fetch`, looked up at call time), so tests build their own `Api` with a fake fetch instead of mocking the global. The bottom of the file: `const api = new Api(); Object.freeze(api); export default api;`, and the class is exported too. The error classes live in the same file. No other files in `services/`. `request<T>()` owns:
+27a. **One `Api` class in one file, `services/api.ts`, used as a frozen singleton.** It holds every endpoint as a method, `analyze(file, now, signal)`, `attentionTimes(now, items, signal)` and `draft(message, signal)`, each with its own timeout from decision 27, plus one private `request<T>()` with all the shared logic. The constructor takes `baseUrl` (default `'/api'`) and a `fetch` implementation (default: the global `fetch`, looked up at call time), so tests build their own `Api` with a fake fetch instead of mocking the global. The bottom of the file: `const api = new Api(); Object.freeze(api); export default api;`, and the class is exported too. The error classes live in their own file, `services/apiErrors.ts`, imported by `api.ts` and by every module that checks them *[changed at the developer's request after step 7]*. No other files in `services/`. `request<T>()` owns:
    - a per-request timeout through an `AbortController`, whose timer is **always cleared in `finally`**;
    - an optional external `signal` (a new upload, unmount) merged by hand with the timeout (jsdom has no `AbortSignal.any`): whichever fires first aborts the request;
    - `!res.ok` → a typed `ApiError` with `status` and the backend's `detail` (FastAPI `{"detail": ...}`, else the response text);
@@ -120,7 +120,8 @@ A calm working dashboard that Sara uses all day, not a landing page.
 ```
 src/
   main.tsx, App.tsx          (layout and wiring only)
-  services/  api.ts (the Api class with every endpoint and the shared request logic, the error classes, and the frozen default instance)
+  services/  api.ts (the Api class with every endpoint and the shared request logic, and the frozen default instance),
+             apiErrors.ts (ApiError, TimeoutError, AbortedError, NetworkError)
   hooks/     useAnalysis.ts, useLiveAttention.ts, useDraft.ts, useClipboard.ts
   components/ui/         generic, reusable: Button, Badge, Card, Banner, Collapsible, StatTile, Spinner
   components/dashboard/  UploadForm, SummaryTiles, CategoryBreakdown, AttentionList (+ AttentionRow, Countdown),
