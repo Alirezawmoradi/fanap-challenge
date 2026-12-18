@@ -86,24 +86,24 @@ Each one is confirmed with a failing test first.
     - uploading: «در حال تحلیل… ممکن است تا دو دقیقه طول بکشد» with a spinner; the analyze button is disabled;
     - upload error: «تحلیل فایل ناموفق بود» plus the backend's `detail` in small LTR text; the previous result is cleared;
     - empty attention list: «پیامی در انتظار پاسخ نیست» and `urgent-count` «۰».
-27. **Request timeouts** (`services/http.ts`): analyze 125 s (the backend's 90 s LLM budget plus parsing, just over nginx's 120 s, so nginx answers first); attention-times 10 s; draft 30 s (backend draft timeout 20 s, under nginx 120 s). A timeout is a failure handled as in decisions 4, 16 and 26.
+27. **Request timeouts** (`services/api.ts`): analyze 125 s (the backend's 90 s LLM budget plus parsing, just over nginx's 120 s, so nginx answers first); attention-times 10 s; draft 30 s (backend draft timeout 20 s, under nginx 120 s). A timeout is a failure handled as in decisions 4, 16 and 26.
 
 ### F2. Accessibility *[approval]*
 28a. **Announced messages:** `draft-warning` and the upload error have `role="alert"`; the refresh-failed notice has `aria-live="polite"` (it can repeat every minute, so it must not interrupt).
 28b. **Each `draft-button` has an accessible name that includes the message id**, e.g. `aria-label` «نوشتن پیش‌نویس پاسخ برای پیام M1a2b3c4d» (the template lives in `constants/fa.ts`).
 28c. **The countdown is not a live region:** no `aria-live`, `role="timer"`, `role="status"` or `role="alert"` on the countdown, the attention rows or the list (57 rows would be announced every minute).
 
-### F3. Services design *[spec change, 2026-12-18]*
-27a. **One `HttpClient` class** in `services/http.ts`, exported as a single instance: `export const httpClient = new HttpClient()`. Its constructor takes `baseUrl` and a `fetch` implementation (defaults: `''` and the global `fetch`), so tests inject a fake fetch instead of mocking the global. It owns everything shared:
+### F3. Services design *[spec change, 2026-12-18; replaced at the step 7 review by the developer's decision]*
+27a. **One `Api` class in one file, `services/api.ts`, used as a frozen singleton.** It holds every endpoint as a method, `analyze(file, now, signal)`, `attentionTimes(now, items, signal)` and `draft(message, signal)`, each with its own timeout from decision 27, plus one private `request<T>()` with all the shared logic. The constructor takes `baseUrl` (default `'/api'`) and a `fetch` implementation (default: the global `fetch`, looked up at call time), so tests build their own `Api` with a fake fetch instead of mocking the global. The bottom of the file: `const api = new Api(); Object.freeze(api); export default api;`, and the class is exported too. The error classes live in the same file. No other files in `services/`. `request<T>()` owns:
    - a per-request timeout through an `AbortController`, whose timer is **always cleared in `finally`**;
-   - an optional external `signal` (a new upload, unmount) combined with the timeout: whichever fires first aborts the request;
+   - an optional external `signal` (a new upload, unmount) merged by hand with the timeout (jsdom has no `AbortSignal.any`): whichever fires first aborts the request;
    - `!res.ok` → a typed `ApiError` with `status` and the backend's `detail` (FastAPI `{"detail": ...}`, else the response text);
    - invalid JSON in a 2xx reply → `ApiError`;
-   - a distinct `TimeoutError` for the timeout, and an external abort reported as an abort, never as a timeout;
+   - a distinct `TimeoutError` for the timeout, and an external abort reported as an `AbortedError`, never as a timeout;
    - a fetch rejection (failed connection) → a typed `NetworkError` that keeps the original error in `cause`; an `AbortError` is still reported as an abort. Unwrapped, a bug in our own code (also a `TypeError`) would be shown to Sara as a connection problem and hidden. *[step 6 review]*
    - no `try/catch` that only rethrows.
-27b. **Each service is a small object that uses `httpClient`**, a few lines each, with its own timeout from decision 27: `analyzeService.analyze(file, now, signal)`, `attentionService.times(now, items, signal)`, `draftService.request(message, signal)`. There is no class that holds every endpoint. The code is written fresh, not copied from anywhere.
-27c. **Tests:** `HttpClient` gets an injected fake fetch (timeout with fake timers, timer cleared on success and on error, external abort, combined signal, `ApiError` status and detail, invalid JSON). The service tests use an `HttpClient` built with a fake fetch and check URL, method, body and timeout. Hook and component tests replace the service objects' methods (`vi.spyOn`) and never touch `fetch`.
+27b. **Why one class** *(the developer's decision)*: one place to see every endpoint the dashboard calls; with three endpoints it isn't a god class. This replaces the earlier `HttpClient` + three service files design (decision 27b of the first version); behaviour and every approved expected value stay the same. The code is written fresh, not copied from anywhere.
+27c. **Tests:** `tests/services/api.test.ts` builds `new Api('/api', fakeFetch)` and checks, through the endpoint methods, URL, method, body, timeout per endpoint, timer cleared on success and on every error, external abort, already-aborted signal, timeout winning over a later abort, `ApiError` status and detail, invalid JSON, `NetworkError` with `cause`. Hook and component tests replace the singleton's methods with `vi.spyOn(Api.prototype, ...)` (the instance is frozen, so its own properties can't be replaced) and never touch `fetch`.
 
 ### F4. Visual design *[spec change, 2026-12-18]*
 A calm working dashboard that Sara uses all day, not a landing page.
@@ -114,13 +114,13 @@ A calm working dashboard that Sara uses all day, not a landing page.
 28h. **Checked by eye:** you review the look in the browser after the components step; I tell you when it's ready. Unit tests cover only the checkable parts: the state class/marker per threshold (30 → near, 31 → neutral, 0 → overdue), the token/constant agreement, and the reduced-motion rule present in the CSS.
 
 ### G. Quota
-28. **0 LLM requests in this spec** *(Q26)*. Frontend tests use fixtures (an injected fake fetch for services, replaced service methods for hooks and components; no backend, no LLM); the backend endpoint tests run with the LLM unset (`conftest.py`). The real-browser check uses the `llm_not_configured` path, which costs nothing. **At the very end I ask you before one real draft click.**
+28. **0 LLM requests in this spec** *(Q26)*. Frontend tests use fixtures (an `Api` with a fake fetch for the services test, replaced `Api` methods for hooks and components; no backend, no LLM); the backend endpoint tests run with the LLM unset (`conftest.py`). The real-browser check uses the `llm_not_configured` path, which costs nothing. **At the very end I ask you before one real draft click.**
 
 ## Architecture
 ```
 src/
   main.tsx, App.tsx          (layout and wiring only)
-  services/  http.ts (HttpClient class + httpClient instance: errors, timeout, abort), analyzeService.ts, attentionService.ts, draftService.ts (small objects using httpClient)
+  services/  api.ts (the Api class with every endpoint and the shared request logic, the error classes, and the frozen default instance)
   hooks/     useAnalysis.ts, useLiveAttention.ts, useDraft.ts, useClipboard.ts
   components/ui/         generic, reusable: Button, Badge, Card, Banner, Collapsible, StatTile, Spinner
   components/dashboard/  UploadForm, SummaryTiles, CategoryBreakdown, AttentionList (+ AttentionRow, Countdown),
@@ -155,7 +155,7 @@ Rules:
 ## Tests (traced to the decisions)
 - **Backend** (pytest): candidate selection (originals only, high only, answered ones included, `first_answered_at` = the group's earliest, including an answer on a resend); endpoint results for not overdue, exactly 0, overdue, unknown time, answered before `now`, answered after `now`, a Thursday/holiday `now` (it reuses `sla`); all the 422 cases in decision 1; 5,000 items OK and 5,001 rejected; rows with a duplicate `message_id` kept apart by `row`; the no-classifier import test and the raising-LLM test; the real-export consistency test.
 - **utils**: Persian digits (including negatives); duration text for 0, 1, 59, 60, 61, 120, -1, -60, -2370; Jalali/Tehran date; order ID segments (Latin, Persian and Arabic-Indic digits, `XBZ-1` not highlighted, HTML payload kept as text); sort order with ties.
-- **services**: `HttpClient` with an injected fake fetch (decision 27c); the analyze query includes `now`; each service uses its own timeout; the draft body has exactly the four fields.
+- **services**: `Api` built with a fake fetch (decision 27c); the analyze query includes `now`; each endpoint uses its own timeout; the draft body has exactly the four fields.
 - **hooks** (fake timers + mocked `Date.now()`): first paint at the browser's now (addition A, every render recorded); one refresh right after the upload, then every 60 s, plus on `visibilitychange`; a failure keeps the values and sets the stale state; stale replies discarded; a new upload aborts and resets; `useDraft` never fetches without a click, handles blocked/error/retry rules; `useClipboard` success and fallback.
 - **components**: every QA `data-testid` present on the right element (`upload-input`, `analyze-button`, `urgent-count`, `attention-row` + both attributes, `draft-button` inside a row, `draft-text` is a `<textarea>`, `draft-approve`, `draft-warning`); `urgent-count` = rows with minutes `<= 0`, and its `data-count` is the same Latin integer; the roles and names of 28a–28c (alerts present, draft button names contain the message id, no live region on the countdown, rows or list); time-unknown rows outside `attention-row`; all 16 draft codes show their sentence; no textarea when blocked; approve copies the edited text; English text in `dir="auto"`; page `dir="rtl"` (index.html test); the XSS tests; audit 17's missing category and total 0; the source-rule tests.
 - **By eye, not unit tests**: the look (font, spacing, RTL layout with mixed text) in a real browser; the XSS screenshot (yours).
