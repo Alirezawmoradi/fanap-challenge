@@ -34,6 +34,19 @@ export function formatTehranDateTime(iso: string | null): string {
   return `${part(p, 'year')}/${part(p, 'month')}/${part(p, 'day')} ${part(p, 'hour')}:${part(p, 'minute')}`;
 }
 
+const weekdayDateFormat = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-arabext', {
+  timeZone: TEHRAN,
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+});
+
+/** Weekday and Jalali date in Tehran, «شنبه ۲۶ فروردین», for the workday strip (spec 07, 28l). */
+export function formatTehranWeekdayDate(epochMs: number): string {
+  const p = weekdayDateFormat.formatToParts(epochMs);
+  return `${part(p, 'weekday')} ${part(p, 'day')} ${part(p, 'month')}`;
+}
+
 /** Tehran wall-clock time, «۱۰:۴۲», for "last updated" (spec 07, decision 4). */
 export function formatTehranClock(epochMs: number): string {
   const p = clockFormat.formatToParts(epochMs);

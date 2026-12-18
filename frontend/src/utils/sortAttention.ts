@@ -1,4 +1,5 @@
 import type { AttentionTimeItem, Message } from '../types/api';
+import { breachLevel } from './duration';
 
 export type AttentionTime = Pick<AttentionTimeItem, 'row' | 'needs_attention' | 'business_minutes_left'>;
 
@@ -17,6 +18,23 @@ export interface Attention {
   rows: AttentionRowEntry[]; // the attention-row elements, in display order
   timeUnknown: TimeUnknownEntry[]; // the separate «زمان نامشخص» block
   overdueCount: number; // urgent-count: rows with minutes <= 0
+}
+
+export interface AttentionSplit {
+  overdue: number;
+  near: number;
+  within: number;
+}
+
+/** The donut's segments over buildAttention's rows (28m): overdue (= overdueCount), near breach,
+ *  within deadline. Time-unknown messages are not rows, so they are in none of the three. */
+export function splitRows(rows: readonly AttentionRowEntry[]): AttentionSplit {
+  const split = { overdue: 0, near: 0, within: 0 };
+  for (const r of rows) {
+    const level = breachLevel(r.minutesLeft);
+    split[level === 'overdue' ? 'overdue' : level === 'near' ? 'near' : 'within'] += 1;
+  }
+  return split;
 }
 
 function receivedTime(m: Message): number {

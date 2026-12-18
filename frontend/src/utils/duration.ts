@@ -12,7 +12,7 @@ export function breachLevel(minutesLeft: number): BreachLevel {
 }
 
 /** Business hours and minutes, never days: «۳ ساعت و ۵ دقیقه», «۱ ساعت», «۲۵ دقیقه». */
-function hoursAndMinutes(total: number): string {
+export function hoursAndMinutes(total: number): string {
   const h = Math.floor(total / 60);
   const m = total % 60;
   const parts: string[] = [];

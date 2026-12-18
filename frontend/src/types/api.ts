@@ -20,9 +20,7 @@ export interface Message {
   duplicate_of: string | null;
   customer_id: string;
   channel: string;
-  // The backend sends null when unreadable ("time unknown", spec 02). Typed as string until the
-  // starter AttentionList, which can't handle null, is rewritten test-first (spec 07, step 9).
-  received_at: string;
+  received_at: string | null; // null when unreadable ("time unknown", spec 02)
   answered_at: string | null;
   subject: string;
   body: string;
@@ -53,13 +51,13 @@ export interface AttentionCandidate {
 
 export interface AnalyzeResult {
   total_unique_messages: number;
-  // The backend sends only the categories that occur (audit 17). Typed as complete until the
-  // starter CategoryBreakdown, which crashes on a missing one, is rewritten test-first (step 9).
-  category_counts: Record<Category, number>;
+  category_counts: Partial<Record<Category, number>>; // only the categories that occur (audit 17)
   urgent_message_ids: string[];
   messages: Message[];
   warnings: AnalyzeWarning[];
   attention_candidates: AttentionCandidate[];
+  /** The SLA the backend computed every countdown with (spec 07, decision 5a). */
+  sla_business_minutes: number;
 }
 
 /** One result of /api/attention-times; `row` is the index in messages[]. */
