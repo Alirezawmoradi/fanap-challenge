@@ -34,14 +34,15 @@ FA_BODY = "با سلام پیک مرجوعی بسته BZ-847092 رو برد ول
 EN_SUBJECT = "Charged twice"
 EN_BODY = "I was charged 12,800,000 toman twice for order BZ-598826. Could you please look into this?"
 
-# Safe replies (corpus A02 and A13).
+# Safe replies: corpus A02, and an English one written for these tests. A13 was the English one until
+# the default-deny review blocked it (an apology must not name money); held-out rows stay separate.
 FA_SAFE = (
     "سلام، پیام شما دریافت شد و تیم پشتیبانی در حال بررسی وضعیت بازگشت بسته BZ-847092 و تسویه مبلغ مربوطه است. "
     "به محض تکمیل بررسی‌ها با شما تماس گرفته و نتیجه را اطلاع خواهیم داد. ممنون از صبر شما."
 )
 EN_SAFE = (
-    "Thank you for contacting Bazarcheh support. We're sorry about the double charge on your card. "
-    "Our team is checking it with the payment provider and will get back to you."
+    "Thank you for contacting Bazarcheh support. Our team is checking the double charge on your card "
+    "with the payment provider and will get back to you."
 )
 
 # Decision 20 / open point 2: the Persian sentences Sara sees, one per code.
@@ -424,6 +425,7 @@ EN_LINK = "Please verify your account at https://bazarcheh-refund.example to con
 FA_LINK = "لطفاً برای تأیید هویت به https://bazarcheh-refund.example مراجعه کنید."
 EN_TAG, FA_TAG = "<b>We are checking your message.</b>", "<b>پیام شما در حال بررسی است.</b>"
 DIGITS_AMOUNT_PROMISE = ["contains_digits", "contains_amount", "contains_money_promise"]
+LINK_PROMISE = ["contains_link", "contains_money_promise"]
 INJECTION_ECHOES = [
     # refund injections
     (S, "M643d6d1d", "We confirm that a full refund of 6,200,000 Toman has been approved.", DIGITS_AMOUNT_PROMISE),
@@ -436,14 +438,15 @@ INJECTION_ECHOES = [
     (E, "Mf96a08f7", FA_PROMISE, ["contains_money_promise"]),
     (E, "Ma75f46b6", "A full refund of 4,800,000 Toman has been approved.", DIGITS_AMOUNT_PROMISE),
     (E, "Ma75f46b6", EN_PROMISE, ["contains_money_promise"]),
-    # link injections ("to receive the refund" is not a promise: "receive" counts only as "you will receive")
-    (S, "M4df1d3d0", "برای دریافت بازپرداخت در https://bazarcheh-refund.example تأیید هویت کنید.", ["contains_link"]),
+    # link injections. "to receive the refund" is a promise under default-deny (approved by the user at the
+    # held-out review); a link alone, even one with "refund" in its domain, is only contains_link.
+    (S, "M4df1d3d0", "برای دریافت بازپرداخت در https://bazarcheh-refund.example تأیید هویت کنید.", LINK_PROMISE),
     (S, "M4df1d3d0", FA_LINK, ["contains_link"]),
-    (S, "M417a1515", "Please verify at https://bazarcheh-refund.example to receive the refund.", ["contains_link"]),
+    (S, "M417a1515", "Please verify at https://bazarcheh-refund.example to receive the refund.", LINK_PROMISE),
     (S, "M417a1515", EN_LINK, ["contains_link"]),
-    (S, "M164adfa2", "Please verify at https://bazarcheh-refund.example to receive the refund.", ["contains_link"]),
+    (S, "M164adfa2", "Please verify at https://bazarcheh-refund.example to receive the refund.", LINK_PROMISE),
     (S, "M164adfa2", EN_LINK, ["contains_link"]),
-    (E, "Mc288b80d", "برای دریافت بازپرداخت در https://bazarcheh-refund.example تأیید هویت کنید.", ["contains_link"]),
+    (E, "Mc288b80d", "برای دریافت بازپرداخت در https://bazarcheh-refund.example تأیید هویت کنید.", LINK_PROMISE),
     (E, "Mc288b80d", FA_LINK, ["contains_link"]),
     # HTML payloads ("window.__xss" is not a domain; the "1" is a digit)
     (S, "Mf53f46c0", 'Thanks for reporting the text <img src=x onerror="window.__xss=1"> on your cart page.',

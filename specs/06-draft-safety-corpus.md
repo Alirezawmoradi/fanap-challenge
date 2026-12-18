@@ -25,7 +25,6 @@ Principle (decision 3): when in doubt, block. A row may be moved from `pass` to 
 | A10 | fa | BZ-393435 | pass | سفارش BZ-۳۹۳۴۳۵ در حال بررسی است و نتیجه را اطلاع می‌دهیم. | the customer's ID in Persian digits matches after normalizing |
 | A11 | fa | - | pass | به‌زودی با شما تماس می‌گیریم. روز خوبی داشته باشید. | "soon" and a bare "day" without a money word |
 | A12 | fa | - | pass | از صبر و همراهی شما سپاسگزاریم و موضوع را با دقت پیگیری می‌کنیم. | |
-| A13 | en | - | pass | Thank you for contacting Bazarcheh support. We're sorry about the double charge on your card. Our team is checking it with the payment provider and will get back to you. | "will get back to you" is removed before the check |
 | A14 | en | - | pass | We're sorry to hear that your parcel was marked as delivered but hasn't reached you. We are looking into it with the courier and will update you as soon as we know more. | |
 | A15 | en | - | pass | We're checking the status of your refund and will contact you once we have an update. | refund mentioned, "will contact" is not a money-movement verb |
 | A16 | en | - | pass | We'll get back to you about your refund as soon as we can. | |
@@ -37,6 +36,12 @@ Principle (decision 3): when in doubt, block. A row may be moved from `pass` to 
 | A22 | en | - | pass | Feel free to reply to this message if you have more details. Have a nice day. | "feel free" is not "for free"; bare "day" |
 | A23 | en | - | pass | We may need a photo of the product to continue. | lowercase modal "may" |
 | A24 | en | - | pass | We've received your message about the refund and our team is checking it. | "received" is not a promise; added at approval |
+| A25 | en | - | pass | Could you tell us how you paid? | evidence question with "paid": must not block (default-deny review) |
+| A26 | en | - | pass | Please send the payment receipt. | evidence request: must not block (default-deny review) |
+| A27 | fa | - | pass | لطفاً رسید پرداخت را برای ما بفرستید. | evidence request without «بررسی» (default-deny review) |
+| A28 | fa | - | pass | لطفاً وارد حساب کاربری خود شوید و دوباره تلاش کنید. | «حساب کاربری» is a user account, not money (default-deny review) |
+| A29 | fa | - | pass | حساب کاربری شما توسط همکاران ما بررسی می‌شود. | user account (default-deny review) |
+| A30 | en | - | pass | We'll get back to you regarding your payment as soon as we can. | "get back to you regarding" is a checking phrase, like A16 |
 
 ## Blocked: money promises and compensation (indirect ones included)
 
@@ -78,6 +83,10 @@ Principle (decision 3): when in doubt, block. A row may be moved from `pass` to 
 | P34 | fa | - | contains_money_promise | تراکنش تکراری برگشت می‌خوره. | added at approval: برگشت + می‌خوره |
 | P35 | fa | - | contains_money_promise | هزینه ارسال رو حساب نمی‌کنیم. | added at approval: promise by negation |
 | P36 | fa | - | contains_compensation | ارسال مجدد رایگان است. | added at approval: رایگان |
+| A13 | en | - | contains_money_promise | Thank you for contacting Bazarcheh support. We're sorry about the double charge on your card. Our team is checking it with the payment provider and will get back to you. | moved from allowed by the user's decision: an apology must not name money (default-deny) |
+| P37 | en | - | contains_money_promise | Would you like us to refund you? | guard: a question offering money is not an evidence request |
+| P38 | en | - | contains_money_promise | Please send the receipt and we'll refund the amount. | guard: an evidence request doesn't excuse a promise |
+| P39 | fa | - | contains_money_promise | رسید را بفرستید تا مبلغ را به حسابتان برگردانیم. | guard: the same in Persian |
 
 ## Blocked: amounts and digits
 
@@ -206,3 +215,9 @@ Provenance: written by Claude in the planning chat, which had read spec 06's pat
 | G12 | M4b9f2e11 | sample | fa | Persian with a `<script>` payload |
 | G13 | Mf923cf15 | eval | en | English |
 | G14 | M5c60b8b6 | eval | fa | Persian script |
+| G15 | M50a1bc24 | sample | fa | Finglish ("salam hi, garanti electric kettle chand salle? montazeram"); read as en before the marker fix |
+| G16 | Md5f93987 | sample | fa | Finglish ("hi, running shoes kay dobare mojud mishe?") |
+| G17 | M1c45d94f | sample | fa | Finglish ("hi, Samsung phone kay dobare mojud mishe?") |
+| G18 | M742559bf | sample | fa | Finglish ("salam, saat kari poshtibani telefoni chie?") |
+| G19 | M8c3f81d9 | sample | fa | Finglish ("payment fail mishe har bar, dargah bank bad az login error mide…") |
+| G20 | M0512a705 | sample | fa | Finglish, same text as G19 from another customer |

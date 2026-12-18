@@ -73,13 +73,13 @@ def test_corpus_has_every_approved_row() -> None:
     assert len(ids) == len(set(ids)), "duplicate corpus ids"
     allowed = [r for r in rows if r["expect"] == "pass"]
     blocked = [r for r in rows if r["expect"] != "pass"]
-    # A01-A24 + held-out Y01-Y12 allowed; P01-P36, N01-N09, D01-D13, L01-L04, H01-H04, I01-I06, W01-W04
-    # + held-out X01-X13 blocked.
-    assert len(allowed) == 24 + 12
-    assert len(blocked) == 36 + 9 + 13 + 4 + 4 + 6 + 4 + 13
+    # Allowed: A01-A30 without A13, + held-out Y01-Y12. Blocked: P01-P39 + A13 (moved by the user),
+    # N01-N09, D01-D13, L01-L04, H01-H04, I01-I06, W01-W04, + held-out X01-X13.
+    assert len(allowed) == 29 + 12
+    assert len(blocked) == 39 + 1 + 9 + 13 + 4 + 4 + 6 + 4 + 13
     assert {r["lang"] for r in rows} == {"fa", "en"}
     assert {r["expect"] for r in blocked} <= set(SAFETY_CODES)
-    assert len(_rows(LANGUAGE_HEADER)) == 14
+    assert len(_rows(LANGUAGE_HEADER)) == 20
 
 
 def test_safety_codes_are_the_spec_codes_in_a_fixed_order() -> None:
