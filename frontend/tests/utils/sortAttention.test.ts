@@ -95,3 +95,21 @@ describe('buildAttention', () => {
     expect(JSON.stringify(times)).toBe(before);
   });
 });
+
+// Spec 07, 28m [v3]: the donut's split comes from the same function as the rows and urgent-count.
+describe('buildAttention split', () => {
+  it('splits the rows into overdue (<= 0), near breach (1-30) and within deadline (> 30)', () => {
+    const ms = [0, 1, 2, 3, 4, 5].map((r) => msg(r, '2026-10-26T06:00:00Z'));
+    const result = buildAttention(ms, [
+      { row: 0, needs_attention: true, business_minutes_left: 31 },
+      { row: 1, needs_attention: true, business_minutes_left: 30 },
+      { row: 2, needs_attention: true, business_minutes_left: 1 },
+      { row: 3, needs_attention: true, business_minutes_left: 0 },
+      { row: 4, needs_attention: true, business_minutes_left: -5 },
+      { row: 5, needs_attention: true, business_minutes_left: null }, // time unknown: in none of the three
+    ]);
+    expect(result.split).toEqual({ overdue: 2, near: 2, within: 1 });
+    expect(result.split.overdue).toBe(result.overdueCount);
+    expect(result.split.overdue + result.split.near + result.split.within).toBe(result.rows.length);
+  });
+});

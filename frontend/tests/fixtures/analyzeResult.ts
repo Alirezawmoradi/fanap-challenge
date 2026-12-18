@@ -41,6 +41,7 @@ export function analyzeResult(): AnalyzeResult {
     urgent_message_ids: ['M1'],
     messages,
     warnings: [],
+    sla_business_minutes: 120,
     attention_candidates: [0, 1, 2].map((row) => ({
       row,
       message_id: messages[row].message_id,
