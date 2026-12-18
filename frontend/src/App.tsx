@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { analyze } from './services/analyzeService';
+import { analyzeService } from './services/analyzeService';
 import type { AnalyzeResult } from './types/api';
 import UploadForm from './components/dashboard/UploadForm';
 import SummaryTiles from './components/dashboard/SummaryTiles';
@@ -16,7 +16,7 @@ export default function App() {
     setLoading(true);
     setError(null);
     try {
-      setResult(await analyze(file, now));
+      setResult(await analyzeService.analyze(file, now ?? new Date(Date.now()).toISOString()));
     } catch (e) {
       setResult(null);
       setError(e instanceof Error ? e.message : String(e));

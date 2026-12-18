@@ -1,18 +1,19 @@
-import type { Draft } from '../types/api';
+import type { Draft, Message } from '../types/api';
+import { httpClient, type HttpClient } from './http';
 
-export async function requestDraft(m: {
-  message_id: string;
-  customer_id: string;
-  subject: string;
-  body: string;
-}): Promise<Draft> {
-  const res = await fetch('/api/draft', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(m),
-  });
-  if (!res.ok) {
-    throw new Error(`Draft failed (${res.status})`);
-  }
-  return res.json();
+/** The backend's draft timeout is 20 s, well under nginx's 120 s. */
+export const DRAFT_TIMEOUT_MS = 30_000;
+
+export type DraftRequest = Pick<Message, 'message_id' | 'customer_id' | 'subject' | 'body'>;
+
+export function createDraftService(client: HttpClient) {
+  return {
+    /** One draft, only ever on Sara's click. Sends exactly the four contract fields. */
+    request(message: DraftRequest, signal?: AbortSignal): Promise<Draft> {
+      const { message_id, customer_id, subject, body } = message;
+      return client.post<Draft>('/api/draft', { message_id, customer_id, subject, body }, { timeoutMs: DRAFT_TIMEOUT_MS, signal });
+    },
+  };
 }
+
+export const draftService = createDraftService(httpClient);
