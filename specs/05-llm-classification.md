@@ -85,6 +85,7 @@ Classify each original message's category (and an LLM severity opinion) with an 
     - The README gets a section saying what the file is, how it was made (model, prompt version, date) and how to rebuild or disable it.
 11. **Dashboard upload budget: 90 s of LLM time per upload** *(Q8: a + b)*:
     - Each request's timeout is `min(LLM_TIMEOUT_SECONDS, time left)`.
+    - **No batch starts with less than 15 s of the budget left.** 15 s is about 2× the measured 6.7 s per batch of 30 (decision 15). A request started later would almost surely time out and still cost one of the 50 daily requests, so the rest falls back with reason `budget` instead. *(Added at test review.)*
     - When the budget runs out, the remaining originals use the keyword fallback with an `llm_fallback` warning (reason `budget`). The next upload of the same file continues from the cache.
     - 90 s stays under nginx's `proxy_read_timeout 120s`.
 12. **CLI: no budget** *(your addition to Q8)*:
