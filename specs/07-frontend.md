@@ -125,7 +125,7 @@ Rules:
 
 ## Order of work (one concern per commit)
 1. This spec (after your OK).
-2. **Pure move/refactor, no behaviour change**: files move into the structure above (`format.ts` → `utils/format.ts`, `styles.css` → `styles/global.css`, components → `components/dashboard/<Name>/`, tests → `tests/`); `tsconfig.json` and the vitest config include `tests/`. The existing 4 tests are green before and after (command and output shown).
+2. **Pure move/refactor, no behaviour change**: files move into the structure above (`format.ts` → `utils/format.ts`, `styles.css` → `styles/global.css`, components → `components/dashboard/<Name>/`, tests → `tests/`); `tsconfig.json` and the vitest config include `tests/`. The existing 5 tests (2 files) are green before and after (command and output shown).
 3. Backend: `attention_candidates` + `POST /api/attention-times`: red tests, then code.
 4. Fonts + tokens + page RTL (`index.html`) + NOTES.md font line.
 5. `utils` (red → green), 6. `services`, 7. `hooks`, 8. `components/ui`, 9. dashboard components, including the XSS fix and audit 15–17 (red → green each, test and implementation commits separate).
